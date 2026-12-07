@@ -21,7 +21,7 @@ jobs:
         run: npm install && npm run build:tools
       - name: Generate Android project
         run: npx cap add android
-      - name: Generate launcher icon assets
+      - name: Generate launcher icons
         run: |
           python3 -m pip install --disable-pip-version-check cairosvg
           python3 scripts/generate-android-icons.py
@@ -34,21 +34,35 @@ jobs:
           nl = chr(10)
           p = Path('android/app/src/main/java/com/naufalfarma/pos/MainActivity.java')
           s = p.read_text()
-          s = s.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;' + nl + 'import com.naufalfarma.pos.PdfSavePlugin;')
-          s = s.replace('public class MainActivity extends BridgeActivity {', 'public class MainActivity extends BridgeActivity {' + nl + '    @Override public void onCreate(android.os.Bundle savedInstanceState) {' + nl + '        registerPlugin(PdfSavePlugin.class);' + nl + '        super.onCreate(savedInstanceState);' + nl + '    }')
+          import_line = 'import com.naufalfarma.pos.PdfSavePlugin;'
+          if import_line not in s:
+              s = s.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;' + nl + import_line)
+          registration = 'registerPlugin(PdfSavePlugin.class);'
+          if registration not in s:
+              s = s.replace(
+                  'public class MainActivity extends BridgeActivity {',
+                  'public class MainActivity extends BridgeActivity {' + nl +
+                  '    @Override' + nl +
+                  '    public void onCreate(android.os.Bundle savedInstanceState) {' + nl +
+                  '        registerPlugin(PdfSavePlugin.class);' + nl +
+                  '        super.onCreate(savedInstanceState);' + nl +
+                  '    }'
+              )
           p.write_text(s)
-          m = Path('android/app/src/main/AndroidManifest.xml')
-          t = m.read_text()
-          if 'android.permission.CAMERA' not in t:
-              t = t.replace('<application', '<uses-permission android:name="android.permission.CAMERA" />' + nl + '    <application', 1)
-          m.write_text(t)
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          m = manifest.read_text()
+          permission = '<uses-permission android:name="android.permission.CAMERA" />'
+          if permission not in m:
+              m = m.replace('<application', permission + nl + '    <application', 1)
+          manifest.write_text(m)
           PY
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: Apotek-Naufal-Farma-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
