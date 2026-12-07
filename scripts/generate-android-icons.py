@@ -37,12 +37,12 @@ for src, dst in (("ic_launcher_foreground.svg","ic_launcher_foreground.png"),("i
     cairosvg.svg2png(url=str(assets / src), write_to=str(res / "mipmap-nodpi" / dst), output_width=432, output_height=432)
 
 cairosvg.svg2png(url=str(branding / "splash-screen.svg"),
-                 write_to=str(res / "drawable-nodpi" / "naufal_splash.png"),
+                 write_to=str(res / "drawable-nodpi" / "naufal_splash_art.png"),
                  output_width=1080, output_height=1920)
 (res / "drawable" / "naufal_splash.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
  <item android:drawable="@color/naufal_splash_background"/>
- <item><bitmap android:src="@drawable/naufal_splash" android:gravity="fill"/></item>
+ <item><bitmap android:src="@drawable/naufal_splash_art" android:gravity="fill"/></item>
 </layer-list>''')
 
 manifest = root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
