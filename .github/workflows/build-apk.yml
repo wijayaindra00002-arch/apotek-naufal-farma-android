@@ -11,28 +11,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 20}
+        with:
+          node-version: 20
       - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '21'}
-      - name: Install dependencies and bundle tools
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies and bundle web tools
         run: npm install && npm run build:tools
       - name: Generate Android project
         run: npx cap add android
+      - name: Generate launcher icon assets
+        run: |
+          python3 -m pip install --disable-pip-version-check cairosvg
+          python3 scripts/generate-android-icons.py
       - name: Register native PDF plugin and camera permission
         run: |
           mkdir -p android/app/src/main/java/com/naufalfarma/pos
           cp android-plugin/PdfSavePlugin.java android/app/src/main/java/com/naufalfarma/pos/PdfSavePlugin.java
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('android/app/src/main/java/com/naufalfarma/pos/MainActivity.java')
-          s=p.read_text().replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;\\nimport com.naufalfarma.pos.PdfSavePlugin;')
-          s=s.replace('public class MainActivity extends BridgeActivity {', 'public class MainActivity extends BridgeActivity {\\n @Override public void onCreate(android.os.Bundle savedInstanceState) { registerPlugin(PdfSavePlugin.class); super.onCreate(savedInstanceState); }')
+          nl = chr(10)
+          p = Path('android/app/src/main/java/com/naufalfarma/pos/MainActivity.java')
+          s = p.read_text()
+          s = s.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;' + nl + 'import com.naufalfarma.pos.PdfSavePlugin;')
+          s = s.replace('public class MainActivity extends BridgeActivity {', 'public class MainActivity extends BridgeActivity {' + nl + '    @Override public void onCreate(android.os.Bundle savedInstanceState) {' + nl + '        registerPlugin(PdfSavePlugin.class);' + nl + '        super.onCreate(savedInstanceState);' + nl + '    }')
           p.write_text(s)
-          m=Path('android/app/src/main/AndroidManifest.xml');t=m.read_text()
-          if 'android.permission.CAMERA' not in t:t=t.replace('<application','<uses-permission android:name="android.permission.CAMERA" />\\n <application',1)
+          m = Path('android/app/src/main/AndroidManifest.xml')
+          t = m.read_text()
+          if 'android.permission.CAMERA' not in t:
+              t = t.replace('<application', '<uses-permission android:name="android.permission.CAMERA" />' + nl + '    <application', 1)
           m.write_text(t)
           PY
-      - run: npx cap sync android
+      - name: Sync Android project
+        run: npx cap sync android
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
