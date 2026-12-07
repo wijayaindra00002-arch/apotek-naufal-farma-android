@@ -1,1 +1,4 @@
 # Apotek Naufal Farma — Android POS\n\nPackage ID: `com.naufalfarma.pos`.\n\n- Android PDF save opens the system file picker using `ACTION_CREATE_DOCUMENT`.\n- Barcode scan uses bundled ZXing and Android camera permission.\n- Unit choices include PCS, BOX, BOTOL, STRIP, DUS, PACK, LUSIN, KARTON, TUBE, SACHET, ROLL, SET, UNIT, LEMBAR, KAPSUL, TABLET.\n\nGitHub Actions builds a debug APK on push to main or manual dispatch. Download the `Apotek-Naufal-Farma-debug` artifact after success. Device testing is still required.\n
+
+## Android launcher icon assets
+The GitHub Actions build generates legacy launcher PNGs for mdpi, hdpi, xhdpi, xxhdpi and xxxhdpi, adaptive icon foreground/background resources, and Android 13+ monochrome themed icon. The original emerald N-and-capsule brand mark is retained. Generation runs before Capacitor sync and APK build.
