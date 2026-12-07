@@ -1,6 +1,5 @@
 from pathlib import Path
 import re
-import shutil
 import cairosvg
 
 root = Path(__file__).resolve().parents[1]
@@ -26,19 +25,24 @@ adaptive = '''<?xml version="1.0" encoding="utf-8"?>
 </resources>''')
 
 logo = (www / "naufal-farma-logo.svg").read_bytes()
+# Legacy launchers use a square icon; the round variant gets a true circular emerald field.
+round_logo = logo.decode("utf-8").replace(
+    '<rect x="1" y="1" width="62" height="62" rx="19" fill="url(#bg)"/>',
+    '<circle cx="32" cy="32" r="31" fill="url(#bg)"/>'
+).encode("utf-8")
 for density, size in {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}.items():
     folder = res / f"mipmap-{density}"
     folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "ic_launcher.png"
-    cairosvg.svg2png(bytestring=logo, write_to=str(target), output_width=size, output_height=size)
-    shutil.copy2(target, folder / "ic_launcher_round.png")
+    cairosvg.svg2png(bytestring=logo, write_to=str(folder / "ic_launcher.png"), output_width=size, output_height=size)
+    cairosvg.svg2png(bytestring=round_logo, write_to=str(folder / "ic_launcher_round.png"), output_width=size, output_height=size)
 
 for src, dst in (("ic_launcher_foreground.svg","ic_launcher_foreground.png"),("ic_launcher_monochrome.svg","ic_launcher_monochrome.png")):
     cairosvg.svg2png(url=str(assets / src), write_to=str(res / "mipmap-nodpi" / dst), output_width=432, output_height=432)
 
+# 9:20 artwork matches tall modern Android screens; the mark itself remains perfectly square.
 cairosvg.svg2png(url=str(branding / "splash-screen.svg"),
                  write_to=str(res / "drawable-nodpi" / "naufal_splash_art.png"),
-                 output_width=1080, output_height=1920)
+                 output_width=1080, output_height=2400)
 (res / "drawable" / "naufal_splash.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
  <item android:drawable="@color/naufal_splash_background"/>
@@ -48,18 +52,18 @@ cairosvg.svg2png(url=str(branding / "splash-screen.svg"),
 manifest = root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 if manifest.exists():
     content = manifest.read_text()
-    app_match = re.search(r'<application\b[^>]*>', content)
+    app_match = re.search(r'<application\\b[^>]*>', content)
     if app_match:
         tag = app_match.group(0)
-        tag = re.sub(r'\s+android:icon="[^"]+"', '', tag)
-        tag = re.sub(r'\s+android:roundIcon="[^"]+"', '', tag)
+        tag = re.sub(r'\\s+android:icon="[^"]+"', '', tag)
+        tag = re.sub(r'\\s+android:roundIcon="[^"]+"', '', tag)
         tag = tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
         content = content[:app_match.start()] + tag + content[app_match.end():]
     manifest.write_text(content)
 
 activity_theme = None
 if manifest.exists():
-    activity = re.search(r'<activity\b[^>]*>', manifest.read_text())
+    activity = re.search(r'<activity\\b[^>]*>', manifest.read_text())
     if activity:
         theme_match = re.search(r'android:theme="@style/([^"]+)"', activity.group(0))
         if theme_match:
@@ -69,11 +73,11 @@ for style_file in list((res / "values").glob("styles.xml")) + list((res / "value
     content = style_file.read_text()
     if "naufal_splash" in content:
         continue
-    names = re.findall(r'<style\s+name="([^"]+)"', content)
+    names = re.findall(r'<style\\s+name="([^"]+)"', content)
     launch_name = activity_theme or next((name for name in names if "Launch" in name), None)
     if launch_name and launch_name in names:
-        pattern = rf'(<style\s+name="{re.escape(launch_name)}"[^>]*>)'
-        content = re.sub(pattern, r'\1\n        <item name="android:windowBackground">@drawable/naufal_splash</item>', content, count=1)
+        pattern = rf'(<style\\s+name="{re.escape(launch_name)}"[^>]*>)'
+        content = re.sub(pattern, r'\\1\\n        <item name="android:windowBackground">@drawable/naufal_splash</item>', content, count=1)
         style_file.write_text(content)
 
-print("Brand kit applied: legacy/adaptive/monochrome launcher icons and pearl splash screen.")
+print("Brand kit applied: square/round legacy icons, adaptive icons and aspect-correct pearl splash.")
