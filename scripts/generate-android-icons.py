@@ -52,13 +52,27 @@ cairosvg.svg2png(url=str(branding / "splash-screen.svg"),
 manifest = root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 if manifest.exists():
     content = manifest.read_text()
-    app_match = re.search(r'<application\b[^>]*>', content)
-    if app_match:
-        tag = app_match.group(0)
+
+    def set_icon_attributes(tag):
         tag = re.sub(r'\s+android:icon="[^"]+"', '', tag)
         tag = re.sub(r'\s+android:roundIcon="[^"]+"', '', tag)
-        tag = tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
+        return tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
+
+    # Explicitly configure both package defaults and the actual launcher activity.
+    app_match = re.search(r'<application\b[^>]*>', content)
+    if app_match:
+        tag = set_icon_attributes(app_match.group(0))
         content = content[:app_match.start()] + tag + content[app_match.end():]
+
+    activity_pattern = re.compile(r'<activity\b[^>]*>.*?</activity>', re.DOTALL)
+    def update_launcher_activity(match):
+        block = match.group(0)
+        if 'android.intent.action.MAIN' not in block or 'android.intent.category.LAUNCHER' not in block:
+            return block
+        opening = re.match(r'<activity\b[^>]*>', block).group(0)
+        return set_icon_attributes(opening) + block[len(opening):]
+
+    content = activity_pattern.sub(update_launcher_activity, content)
     manifest.write_text(content)
 
 activity_theme = None
