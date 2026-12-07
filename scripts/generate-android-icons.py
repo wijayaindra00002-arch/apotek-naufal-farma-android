@@ -8,7 +8,6 @@ res = root / "android" / "app" / "src" / "main" / "res"
 assets = root / "android-assets"
 branding = root / "branding"
 www = root / "www"
-
 for folder in ("mipmap-anydpi-v26", "values", "drawable", "drawable-nodpi"):
     (res / folder).mkdir(parents=True, exist_ok=True)
 
@@ -21,7 +20,10 @@ adaptive = '''<?xml version="1.0" encoding="utf-8"?>
 (res / "mipmap-anydpi-v26/ic_launcher.xml").write_text(adaptive)
 (res / "mipmap-anydpi-v26/ic_launcher_round.xml").write_text(adaptive)
 (res / "values/ic_launcher_background.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>
-<resources><color name="ic_launcher_background">#087F60</color></resources>''')
+<resources>
+ <color name="ic_launcher_background">#087F60</color>
+ <color name="naufal_splash_background">#F2F7F4</color>
+</resources>''')
 
 logo = (www / "naufal-farma-logo.svg").read_bytes()
 for density, size in {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}.items():
@@ -34,17 +36,15 @@ for density, size in {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":
 for src, dst in (("ic_launcher_foreground.svg","ic_launcher_foreground.png"),("ic_launcher_monochrome.svg","ic_launcher_monochrome.png")):
     cairosvg.svg2png(url=str(assets / src), write_to=str(res / "mipmap-nodpi" / dst), output_width=432, output_height=432)
 
-# Native Android launch-window art, rendered from the same SVG brand system.
 cairosvg.svg2png(url=str(branding / "splash-screen.svg"),
                  write_to=str(res / "drawable-nodpi" / "naufal_splash.png"),
                  output_width=1080, output_height=1920)
 (res / "drawable" / "naufal_splash.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
- <item android:drawable="#F2F7F4"/>
+ <item android:drawable="@color/naufal_splash_background"/>
  <item><bitmap android:src="@drawable/naufal_splash" android:gravity="fill"/></item>
 </layer-list>''')
 
-# Bind the branded launcher icons explicitly in AndroidManifest.
 manifest = root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 if manifest.exists():
     content = manifest.read_text()
@@ -57,17 +57,23 @@ if manifest.exists():
         content = content[:app_match.start()] + tag + content[app_match.end():]
     manifest.write_text(content)
 
-# Use branded art as the native launch window background when Capacitor
-# provides a dedicated launch theme.
+activity_theme = None
+if manifest.exists():
+    activity = re.search(r'<activity\b[^>]*>', manifest.read_text())
+    if activity:
+        theme_match = re.search(r'android:theme="@style/([^"]+)"', activity.group(0))
+        if theme_match:
+            activity_theme = theme_match.group(1)
+
 for style_file in list((res / "values").glob("styles.xml")) + list((res / "values").glob("themes.xml")):
     content = style_file.read_text()
     if "naufal_splash" in content:
         continue
     names = re.findall(r'<style\s+name="([^"]+)"', content)
-    launch_name = next((name for name in names if "Launch" in name), None)
-    if launch_name:
+    launch_name = activity_theme or next((name for name in names if "Launch" in name), None)
+    if launch_name and launch_name in names:
         pattern = rf'(<style\s+name="{re.escape(launch_name)}"[^>]*>)'
         content = re.sub(pattern, r'\1\n        <item name="android:windowBackground">@drawable/naufal_splash</item>', content, count=1)
         style_file.write_text(content)
 
-print("Brand kit applied: launcher icons and native pearl splash screen.")
+print("Brand kit applied: legacy/adaptive/monochrome launcher icons and pearl splash screen.")
