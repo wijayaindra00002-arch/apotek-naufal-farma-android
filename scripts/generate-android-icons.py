@@ -28,7 +28,7 @@ logo = (www / "naufal-farma-logo.svg").read_bytes()
 # Legacy launchers use a square icon; the round variant gets a true circular emerald field.
 logo_text = logo.decode("utf-8")
 round_logo_text, replacements = re.subn(
-    r'<rect\\s+x="1"\\s+y="1"\\s+width="62"\\s+height="62"\\s+rx="19"\\s+fill="url\\(#bg\\)"\\s*/>',
+    r'<rect\s+x="1"\s+y="1"\s+width="62"\s+height="62"\s+rx="19"\s+fill="url\(#bg\)"\s*/>',
     '<circle cx="32" cy="32" r="31" fill="url(#bg)"/>',
     logo_text,
     count=1
