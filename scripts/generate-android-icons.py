@@ -33,11 +33,11 @@ manifest = root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 if manifest.exists():
     content = manifest.read_text()
     import re
-    app_match = re.search(r'<application\\b[^>]*>', content)
+    app_match = re.search(r'<application\b[^>]*>', content)
     if app_match:
         tag = app_match.group(0)
-        tag = re.sub(r'\\s+android:icon="[^"]+"', '', tag)
-        tag = re.sub(r'\\s+android:roundIcon="[^"]+"', '', tag)
+        tag = re.sub(r'\s+android:icon="[^"]+"', '', tag)
+        tag = re.sub(r'\s+android:roundIcon="[^"]+"', '', tag)
         tag = tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
         content = content[:app_match.start()] + tag + content[app_match.end():]
     manifest.write_text(content)
