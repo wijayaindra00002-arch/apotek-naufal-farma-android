@@ -58,21 +58,21 @@ if manifest.exists():
         tag = re.sub(r'\s+android:roundIcon="[^"]+"', '', tag)
         return tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
 
-    # Explicitly configure both package defaults and the actual launcher activity.
+    # Set app default, every launcher activity, and any launcher activity-alias.
     app_match = re.search(r'<application\b[^>]*>', content)
     if app_match:
         tag = set_icon_attributes(app_match.group(0))
         content = content[:app_match.start()] + tag + content[app_match.end():]
 
-    activity_pattern = re.compile(r'<activity\b[^>]*>.*?</activity>', re.DOTALL)
-    def update_launcher_activity(match):
+    component_pattern = re.compile(r'<(activity|activity-alias)\b[^>]*>.*?</\1>', re.DOTALL)
+    def update_launcher_component(match):
         block = match.group(0)
         if 'android.intent.action.MAIN' not in block or 'android.intent.category.LAUNCHER' not in block:
             return block
-        opening = re.match(r'<activity\b[^>]*>', block).group(0)
+        opening = re.match(r'<(?:activity|activity-alias)\b[^>]*>', block).group(0)
         return set_icon_attributes(opening) + block[len(opening):]
 
-    content = activity_pattern.sub(update_launcher_activity, content)
+    content = component_pattern.sub(update_launcher_component, content)
     manifest.write_text(content)
 
 activity_theme = None
