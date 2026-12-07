@@ -71,6 +71,9 @@ jobs:
           assert launcher, 'MAIN/LAUNCHER activity missing'
           assert 'android:icon="@mipmap/ic_launcher"' in launcher.group(0), 'Launcher activity icon not configured'
           assert 'android:roundIcon="@mipmap/ic_launcher_round"' in launcher.group(0), 'Launcher round icon not configured'
+          aliases = re.findall(r'<activity-alias\\b[^>]*>.*?android.intent.action.MAIN.*?android.intent.category.LAUNCHER.*?</activity-alias>', m, re.S)
+          for alias in aliases:
+              assert 'android:icon="@mipmap/ic_launcher"' in alias, 'Launcher alias icon not configured'
           assert '<adaptive-icon' in Path('android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml').read_text()
           PY
           grep -R -q '@drawable/naufal_splash' android/app/src/main/res/values
