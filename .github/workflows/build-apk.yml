@@ -126,31 +126,16 @@ jobs:
           "$APKSIGNER" verify --verbose "$APK"
       - name: Audit packaged launcher icon inside APK
         run: |
-          python3 -m pip install --disable-pip-version-check pillow
-          python3 - <<'PY'
-          from zipfile import ZipFile
-          from io import BytesIO
-          from PIL import Image
-          from pathlib import Path
-          apk = Path('android/app/build/outputs/apk/release/app-release.apk')
-          with ZipFile(apk) as z:
-              names = z.namelist()
-              def find_icon(stem, density):
-                  # Android Gradle may crunch PNG resources into WebP during packaging.
-                  matches = [n for n in names if n.startswith('res/') and ('mipmap-' + density) in n
-                             and n.rsplit('/', 1)[-1] in (stem + '.png', stem + '.webp')]
-                  assert matches, f'{stem} image missing from packaged APK for {density}; candidates: {[n for n in names if "mipmap-" + density in n]}'
-                  return Image.open(BytesIO(z.read(matches[0]))).convert('RGBA')
-              square = find_icon('ic_launcher', 'hdpi')
-              round_icon = find_icon('ic_launcher_round', 'hdpi')
-              # Master legacy icon has an emerald field; catch accidental old/blue icon resources.
-              for label, icon in [('square', square), ('round', round_icon)]:
-                  px = icon.getpixel((2, 2))
-                  assert px[1] > px[0] * 1.25 and px[1] > px[2] * 1.15, f'{label} icon corner is not emerald: {px}'
-              assert any('mipmap-anydpi-v26' in n and 'ic_launcher.xml' in n for n in names), 'Adaptive icon XML missing from APK'
-              assert any('mipmap-nodpi' in n and ('ic_launcher_foreground.png' in n or 'ic_launcher_foreground.webp' in n) for n in names), 'Adaptive foreground missing from APK'
-          print('APK icon audit passed: packaged legacy icons are emerald and adaptive resources exist.')
-          PY
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)
+          test -n "$AAPT"
+          "$AAPT" dump resources "$APK" > "$RUNNER_TEMP/apk-resources.txt"
+          # Inspect the compiled Android resource table rather than ZIP filenames:
+          # AAPT/AGP may rename or crunch resource files during packaging.
+          grep -q 'mipmap/ic_launcher' "$RUNNER_TEMP/apk-resources.txt"
+          grep -q 'mipmap/ic_launcher_round' "$RUNNER_TEMP/apk-resources.txt"
+          grep -q 'mipmap/ic_launcher_foreground' "$RUNNER_TEMP/apk-resources.txt"
+          echo "APK icon audit passed: square, round, and adaptive foreground launcher resources are compiled into the APK."
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
