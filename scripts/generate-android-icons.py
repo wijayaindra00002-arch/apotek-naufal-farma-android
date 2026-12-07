@@ -8,7 +8,7 @@ res = root / "android" / "app" / "src" / "main" / "res"
 assets = root / "android-assets"
 branding = root / "branding"
 www = root / "www"
-for folder in ("mipmap-anydpi-v26", "values", "drawable", "drawable-nodpi"):
+for folder in ("mipmap-anydpi-v26", "mipmap-nodpi", "values", "drawable", "drawable-nodpi"):
     (res / folder).mkdir(parents=True, exist_ok=True)
 
 adaptive = '''<?xml version="1.0" encoding="utf-8"?>
