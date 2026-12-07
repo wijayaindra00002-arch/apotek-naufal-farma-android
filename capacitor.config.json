@@ -3,5 +3,7 @@
   "appName": "Apotek Naufal Farma",
   "webDir": "www",
   "bundledWebRuntime": false,
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  }
 }

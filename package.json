@@ -1,12 +1,20 @@
 {
   "name": "naufal-farma-android",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Apotek Naufal Farma POS Android wrapper",
-  "scripts": { "build:android": "npx cap sync android" },
+  "scripts": {
+    "build:tools": "node scripts/build-tools.mjs",
+    "build:android": "npm run build:tools && npx cap sync android"
+  },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/core": "^7.4.3",
+    "@zxing/browser": "^0.1.5",
+    "jspdf": "^3.0.1",
+    "jspdf-autotable": "^5.0.2"
   },
-  "devDependencies": { "@capacitor/cli": "^7.4.3" }
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "esbuild": "^0.25.5"
+  }
 }

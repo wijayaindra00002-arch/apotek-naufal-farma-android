@@ -1,7 +1,1 @@
-Apotek Naufal Farma Android project
-
-Source aplikasi POS berbasis HTML dibungkus dengan Capacitor. Build APK debug dilakukan melalui GitHub Actions.
-
-Package ID: `com.naufalfarma.pos`
-
-Catatan: workflow menghasilkan APK debug. Penyimpanan PDF langsung ke penyimpanan Android melalui Storage Access Framework belum diimplementasikan pada scaffold ini; fitur tersebut perlu ditambahkan dan diuji sebelum dinyatakan siap.
+# Apotek Naufal Farma — Android POS\n\nPackage ID: `com.naufalfarma.pos`.\n\n- Android PDF save opens the system file picker using `ACTION_CREATE_DOCUMENT`.\n- Barcode scan uses bundled ZXing and Android camera permission.\n- Unit choices include PCS, BOX, BOTOL, STRIP, DUS, PACK, LUSIN, KARTON, TUBE, SACHET, ROLL, SET, UNIT, LEMBAR, KAPSUL, TABLET.\n\nGitHub Actions builds a debug APK on push to main or manual dispatch. Download the `Apotek-Naufal-Farma-debug` artifact after success. Device testing is still required.\n
