@@ -67,6 +67,7 @@ cairosvg.svg2png(url=str(branding / "splash-screen.svg"),
 manifest = root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 if manifest.exists():
     tree = ET.parse(manifest)
+    ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
     root_element = tree.getroot()
     android_ns = "{http://schemas.android.com/apk/res/android}"
     application = root_element.find("application")
