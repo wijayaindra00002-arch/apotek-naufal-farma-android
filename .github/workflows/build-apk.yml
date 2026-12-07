@@ -59,7 +59,10 @@ jobs:
           python3 scripts/generate-android-icons.py
           test -s android/app/src/main/res/mipmap-hdpi/ic_launcher.png
           test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -s android/app/src/main/res/drawable-nodpi/naufal_splash.png
+          test -s android/app/src/main/res/drawable/naufal_splash.xml
           grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
+          grep -R -q '@drawable/naufal_splash' android/app/src/main/res/values
       - name: Configure persistent release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
