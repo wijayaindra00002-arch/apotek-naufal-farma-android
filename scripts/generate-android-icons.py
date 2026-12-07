@@ -1,9 +1,18 @@
 from pathlib import Path
 import re
+import shutil
+import xml.etree.ElementTree as ET
 import cairosvg
 
 root = Path(__file__).resolve().parents[1]
 res = root / "android" / "app" / "src" / "main" / "res"
+# Remove Capacitor template launcher artwork before writing the branded set.
+for old_mipmap in res.glob("mipmap-*"):
+    if old_mipmap.is_dir():
+        shutil.rmtree(old_mipmap)
+for old_icon in list(res.glob("drawable*/ic_launcher*")):
+    if old_icon.is_file():
+        old_icon.unlink()
 assets = root / "android-assets"
 branding = root / "branding"
 www = root / "www"
@@ -57,29 +66,32 @@ cairosvg.svg2png(url=str(branding / "splash-screen.svg"),
 
 manifest = root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
 if manifest.exists():
-    content = manifest.read_text()
-
-    def set_icon_attributes(tag):
-        tag = re.sub(r'\s+android:icon="[^"]+"', '', tag)
-        tag = re.sub(r'\s+android:roundIcon="[^"]+"', '', tag)
-        return tag[:-1] + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
-
-    # Set app default, every launcher activity, and any launcher activity-alias.
-    app_match = re.search(r'<application\b[^>]*>', content)
-    if app_match:
-        tag = set_icon_attributes(app_match.group(0))
-        content = content[:app_match.start()] + tag + content[app_match.end():]
-
-    component_pattern = re.compile(r'<(activity|activity-alias)\b[^>]*>.*?</\1>', re.DOTALL)
-    def update_launcher_component(match):
-        block = match.group(0)
-        if 'android.intent.action.MAIN' not in block or 'android.intent.category.LAUNCHER' not in block:
-            return block
-        opening = re.match(r'<(?:activity|activity-alias)\b[^>]*>', block).group(0)
-        return set_icon_attributes(opening) + block[len(opening):]
-
-    content = component_pattern.sub(update_launcher_component, content)
-    manifest.write_text(content)
+    tree = ET.parse(manifest)
+    root_element = tree.getroot()
+    android_ns = "{http://schemas.android.com/apk/res/android}"
+    application = root_element.find("application")
+    if application is None:
+        raise SystemExit("AndroidManifest.xml has no application element")
+    application.set(android_ns + "icon", "@mipmap/ic_launcher")
+    application.set(android_ns + "roundIcon", "@mipmap/ic_launcher_round")
+    launcher_components = 0
+    for component in list(application):
+        if component.tag not in ("activity", "activity-alias"):
+            continue
+        is_launcher = False
+        for filt in component.findall("intent-filter"):
+            actions = [node.get(android_ns + "name") for node in filt.findall("action")]
+            categories = [node.get(android_ns + "name") for node in filt.findall("category")]
+            if "android.intent.action.MAIN" in actions and "android.intent.category.LAUNCHER" in categories:
+                is_launcher = True
+                break
+        if is_launcher:
+            component.set(android_ns + "icon", "@mipmap/ic_launcher")
+            component.set(android_ns + "roundIcon", "@mipmap/ic_launcher_round")
+            launcher_components += 1
+    if launcher_components == 0:
+        raise SystemExit("No MAIN/LAUNCHER activity or activity-alias found")
+    tree.write(manifest, encoding="utf-8", xml_declaration=True)
 
 activity_theme = None
 if manifest.exists():
