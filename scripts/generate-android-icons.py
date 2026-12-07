@@ -26,10 +26,16 @@ adaptive = '''<?xml version="1.0" encoding="utf-8"?>
 
 logo = (www / "naufal-farma-logo.svg").read_bytes()
 # Legacy launchers use a square icon; the round variant gets a true circular emerald field.
-round_logo = logo.decode("utf-8").replace(
-    '<rect x="1" y="1" width="62" height="62" rx="19" fill="url(#bg)"/>',
-    '<circle cx="32" cy="32" r="31" fill="url(#bg)"/>'
-).encode("utf-8")
+logo_text = logo.decode("utf-8")
+round_logo_text, replacements = re.subn(
+    r'<rect\\s+x="1"\\s+y="1"\\s+width="62"\\s+height="62"\\s+rx="19"\\s+fill="url\\(#bg\\)"\\s*/>',
+    '<circle cx="32" cy="32" r="31" fill="url(#bg)"/>',
+    logo_text,
+    count=1
+)
+if replacements != 1:
+    raise SystemExit("Expected emerald logo background shape was not found; refusing to generate a stale round icon.")
+round_logo = round_logo_text.encode("utf-8")
 for density, size in {"mdpi":48, "hdpi":72, "xhdpi":96, "xxhdpi":144, "xxxhdpi":192}.items():
     folder = res / f"mipmap-{density}"
     folder.mkdir(parents=True, exist_ok=True)
