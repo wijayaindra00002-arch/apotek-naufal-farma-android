@@ -1,4 +1,16 @@
-# Apotek Naufal Farma — Android POS\n\nPackage ID: `com.naufalfarma.pos`.\n\n- Android PDF save opens the system file picker using `ACTION_CREATE_DOCUMENT`.\n- Barcode scan uses bundled ZXing and Android camera permission.\n- Unit choices include PCS, BOX, BOTOL, STRIP, DUS, PACK, LUSIN, KARTON, TUBE, SACHET, ROLL, SET, UNIT, LEMBAR, KAPSUL, TABLET.\n\nGitHub Actions builds a debug APK on push to main or manual dispatch. Download the `Apotek-Naufal-Farma-debug` artifact after success. Device testing is still required.\n
+# Apotek Naufal Farma — Android POS
 
-## Android launcher icon assets
-The GitHub Actions build generates legacy launcher PNGs for mdpi, hdpi, xhdpi, xxhdpi and xxxhdpi, adaptive icon foreground/background resources, and Android 13+ monochrome themed icon. The original emerald N-and-capsule brand mark is retained. Generation runs before Capacitor sync and APK build.
+Package ID: `com.naufalfarma.pos`.
+
+- Android PDF save opens the system file picker using `ACTION_CREATE_DOCUMENT`.
+- Barcode scan uses bundled ZXing and Android camera permission.
+- Unit choices include PCS, BOX, BOTOL, STRIP, DUS, PACK, LUSIN, KARTON, TUBE, SACHET, ROLL, SET, UNIT, LEMBAR, KAPSUL, TABLET.
+- Release APK is built by GitHub Actions and uploaded as `Apotek-Naufal-Farma-release`.
+
+## Brand kit
+
+The canonical symbol is the emerald N-and-capsule mark in `www/naufal-farma-logo.svg`. The same logo is used in the app header, browser favicon, and generated report. Horizontal lockup and splash artwork are in `branding/`.
+
+The Android build generates legacy density launcher PNGs, adaptive launcher icons, Android 13+ monochrome icon, and a pearl-white native launch screen from the shared brand artwork. The generation runs after Capacitor sync and before the signed release build.
+
+See `branding/BRAND-GUIDE.md` for brand colors and usage rules. Device installation and visual verification are still required.
