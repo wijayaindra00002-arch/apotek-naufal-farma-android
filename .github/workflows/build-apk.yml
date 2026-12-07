@@ -61,8 +61,20 @@ jobs:
           test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           test -s android/app/src/main/res/drawable-nodpi/naufal_splash_art.png
           test -s android/app/src/main/res/drawable/naufal_splash.xml
-          grep -q 'android:icon="@mipmap/ic_launcher"' android/app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          m = Path('android/app/src/main/AndroidManifest.xml').read_text()
+          app = re.search(r'<application\b[^>]*>', m)
+          assert app and 'android:icon="@mipmap/ic_launcher"' in app.group(0), 'Application icon not configured'
+          launcher = re.search(r'<activity\b[^>]*>.*?android.intent.action.MAIN.*?android.intent.category.LAUNCHER.*?</activity>', m, re.S)
+          assert launcher, 'MAIN/LAUNCHER activity missing'
+          assert 'android:icon="@mipmap/ic_launcher"' in launcher.group(0), 'Launcher activity icon not configured'
+          assert 'android:roundIcon="@mipmap/ic_launcher_round"' in launcher.group(0), 'Launcher round icon not configured'
+          assert '<adaptive-icon' in Path('android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml').read_text()
+          PY
           grep -R -q '@drawable/naufal_splash' android/app/src/main/res/values
+
       - name: Configure persistent release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
