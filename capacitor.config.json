@@ -1,0 +1,7 @@
+{
+  "appId": "com.naufalfarma.pos",
+  "appName": "Apotek Naufal Farma",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": { "allowMixedContent": false }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Logo Apotek Naufal Farma</title>
+  <desc id="desc">Monogram N berwarna putih dengan simbol kapsul pada latar hijau emerald.</desc>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="5" x2="57" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35C99A"/>
+      <stop offset="1" stop-color="#087F60"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="39" y1="8" x2="55" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5FFFB"/>
+      <stop offset="1" stop-color="#B7F3DC"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="19" fill="url(#bg)"/>
+  <path d="M16 47V17l32 30V17" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-38 48 15)">
+    <rect x="39" y="9" width="19" height="9" rx="4.5" fill="url(#pill)"/>
+    <path d="M48.5 9v9" stroke="#138B69" stroke-width="1.5"/>
+  </g>
+</svg>
