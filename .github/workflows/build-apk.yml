@@ -26,16 +26,17 @@ jobs:
           mkdir -p android/app/src/main/java/com/naufalfarma/pos
           cp android-plugin/PdfSavePlugin.java android/app/src/main/java/com/naufalfarma/pos/PdfSavePlugin.java
           cp android-plugin/GoogleCodeScannerPlugin.java android/app/src/main/java/com/naufalfarma/pos/GoogleCodeScannerPlugin.java
+          cp android-plugin/ThermalPrinterPlugin.java android/app/src/main/java/com/naufalfarma/pos/ThermalPrinterPlugin.java
           printf '\ndependencies { implementation "com.google.android.gms:play-services-code-scanner:16.1.0" }\n' >> android/app/build.gradle
           python3 - <<'PY'
           from pathlib import Path
           nl = chr(10)
           p = Path('android/app/src/main/java/com/naufalfarma/pos/MainActivity.java')
           s = p.read_text()
-          import_line = 'import com.naufalfarma.pos.PdfSavePlugin;' + nl + 'import com.naufalfarma.pos.GoogleCodeScannerPlugin;'
+          import_line = 'import com.naufalfarma.pos.PdfSavePlugin;' + nl + 'import com.naufalfarma.pos.GoogleCodeScannerPlugin;' + nl + 'import com.naufalfarma.pos.ThermalPrinterPlugin;'
           if import_line not in s:
               s = s.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;' + nl + import_line)
-          if 'registerPlugin(GoogleCodeScannerPlugin.class);' not in s:
+          if 'registerPlugin(GoogleCodeScannerPlugin.class);' not in s or 'registerPlugin(ThermalPrinterPlugin.class);' not in s:
               s = s.replace(
                   'public class MainActivity extends BridgeActivity {',
                   'public class MainActivity extends BridgeActivity {' + nl +
@@ -43,6 +44,7 @@ jobs:
                   '    public void onCreate(android.os.Bundle savedInstanceState) {' + nl +
                   '        registerPlugin(PdfSavePlugin.class);' + nl +
                   '        registerPlugin(GoogleCodeScannerPlugin.class);' + nl +
+                  '        registerPlugin(ThermalPrinterPlugin.class);' + nl +
                   '        super.onCreate(savedInstanceState);' + nl +
                   '    }'
               )
@@ -50,8 +52,11 @@ jobs:
           manifest = Path('android/app/src/main/AndroidManifest.xml')
           m = manifest.read_text()
           permission = '<uses-permission android:name="android.permission.CAMERA" />'
+          bluetooth_permissions = (nl + '    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />' + nl + '    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />' + nl + '    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />' + nl + '    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />')
           if permission not in m:
               m = m.replace('<application', permission + nl + '    <application', 1)
+          if 'android.permission.BLUETOOTH_CONNECT' not in m:
+              m = m.replace('<application', bluetooth_permissions + nl + '    <application', 1)
           scanner_meta = '<meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode" />'
           if scanner_meta not in m:
               m = m.replace('</application>', '        ' + scanner_meta + nl + '    </application>')
