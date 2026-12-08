@@ -3,6 +3,7 @@
 Package ID: `com.naufalfarma.pos`.
 
 - Android PDF save opens the system file picker using `ACTION_CREATE_DOCUMENT`.
+- Thermal receipt printing supports paired Bluetooth Classic ESC/POS printers (58 mm / 80 mm) from the cashier after saving a sale; pair the printer in Android Bluetooth settings first.
 - Barcode scan uses Google ML Kit Code Scanner via Google Play services; the scanner UI is provided by Google.
 - Unit choices include PCS, BOX, BOTOL, STRIP, DUS, PACK, LUSIN, KARTON, TUBE, SACHET, ROLL, SET, UNIT, LEMBAR, KAPSUL, TABLET.
 - Release APK is built by GitHub Actions and uploaded as `Apotek-Naufal-Farma-release`.
