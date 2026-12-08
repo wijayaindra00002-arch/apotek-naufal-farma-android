@@ -684,6 +684,24 @@ html:not([data-theme="dark"]) .toast{background:#e3f6e9;color:#12452e;border:1px
 html:not([data-theme="dark"]) .modal-backdrop{background:rgba(17,37,25,.42)}
 @media(max-width:520px){html:not([data-theme="dark"]) #page-dashboard>.hero{box-shadow:0 13px 32px rgba(7,112,77,.16)}html:not([data-theme="dark"]) .bottom{bottom:max(9px,env(safe-area-inset-bottom))}}
 
+
+/* Dashboard text clipping fix: wrap names instead of ellipsis */
+#page-dashboard .hero-analytics .top-info{min-width:0;width:100%;overflow:visible}
+#page-dashboard .hero-analytics .top-label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:5px 8px;min-width:0;line-height:1.45;overflow:visible}
+#page-dashboard .hero-analytics .top-label span:first-child{display:block;min-width:0;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;line-height:1.45}
+#page-dashboard .hero-analytics .top-label b{display:block;white-space:nowrap;flex:none;text-align:right;font-size:9px;line-height:1.45}
+#page-dashboard .hero-analytics .top-row,#page-dashboard .hero-analytics .top-rank{min-width:0;overflow:visible;align-items:flex-start}
+#page-dashboard .hero-analytics .top-info .cat-track{margin-top:5px}
+#page-dashboard .hero-analytics .cat-label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:5px 8px;min-width:0;line-height:1.45}
+#page-dashboard .hero-analytics .cat-label span:first-child{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.45}
+#page-dashboard .hero-analytics .cat-label span:last-child{white-space:nowrap;text-align:right}
+#page-dashboard .hero-analytics .dash-card{min-width:0;overflow:visible}
+#page-dashboard .hero-analytics .dash-card-head h4,#page-dashboard .hero-analytics .dash-card-head p{overflow-wrap:anywhere}
+@media(max-width:390px){
+ #page-dashboard .hero-analytics .top-label{grid-template-columns:minmax(0,1fr)}
+ #page-dashboard .hero-analytics .top-label b{text-align:left}
+}
+
 </style></head>
 <body>
 <div class="wrap">
