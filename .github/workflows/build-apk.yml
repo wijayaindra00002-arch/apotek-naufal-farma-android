@@ -35,13 +35,14 @@ jobs:
           import_line = 'import com.naufalfarma.pos.PdfSavePlugin;' + nl + 'import com.naufalfarma.pos.GoogleCodeScannerPlugin;'
           if import_line not in s:
               s = s.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;' + nl + import_line)
-          if 'registerPlugin(PdfSavePlugin.class);' + nl + '        registerPlugin(GoogleCodeScannerPlugin.class);' not in s:
+          if 'registerPlugin(GoogleCodeScannerPlugin.class);' not in s:
               s = s.replace(
                   'public class MainActivity extends BridgeActivity {',
                   'public class MainActivity extends BridgeActivity {' + nl +
                   '    @Override' + nl +
                   '    public void onCreate(android.os.Bundle savedInstanceState) {' + nl +
                   '        registerPlugin(PdfSavePlugin.class);' + nl +
+                  '        registerPlugin(GoogleCodeScannerPlugin.class);' + nl +
                   '        super.onCreate(savedInstanceState);' + nl +
                   '    }'
               )
