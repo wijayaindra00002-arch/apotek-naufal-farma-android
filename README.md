@@ -3,7 +3,7 @@
 Package ID: `com.naufalfarma.pos`.
 
 - Android PDF save opens the system file picker using `ACTION_CREATE_DOCUMENT`.
-- Barcode scan uses bundled ZXing and Android camera permission.
+- Barcode scan uses Google ML Kit Code Scanner via Google Play services; the scanner UI is provided by Google.
 - Unit choices include PCS, BOX, BOTOL, STRIP, DUS, PACK, LUSIN, KARTON, TUBE, SACHET, ROLL, SET, UNIT, LEMBAR, KAPSUL, TABLET.
 - Release APK is built by GitHub Actions and uploaded as `Apotek-Naufal-Farma-release`.
 
