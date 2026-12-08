@@ -160,7 +160,7 @@ const d=$('reportDate').value||today();$('reportDate').value=d;
 const isSales=activeReportType==='sales';
 const ts=isSales?sales.filter(t=>t.date===d):transactions.filter(t=>t.date===d&&(t.type==='outbound'||!t.type));
 const items={};
-ts.forEach(t=>(t.items||[]).forEach(i=>{const k=i.id+'|'+i.name;if(!items[k])items[k]={id:i.id,name:i.name,qty:0,buy:num(i.buy),sell:num(i.sell),total:0};items[k].qty+=num(i.qty);items[k].total+=num(i.qty)*(isSales?num(i.sell):num(i.buy))}));
+ts.forEach(t=>(t.items||[]).forEach(i=>{const unitPrice=isSales?num(i.sell):num(i.buy),k=i.id+'|'+i.name+'|'+unitPrice;if(!items[k])items[k]={id:i.id,name:i.name,qty:0,buy:num(i.buy),sell:num(i.sell),total:0};items[k].qty+=num(i.qty);items[k].total+=num(i.qty)*(isSales?num(i.sell):num(i.buy))}));
 const arr=Object.values(items),total=arr.reduce((a,x)=>a+x.total,0);return {d,ts,arr,total,isSales}}
 function renderReport(){
 const {d,ts,arr,total,isSales}=getReportData();
