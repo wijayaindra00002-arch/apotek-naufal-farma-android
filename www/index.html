@@ -419,6 +419,146 @@ html[data-theme="dark"] .product .add{background:#174b3b;color:#b7f3dc}
  .btn:active,.nav:active{transform:scale(.97)}
 }
 
+
+/* Dashboard redesign v10 — visual-first, organic finance layout */
+#page-dashboard{--dash-ink:#f4fff9}
+#page-dashboard>.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(19px,4vw,30px);
+ border:0;border-radius:34px 34px 92px 34px;
+ color:#f4fff9;
+ background:linear-gradient(132deg,#064b39 0%,#087653 54%,#11966c 100%);
+ box-shadow:0 22px 52px rgba(5,75,53,.22)
+}
+#page-dashboard>.hero:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:clamp(230px,65vw,430px);height:clamp(230px,65vw,430px);
+ right:-24%;top:-48%;border-radius:46% 54% 62% 38%;
+ background:linear-gradient(145deg,rgba(189,255,219,.22),rgba(189,255,219,0));
+ transform:rotate(24deg)
+}
+#page-dashboard>.hero:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:230px;height:230px;right:-100px;bottom:-145px;top:auto;
+ border:1px solid rgba(224,255,237,.22);border-radius:42% 58% 55% 45%;
+ background:transparent;filter:none
+}
+#page-dashboard>.hero #heroDate{color:#c4ead7;font-size:11px;letter-spacing:.09em;font-weight:650}
+#page-dashboard>.hero .metrics{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:0;align-items:center;margin:23px 0 0;max-width:none}
+#page-dashboard>.hero .metric{min-width:0;min-height:0;padding:8px 12px 8px 0;display:flex;flex-direction:column;justify-content:center;gap:5px;background:transparent;border:0;border-radius:0}
+#page-dashboard>.hero .metric+.metric{padding-left:14px;border-left:1px solid rgba(239,255,246,.25)}
+#page-dashboard>.hero .metric strong{font-size:clamp(19px,5vw,30px);line-height:1.08;color:#fff;font-weight:800;letter-spacing:-1.1px;font-variant-numeric:tabular-nums}
+#page-dashboard>.hero .metric:nth-child(2) strong{font-size:clamp(21px,5.5vw,34px)}
+#page-dashboard>.hero .metric span{font-size:9px;line-height:1.35;color:#c7ead9;letter-spacing:.055em}
+#page-dashboard>.hero .quick{display:flex;gap:9px;margin-top:20px}
+#page-dashboard>.hero .quick .btn{min-height:41px;border-radius:999px;padding:9px 17px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.27);color:#fff}
+#page-dashboard>.hero .quick .btn.primary{background:#f4fff8;color:#07583f;border:0;box-shadow:0 7px 20px rgba(0,35,24,.2)}
+#page-dashboard .hero-analytics{margin-top:22px;padding-top:19px;border-top:1px solid rgba(240,255,246,.23)}
+#page-dashboard .hero-chart-title{align-items:flex-end}
+#page-dashboard .hero-chart-title .dash-kicker{color:#b7efd1}
+#page-dashboard .hero-chart-title h3{color:#fff;font-size:clamp(19px,4.6vw,24px);letter-spacing:-.55px}
+#page-dashboard .hero-chart-title p{color:#c8ead9}
+#page-dashboard .hero-chart-title .period-wrap{color:#d4f0e1}
+#page-dashboard .hero .period-wrap .field{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px}
+#page-dashboard .hero .period-wrap .field option{background:#fff;color:#17251e}
+#page-dashboard .hero-analytics .dash-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:17px 22px;margin-top:17px}
+#page-dashboard .hero-analytics .dash-card{min-width:0;padding:13px 0;background:transparent;color:#f4fff9;border:0;border-radius:0;box-shadow:none}
+#page-dashboard .hero-analytics .dash-card.dash-wide{grid-column:1/-1;padding:0 0 15px;border-bottom:1px solid rgba(240,255,246,.22)}
+#page-dashboard .hero-analytics .dash-card:not(.dash-wide){border-top:0}
+#page-dashboard .hero-analytics .dash-card-head h4{color:#fff;font-size:13px}
+#page-dashboard .hero-analytics .dash-card-head p{color:#c6e9d7}
+#page-dashboard .hero-analytics .chart-legend{color:#d7f4e5}
+#page-dashboard .hero-analytics .chart-legend i{background:#b8f2d1}
+#page-dashboard .hero-analytics .chart-area{margin-top:10px;padding:8px 4px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:25px 25px 44px 25px}
+#page-dashboard .hero-analytics .chart-gridline{stroke:rgba(238,255,245,.17)}
+#page-dashboard .hero-analytics .chart-label{fill:#c7ead8}
+#page-dashboard .hero-analytics .chart-line{stroke:#c2f5d6;stroke-width:3.4}
+#page-dashboard .hero-analytics .chart-fill{fill:#b8f2d1;opacity:.16}
+#page-dashboard .hero-analytics .chart-dot{fill:#075d43;stroke:#d6ffe6}
+#page-dashboard .hero-analytics .category-chart,#page-dashboard .hero-analytics .top-products{gap:11px;margin-top:12px}
+#page-dashboard .hero-analytics .cat-label,#page-dashboard .hero-analytics .top-label{color:#f1fff7;font-size:10px}
+#page-dashboard .hero-analytics .cat-label span:last-child,#page-dashboard .hero-analytics .top-label span:last-child{color:#d0eddd}
+#page-dashboard .hero-analytics .cat-track{background:rgba(255,255,255,.16)}
+#page-dashboard .hero-analytics .cat-fill{background:linear-gradient(90deg,#b7efce,#e0ffe9)}
+#page-dashboard .hero-analytics .rank-no{background:rgba(255,255,255,.14);color:#d9fbe7}
+#page-dashboard .hero-analytics .dash-empty{color:#d0eddd}
+#page-dashboard .hero-analytics .dash-foot{color:#c9e9d8;border-top:1px solid rgba(240,255,246,.2);padding-top:13px}
+#page-dashboard .hero-analytics .dash-foot .btn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff}
+#page-dashboard .inventory-status{position:relative;overflow:hidden;margin-top:17px;padding:19px 20px 18px;border:0;border-radius:30px 30px 30px 68px;background:linear-gradient(125deg,#e7f5c9 0%,#d4edaa 55%,#c0e38d 100%);box-shadow:0 14px 35px rgba(79,125,37,.12);color:#173d2b}
+#page-dashboard .inventory-status:after{content:"";position:absolute;width:170px;height:170px;right:-68px;top:-96px;border:1px solid rgba(58,110,37,.16);border-radius:43% 57% 59% 41%;pointer-events:none}
+#page-dashboard .inventory-status .dash-kicker{color:#527c39}
+#page-dashboard .inventory-status-head h3{color:#173d2b;font-size:18px}
+#page-dashboard .inventory-status-head p{color:#55714a}
+#page-dashboard .inventory-status-actions .btn{background:rgba(255,255,255,.5);border:1px solid rgba(70,110,48,.18);color:#285334;border-radius:999px}
+#page-dashboard .stock-status-grid{gap:0;margin-top:13px}
+#page-dashboard .stock-status{position:relative;z-index:1;padding:9px 8px;background:transparent;border:0;border-radius:0;text-align:left;align-items:flex-start}
+#page-dashboard .stock-status+.stock-status{border-left:1px solid rgba(56,100,38,.2);padding-left:15px}
+#page-dashboard .stock-status strong{font-size:clamp(23px,5vw,30px);color:#174b2d}
+#page-dashboard .stock-status span{color:#55714a}
+#page-dashboard .stock-status.zero strong{color:#8c5a08}
+#page-dashboard .stock-status.negative strong{color:#a32e35}
+#page-dashboard>.dash-head{margin:25px 3px 9px}
+#page-dashboard>.dash-head .dash-kicker{color:var(--green)}
+#page-dashboard>.dash-head h3{font-size:19px;margin:2px 0}
+#page-dashboard>.dash-head p{display:none}
+#page-dashboard>.dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+#page-dashboard>.dash-kpis .dash-kpi{padding:13px 8px 14px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#page-dashboard>.dash-kpis .dash-kpi:nth-child(odd){border-right:1px solid var(--line);padding-right:15px}
+#page-dashboard>.dash-kpis .dash-kpi:nth-child(even){padding-left:15px}
+#page-dashboard>.dash-kpis .kpi-top{font-size:10px;line-height:1.35}
+#page-dashboard>.dash-kpis .kpi-icon{width:auto;height:auto;background:transparent;font-size:16px}
+#page-dashboard>.dash-kpis .dash-kpi strong{font-size:clamp(19px,4.8vw,25px);margin:8px 0 2px;letter-spacing:-.8px}
+#page-dashboard>.dash-kpis .dash-kpi small{font-size:9px;line-height:1.35}
+html[data-theme="dark"] #page-dashboard .inventory-status{background:linear-gradient(125deg,#344c2b,#2d4328 55%,#263d27);color:#edf8e8}
+html[data-theme="dark"] #page-dashboard .inventory-status .dash-kicker{color:#c0e7a3}
+html[data-theme="dark"] #page-dashboard .inventory-status-head h3{color:#f1faec}
+html[data-theme="dark"] #page-dashboard .inventory-status-head p,html[data-theme="dark"] #page-dashboard .stock-status span{color:#c2d9b5}
+html[data-theme="dark"] #page-dashboard .inventory-status-actions .btn{background:#435b3a;color:#f1faec;border-color:#607653}
+html[data-theme="dark"] #page-dashboard .stock-status strong{color:#d7f4bd}
+html[data-theme="dark"] #page-dashboard .stock-status.zero strong{color:#f3c979}
+html[data-theme="dark"] #page-dashboard .stock-status.negative strong{color:#ff9a9f}
+@media(max-width:520px){
+ #page-dashboard>.hero{padding:18px 16px 19px;border-radius:27px 27px 72px 27px}
+ #page-dashboard>.hero .metrics{grid-template-columns:.85fr 1.35fr .8fr;margin-top:20px}
+ #page-dashboard>.hero .metric{padding-right:7px;gap:4px}
+ #page-dashboard>.hero .metric+.metric{padding-left:9px}
+ #page-dashboard>.hero .metric strong{font-size:clamp(16px,4.7vw,22px);letter-spacing:-.7px}
+ #page-dashboard>.hero .metric:nth-child(2) strong{font-size:clamp(19px,5.1vw,25px)}
+ #page-dashboard>.hero .metric span{font-size:8px;letter-spacing:.02em}
+ #page-dashboard>.hero .quick{margin-top:17px}
+ #page-dashboard .hero-chart-title{align-items:flex-start}
+ #page-dashboard .hero-chart-title h3{font-size:18px}
+ #page-dashboard .hero-analytics .dash-grid{grid-template-columns:1fr 1fr;gap:8px 14px}
+ #page-dashboard .hero-analytics .dash-card.dash-wide{grid-column:1/-1}
+ #page-dashboard .hero-analytics .dash-card:not(.dash-wide){padding:11px 0 5px}
+ #page-dashboard .hero-analytics .dash-card-head h4{font-size:12px}
+ #page-dashboard .hero-analytics .dash-card-head p{font-size:9px}
+ #page-dashboard .hero-analytics .chart-area{border-radius:20px 20px 36px 20px;padding:5px 2px}
+ #page-dashboard .inventory-status{padding:16px 15px 14px;border-radius:24px 24px 24px 52px}
+ #page-dashboard .inventory-status-head{align-items:center;flex-wrap:nowrap}
+ #page-dashboard .inventory-status-head h3{font-size:16px}
+ #page-dashboard .inventory-status-actions{gap:5px}
+ #page-dashboard .inventory-status-actions .btn{font-size:9px;padding:7px 9px;min-height:34px}
+ #page-dashboard .stock-status{padding:8px 5px}
+ #page-dashboard .stock-status+.stock-status{padding-left:10px}
+ #page-dashboard .stock-status strong{font-size:23px}
+ #page-dashboard .stock-status span{font-size:9px}
+ #page-dashboard>.dash-head{margin-top:21px}
+ #page-dashboard>.dash-kpis{gap:0 9px}
+ #page-dashboard>.dash-kpis .dash-kpi:nth-child(odd){padding-right:9px}
+ #page-dashboard>.dash-kpis .dash-kpi:nth-child(even){padding-left:9px}
+ #page-dashboard>.dash-kpis .dash-kpi strong{font-size:19px}
+}
+@media(max-width:365px){
+ #page-dashboard>.hero .metric span{font-size:7px}
+ #page-dashboard .inventory-status-head{flex-wrap:wrap}
+ #page-dashboard .inventory-status-actions{width:100%}
+ #page-dashboard .inventory-status-actions .btn{flex:1}
+ #page-dashboard .hero-analytics .dash-grid{grid-template-columns:1fr}
+ #page-dashboard .hero-analytics .dash-card.dash-wide{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){#page-dashboard *{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head>
 <body>
 <div class="wrap">
