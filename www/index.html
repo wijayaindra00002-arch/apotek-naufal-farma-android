@@ -146,6 +146,98 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Visual system refinement — layout and styling only; preserve existing behavior */
+:root{
+ --surface-shadow:0 10px 28px rgba(24,42,34,.065);
+ --surface-shadow-hover:0 14px 34px rgba(24,42,34,.10);
+ --focus-ring:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent);
+}
+body{letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+button,.btn,.tab,.nav,.more-link{ -webkit-tap-highlight-color:transparent;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease,color .18s ease}
+button:focus-visible,.btn:focus-visible,.tab:focus-visible,.nav:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:900px}
+.top{min-height:48px}
+.brand h1{font-weight:800;letter-spacing:.035em}
+.brand small{letter-spacing:.09em;font-weight:650}
+.page>.section-head{padding:3px 2px 12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.page>.section-head h3{font-size:clamp(18px,4vw,21px);font-weight:800;letter-spacing:-.025em}
+.page>p.small.muted{line-height:1.6;max-width:68ch}
+.glass,.dash-card,.dash-kpi,.inventory-status{box-shadow:var(--surface-shadow)}
+.glass{border-radius:20px}
+.dash-card,.dash-kpi{border-radius:18px}
+.inventory-status{border-radius:20px}
+.search-scan-row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:9px;align-items:stretch;margin:12px 0 14px}
+.search-scan-row .search{min-width:0;min-height:48px;border-radius:14px;padding:12px 14px}
+.search-scan-row .scan-search-btn{width:48px;min-height:48px;border-radius:14px}
+.field,.search{font-size:14px;min-height:44px}
+input::placeholder{color:var(--muted);opacity:.78}
+.btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;font-weight:700;line-height:1.25}
+.btn.primary{box-shadow:0 5px 13px color-mix(in srgb,var(--green) 18%,transparent)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.product-list{gap:9px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 14px rgba(20,35,28,.035);padding:13px}
+.product .name{font-size:13px;line-height:1.45}
+.product .meta{line-height:1.45}
+.product .add{flex:0 0 40px;width:40px;height:40px;font-size:21px;border-radius:12px}
+.cart{border-radius:19px}
+.cart-row{gap:12px}
+.qty button{width:32px;height:32px;font-size:16px}
+.total{gap:12px;flex-wrap:wrap}
+.total strong{display:block;line-height:1.2;margin-top:3px}
+.table-wrap{border:1px solid var(--line);border-radius:16px;background:var(--panel);overscroll-behavior-x:contain}
+.table{min-width:640px}
+.table th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font-size:10px;letter-spacing:.045em;text-transform:uppercase;z-index:1}
+.table td{font-size:12px;line-height:1.45}
+.tag{border:1px solid var(--line);border-radius:8px;font-weight:650}
+.tabs{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.tab{min-height:39px;font-weight:700}
+.report-paper{box-shadow:0 5px 18px rgba(0,0,0,.06)}
+.report-kpis>div{border-radius:13px}
+.report-kpis b{font-size:clamp(11px,2.6vw,14px)}
+.modal{backdrop-filter:blur(5px)}
+.modal-card{box-shadow:0 18px 60px rgba(0,0,0,.2)}
+.formgrid label{display:block;font-weight:650;line-height:1.4}
+.formgrid input,.formgrid select{min-height:43px}
+.bottom{width:min(94%,480px);padding:6px;border-radius:19px}
+.nav{min-height:57px;border-radius:13px}
+.more-menu{border-radius:18px}
+.more-link{font-weight:700}
+.toast{max-width:calc(100vw - 28px);white-space:normal;text-align:center;line-height:1.4}
+@media(hover:hover){
+ .btn:not(:disabled):hover,.tab:hover,.more-link:hover{box-shadow:var(--surface-shadow-hover);border-color:color-mix(in srgb,var(--green) 42%,var(--line))}
+ .product:hover{box-shadow:var(--surface-shadow-hover);transform:translateY(-1px)}
+ .nav:hover{background:color-mix(in srgb,var(--green) 9%,transparent)}
+}
+html[data-theme="dark"] .glass,
+html[data-theme="dark"] .dash-card,
+html[data-theme="dark"] .dash-kpi,
+html[data-theme="dark"] .inventory-status{box-shadow:0 12px 30px rgba(0,0,0,.16)}
+html[data-theme="dark"] .product{background:var(--panel);box-shadow:none}
+html[data-theme="dark"] .table-wrap{background:var(--panel)}
+html[data-theme="dark"] .table th{background:#252b2e;color:#b9c5c0}
+html[data-theme="dark"] .report-paper{box-shadow:none}
+html[data-theme="dark"] .btn.primary{box-shadow:0 5px 14px rgba(0,0,0,.18)}
+@media(max-width:520px){
+ .page>.section-head{padding-bottom:10px}
+ .search-scan-row{grid-template-columns:minmax(0,1fr) 46px;gap:7px}
+ .search-scan-row .scan-search-btn{width:46px}
+ .cart{padding:12px}
+ .cart-row{align-items:flex-start}
+ .bottom{width:calc(100% - 20px)}
+ .nav{min-height:55px}
+ .dash-card{padding:13px}
+ .inventory-status{padding:13px}
+}
+@media(min-width:760px){
+ .wrap{padding-left:22px;padding-right:22px}
+ .page>.section-head h3{font-size:22px}
+ .search-scan-row{max-width:720px}
+}
+@media(prefers-reduced-motion:reduce){
+ button,.btn,.tab,.nav,.more-link,.product{transition:none!important}
+}
+
 </style></head>
 <body>
 <div class="wrap">
