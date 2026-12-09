@@ -1,0 +1,96 @@
+/* Naufal Farma — focused contrast, asset placement and motion refinement.
+   Visual-only layer. No business logic, data, routes or control handlers changed. */
+
+/* Accessible text contrast on the light theme. */
+:root{
+  --muted:#52615a;
+  --line:rgba(29,48,39,.16);
+}
+.table th{color:#40534a;background:#f3f7f4;font-weight:750}
+.notice{color:#14583f;background:#e7f5ed;border-color:#b8dfc9}
+.tag{color:#40534a;background:#e9efeb;border:1px solid #d7e2db}
+.tab{color:#52615a;background:#f8faf8;border-color:#cbd8d0}
+.tab.active{color:#075b43;background:#dff3e8;border-color:#73bd98}
+.inventory-filter{color:#40534a}
+.field::placeholder,.search::placeholder{color:#68776f;opacity:1}
+.btn:not(.primary):not(.danger){color:#34483e}
+.stock-ok{color:#08734f}
+.stock-neg{color:#ad2634}
+
+/* Improve focus visibility without changing control geometry or behavior. */
+:where(button,.btn,.nav,.tab,.field,.search,select,input,textarea,[role="button"]):focus-visible{
+  outline:3px solid #087f60;
+  outline-offset:3px;
+}
+:where(button,.btn,.nav,.tab):disabled{opacity:.58;filter:none}
+
+/* Asset placement: reserve a clear text column and keep illustrations contained. */
+.hero.hero-executive{background-position:center,right center,center,center;background-size:cover,min(68%,520px) auto,cover,cover}
+.hero-executive .hero-intro{gap:14px}
+.hero-pharmacist-art{width:clamp(92px,25vw,138px);max-height:126px;object-position:center;filter:drop-shadow(0 8px 12px rgba(0,0,0,.22))}
+.visual-banner{min-height:94px;gap:14px;padding:11px 14px}
+.visual-banner img{width:clamp(88px,24vw,116px);height:76px;object-fit:contain;object-position:center}
+.expanded-asset-banner{min-height:100px}
+.expanded-asset-banner img{max-width:30%;height:78px;object-fit:contain}
+.asset-decorated{isolation:isolate}
+.asset-decorated::after{z-index:0;opacity:.085;right:10px;bottom:8px;pointer-events:none}
+.asset-decorated>*{position:relative;z-index:1}
+#page-pos .cart::after,#page-outbound .cart::after{opacity:.075;width:96px;height:72px}
+#page-inventory .table-wrap::after{opacity:.055;width:76px;height:58px}
+#page-price #priceResults{background-size:78px auto;background-position:right 12px bottom 8px}
+#thermalPrinterStatus{background-size:64px 48px;padding-right:76px}
+.empty-visual-art{opacity:.96;filter:drop-shadow(0 5px 10px rgba(10,65,43,.10))}
+html[data-theme="dark"] .empty-visual-art{filter:drop-shadow(0 5px 10px rgba(0,0,0,.2))}
+
+/* Restrained motion: short, consistent feedback instead of constant movement. */
+.btn,.nav,.tab,.product,.dash-kpi,.dash-card,.visual-banner img,.asset-decorated::after{
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,
+    border-color .22s ease,background-color .22s ease,opacity .22s ease,filter .22s ease;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .visual-banner img{animation:naufalFloat 5.8s ease-in-out infinite}
+  .btn:hover,.tab:hover{transform:translateY(-1px)}
+  .nav:hover .ui-icon{transform:translateY(-2px)}
+  .product:hover,.dash-kpi:hover,.dash-card:hover{transform:translateY(-2px)}
+  .asset-decorated:hover::after{opacity:.14;transform:translateY(-2px)}
+}
+.btn:active,.nav:active,.tab:active,.product:active{transform:scale(.985)}
+@keyframes nfSoftReveal{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .page.active .section-head{animation:nfSoftReveal .28s ease-out both}
+  .page.active .visual-banner{animation:nfSoftReveal .34s ease-out both}
+}
+
+/* Dark theme contrast and asset separation. */
+html[data-theme="dark"]{
+  --muted:#c0cbc5;
+  --line:rgba(231,237,235,.18);
+}
+html[data-theme="dark"] .table th{color:#e0eee6;background:#303a36}
+html[data-theme="dark"] .notice{color:#c9f3dc;background:#173c2d;border-color:#32664d}
+html[data-theme="dark"] .tag{color:#d2ded7;background:#35413b;border-color:#4b5a51}
+html[data-theme="dark"] .tab{color:#c0cbc5;background:#303735;border-color:#4b5851}
+html[data-theme="dark"] .tab.active{color:#c8f6df;background:#174b37;border-color:#438b66}
+html[data-theme="dark"] .inventory-filter{color:#dce9e1}
+html[data-theme="dark"] .field::placeholder,html[data-theme="dark"] .search::placeholder{color:#b2c0b8}
+html[data-theme="dark"] .btn:not(.primary):not(.danger){color:#e2eee7}
+html[data-theme="dark"] :where(button,.btn,.nav,.tab,.field,.search,select,input,textarea,[role="button"]):focus-visible{outline-color:#72e0b1}
+html[data-theme="dark"] .asset-decorated::after{opacity:.105;filter:saturate(.85) brightness(1.12)}
+html[data-theme="dark"] #page-pos .cart::after,html[data-theme="dark"] #page-outbound .cart::after{opacity:.09}
+html[data-theme="dark"] #page-inventory .table-wrap::after{opacity:.07}
+
+/* Compact Android screens: never let artwork compete with labels or values. */
+@media(max-width:390px){
+  .hero.hero-executive{background-position:center,right bottom,center,center;background-size:cover,82% auto,cover,cover}
+  .hero-pharmacist-art{width:clamp(78px,23vw,96px);max-height:100px}
+  .visual-banner{gap:9px;padding:9px 10px;min-height:84px}
+  .visual-banner img{width:82px;height:64px}
+  .expanded-asset-banner img{max-width:27%;height:66px}
+  #thermalPrinterStatus{background-size:52px 40px;padding-right:60px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
