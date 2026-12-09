@@ -20,6 +20,14 @@
   });
  }
  function init(){
+  const visualTargets=[
+   "#page-dashboard .inventory-status","#page-dashboard .dash-kpi","#page-dashboard .dash-card",
+   "#page-pos .cart","#page-outbound .cart","#page-inventory .inventory-tools",
+   "#page-inventory .inventory-filters","#page-inventory .table-wrap",
+   "#page-reports .glass","#page-settings .glass","#cameraOverlay .camera-frame",
+   "#thermalPrinterStatus"
+  ];
+  visualTargets.forEach(selector=>document.querySelectorAll(selector).forEach(el=>el.classList.add("asset-decorated")));
   decorate(document);
   const observer=new MutationObserver(records=>records.forEach(record=>{
    record.addedNodes.forEach(node=>{if(node.nodeType===1){if(node.matches?.(".empty"))decorate(node.parentNode);decorate(node)}});

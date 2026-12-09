@@ -22,10 +22,10 @@ html[data-theme="dark"] .asset-decorated::after{opacity:.16;filter:saturate(.8) 
 #page-inventory .table-wrap::after{background-image:url("realistic/illustrations/medicine-capsules.svg");width:100px;height:75px}
 #page-reports .glass::after{background-image:url("realistic/illustrations/reports-hero.svg");width:120px;height:90px}
 #page-settings> .glass:first-of-type::after{background-image:url("realistic/illustrations/health-check.svg")}
-#page-settings> .glass:nth-of-type(2)::after{background-image:url("../illustrations/printer-bluetooth.svg");width:118px;height:88px}
+#page-settings> .glass:nth-of-type(2)::after{background-image:url("illustrations/printer-bluetooth.svg");width:118px;height:88px}
 #cameraOverlay .camera-frame::after{content:"";position:absolute;right:12px;bottom:12px;width:74px;height:60px;background:url("realistic/illustrations/barcode-scanner-hero.svg") center/contain no-repeat;opacity:.22;pointer-events:none}
 #modal .modal-head::after{content:"";display:inline-block;vertical-align:middle;width:48px;height:38px;margin-left:auto;background:url("realistic/illustrations/medicine-capsules.svg") center/contain no-repeat;opacity:.7}
-#thermalPrinterStatus{background-image:url("../illustrations/printer-bluetooth.svg");background-position:right 8px center;background-repeat:no-repeat;background-size:76px 56px;padding-right:82px}
+#thermalPrinterStatus{background-image:url("illustrations/printer-bluetooth.svg");background-position:right 8px center;background-repeat:no-repeat;background-size:76px 56px;padding-right:82px}
 .empty.has-visual-empty{display:flex;align-items:center;gap:12px;min-height:88px;text-align:left}
 .empty-visual-art{width:86px;height:68px;object-fit:contain;flex:0 0 86px;opacity:.9}
 @media(max-width:370px){.asset-decorated::after{width:58px;height:48px;opacity:.1}.empty-visual-art{width:68px;height:56px;flex-basis:68px}#thermalPrinterStatus{background-size:58px 44px;padding-right:64px}}
