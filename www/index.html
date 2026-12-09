@@ -898,14 +898,14 @@ html[data-theme="dark"] .nav.active{color:#a9f0ca}
 /* Premium organic analytics chart: smooth curve, rounded bars, touch tooltip */
 #page-dashboard .hero-analytics .dash-card{border-radius:22px 22px 34px 22px;overflow:visible}
 #page-dashboard .hero-analytics .chart-area{position:relative;overflow:visible;padding:8px 4px 4px;border-radius:22px 22px 38px 22px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));touch-action:pan-y}
-#page-dashboard .hero-analytics .chart-area svg{overflow:visible;max-height:none;min-height:176px}
+#page-dashboard .hero-analytics .chart-area svg{overflow:visible;max-height:none;min-height:0}
 #page-dashboard .hero-analytics .chart-gridline{stroke:rgba(231,255,243,.16);stroke-dasharray:3 5}
 #page-dashboard .hero-analytics .chart-label{fill:#d2eee1;font-size:10px}
 #page-dashboard .hero-analytics .chart-fill{fill:url(#trendAreaGradient);opacity:1;animation:trendAreaIn .75s ease both}
 #page-dashboard .hero-analytics .chart-bar{fill:url(#trendBarGradient);transform-box:fill-box;transform-origin:center bottom;animation:trendBarIn .65s cubic-bezier(.2,.75,.25,1) both}
 #page-dashboard .hero-analytics .chart-line{stroke:#c2f5d6;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:trendLineIn 1s cubic-bezier(.2,.7,.2,1) forwards;filter:drop-shadow(0 2px 5px rgba(5,60,43,.22))}
-#page-dashboard .hero-analytics .chart-dot{fill:#086b4d;stroke:#d8ffea;stroke-width:2.4;pointer-events:none;transition:r .18s ease,fill .18s ease}
-#page-dashboard .hero-analytics .chart-dot.is-active{fill:#fff;stroke:#b6f4d5;r:6;filter:drop-shadow(0 0 5px rgba(210,255,230,.75))}
+#page-dashboard .hero-analytics .chart-dot{fill:#086b4d;stroke:#d8ffea;stroke-width:2.4;pointer-events:none;transform-box:fill-box;transform-origin:center;transition:transform .18s ease,fill .18s ease}
+#page-dashboard .hero-analytics .chart-dot.is-active{fill:#fff;stroke:#b6f4d5;transform:scale(1.55);filter:drop-shadow(0 0 5px rgba(210,255,230,.75))}
 #page-dashboard .hero-analytics .chart-hit{fill:transparent;stroke:transparent;cursor:crosshair;outline:none;pointer-events:all}
 #page-dashboard .hero-analytics .chart-hit:focus-visible{stroke:#e5fff0;stroke-width:2;stroke-dasharray:3 3}
 #page-dashboard .hero-analytics .chart-tooltip{position:absolute;z-index:5;min-width:138px;max-width:170px;padding:10px 12px;border:1px solid rgba(214,255,234,.3);border-radius:14px;background:rgba(5,67,49,.96);color:#fff;box-shadow:0 10px 28px rgba(0,25,18,.25);display:grid;gap:3px;opacity:0;transform:translateY(5px) scale(.97);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
@@ -962,7 +962,7 @@ html[data-theme="dark"] .nav.active{color:#a9f0ca}
  #page-dashboard .hero .metric{padding:10px 7px;min-height:72px;border-radius:14px 14px 21px 14px}
  #page-dashboard .hero .metric strong{font-size:clamp(15px,4vw,19px)}
  #page-dashboard .hero .metric span{font-size:9px}
- #page-dashboard .quick{display:grid;grid-template-columns:1.1fr 1fr 1fr}
+ #page-dashboard .quick{display:grid;grid-template-columns:1fr 1fr}
  #page-dashboard .quick .btn{padding:9px 7px;font-size:10px;white-space:nowrap}
  #page-dashboard .inventory-status{padding:13px;border-radius:21px 21px 30px 21px}
  #page-dashboard .stock-status{padding:10px 5px;min-height:70px}
