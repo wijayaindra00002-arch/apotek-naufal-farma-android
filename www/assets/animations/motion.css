@@ -1,0 +1,2 @@
+/* Apotek Naufal Farma — shared local motion helpers */
+.naufal-float{animation:naufalFloat 2.8s ease-in-out infinite}.naufal-spin{animation:naufalSpin 1.1s linear infinite}@keyframes naufalFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes naufalSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.naufal-float,.naufal-spin{animation:none!important}}
