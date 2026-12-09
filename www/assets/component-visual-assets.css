@@ -1,0 +1,32 @@
+/* Component-wide pharmacy asset layer. Decorative only: no controls, data, or event handlers changed. */
+.asset-decorated{position:relative;isolation:isolate;overflow:hidden}
+.asset-decorated::after{content:"";position:absolute;z-index:0;right:8px;bottom:5px;width:clamp(64px,18vw,112px);height:clamp(52px,13vw,86px);background-position:center;background-repeat:no-repeat;background-size:contain;opacity:.13;pointer-events:none;transition:opacity .25s ease,transform .35s ease}
+.asset-decorated>*{position:relative;z-index:1}
+.asset-decorated:hover::after{opacity:.23;transform:translateY(-3px) rotate(-3deg)}
+html[data-theme="dark"] .asset-decorated::after{opacity:.16;filter:saturate(.8) brightness(1.15)}
+#page-dashboard .hero-analytics .dash-card:nth-child(1)::after{background-image:url("realistic/illustrations/reports-hero.svg");width:120px;height:90px}
+#page-dashboard .hero-analytics .dash-card:nth-child(2)::after{background-image:url("realistic/illustrations/medicine-assortment.svg")}
+#page-dashboard .hero-analytics .dash-card:nth-child(3)::after{background-image:url("realistic/illustrations/medicine-capsules.svg")}
+#page-dashboard .inventory-status::after{background-image:url("realistic/illustrations/inventory-hero.svg");width:130px;height:88px}
+#page-dashboard .dash-kpi:nth-child(1)::after{background-image:url("realistic/illustrations/pharmacy-delivery.svg")}
+#page-dashboard .dash-kpi:nth-child(2)::after{background-image:url("realistic/illustrations/health-check.svg")}
+#page-dashboard .dash-kpi:nth-child(3)::after{background-image:url("realistic/illustrations/medicine-assortment.svg")}
+#page-dashboard .dash-kpi:nth-child(4)::after{background-image:url("realistic/illustrations/first-aid-kit.svg")}
+#page-pos .cart::after{background-image:url("realistic/illustrations/medicine-assortment.svg");width:118px;height:90px}
+#page-pos #saleHistoryRows{position:relative}
+#page-pos #saleHistoryRows:empty::after{content:"";display:block;height:70px;background:url("realistic/illustrations/pharmacy-delivery.svg") right center/contain no-repeat;opacity:.22}
+#page-price #priceResults{background-image:url("realistic/illustrations/vitamin-bottle.svg");background-position:right bottom;background-repeat:no-repeat;background-size:100px auto}
+#page-outbound .cart::after{background-image:url("realistic/illustrations/first-aid-kit.svg")}
+#page-inventory .inventory-tools::after{background-image:url("realistic/illustrations/inventory-hero.svg")}
+#page-inventory .inventory-filters::after{background-image:url("realistic/illustrations/medicine-assortment.svg");width:76px;height:55px;opacity:.1}
+#page-inventory .table-wrap::after{background-image:url("realistic/illustrations/medicine-capsules.svg");width:100px;height:75px}
+#page-reports .glass::after{background-image:url("realistic/illustrations/reports-hero.svg");width:120px;height:90px}
+#page-settings> .glass:first-of-type::after{background-image:url("realistic/illustrations/health-check.svg")}
+#page-settings> .glass:nth-of-type(2)::after{background-image:url("../illustrations/printer-bluetooth.svg");width:118px;height:88px}
+#cameraOverlay .camera-frame::after{content:"";position:absolute;right:12px;bottom:12px;width:74px;height:60px;background:url("realistic/illustrations/barcode-scanner-hero.svg") center/contain no-repeat;opacity:.22;pointer-events:none}
+#modal .modal-head::after{content:"";display:inline-block;vertical-align:middle;width:48px;height:38px;margin-left:auto;background:url("realistic/illustrations/medicine-capsules.svg") center/contain no-repeat;opacity:.7}
+#thermalPrinterStatus{background-image:url("../illustrations/printer-bluetooth.svg");background-position:right 8px center;background-repeat:no-repeat;background-size:76px 56px;padding-right:82px}
+.empty.has-visual-empty{display:flex;align-items:center;gap:12px;min-height:88px;text-align:left}
+.empty-visual-art{width:86px;height:68px;object-fit:contain;flex:0 0 86px;opacity:.9}
+@media(max-width:370px){.asset-decorated::after{width:58px;height:48px;opacity:.1}.empty-visual-art{width:68px;height:56px;flex-basis:68px}#thermalPrinterStatus{background-size:58px 44px;padding-right:64px}}
+@media(prefers-reduced-motion:reduce){.asset-decorated::after{transition:none}}
