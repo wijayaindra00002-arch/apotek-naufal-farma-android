@@ -199,3 +199,29 @@ html[data-theme="dark"] .bottom{background:rgba(25,33,31,.94);border-color:#4653
 #page-outbound .expanded-asset-banner img{width:108px}
 html[data-theme="dark"] .expanded-asset-banner img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.2))}
 @media(max-width:370px){.expanded-asset-banner{padding:9px 11px;gap:8px}.expanded-asset-banner img{width:88px;height:72px;flex-basis:88px}.expanded-asset-banner b{font-size:12px}}
+
+/* Hero Dashboard image background — decorative layer only */
+.hero.hero-executive{
+ background-image:
+  linear-gradient(90deg,rgba(7,48,36,.98) 0%,rgba(8,54,40,.91) 43%,rgba(8,54,40,.58) 100%),
+  url("realistic/illustrations/hero-pharmacy-background.svg"),
+  radial-gradient(ellipse at 88% 4%,rgba(75,220,166,.22),transparent 34%),
+  linear-gradient(132deg,#123f32 0%,#0d3028 52%,#10251f 100%);
+ background-repeat:no-repeat;
+ background-position:center, right center, center, center;
+ background-size:cover, min(76%,560px) auto, cover, cover;
+}
+.hero.hero-executive .hero-intro{position:relative;z-index:1}
+.hero.hero-executive .hero-pharmacist-art{position:relative;z-index:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28))}
+.hero.hero-executive .metrics,.hero.hero-executive .quick,.hero.hero-executive .hero-topline{position:relative;z-index:1}
+html[data-theme="dark"] .hero.hero-executive{
+ background-image:
+  linear-gradient(90deg,rgba(16,38,30,.98) 0%,rgba(16,43,33,.91) 45%,rgba(16,43,33,.62) 100%),
+  url("realistic/illustrations/hero-pharmacy-background.svg"),
+  radial-gradient(ellipse at 88% 4%,rgba(75,220,166,.16),transparent 34%),
+  linear-gradient(132deg,#172d27 0%,#14241f 55%,#111d19 100%);
+}
+@media(max-width:620px){
+ .hero.hero-executive{background-position:center,right bottom,center,center;background-size:cover,94% auto,cover,cover}
+}
+@media(prefers-reduced-motion:reduce){.hero.hero-executive{background-attachment:scroll}}
