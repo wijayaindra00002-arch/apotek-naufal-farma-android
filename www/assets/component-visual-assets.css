@@ -30,3 +30,10 @@ html[data-theme="dark"] .asset-decorated::after{opacity:.16;filter:saturate(.8) 
 .empty-visual-art{width:86px;height:68px;object-fit:contain;flex:0 0 86px;opacity:.9}
 @media(max-width:370px){.asset-decorated::after{width:58px;height:48px;opacity:.1}.empty-visual-art{width:68px;height:56px;flex-basis:68px}#thermalPrinterStatus{background-size:58px 44px;padding-right:64px}}
 @media(prefers-reduced-motion:reduce){.asset-decorated::after{transition:none}}
+
+/* Pharmacy-specific state artwork: kept compact and out of the way of controls. */
+.visual-state-art{display:block;width:min(116px,32vw);height:82px;object-fit:contain;margin:0 auto 8px;opacity:.94}
+.error-state,.loading-state,[data-visual-state="error"],[data-visual-state="loading"]{text-align:center}
+.has-visual-state .visual-state-art{animation:nfStateReveal .32s ease-out both}
+@keyframes nfStateReveal{from{opacity:0;transform:translateY(5px) scale(.97)}to{opacity:.94;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.has-visual-state .visual-state-art{animation:none}}
