@@ -1040,6 +1040,39 @@ html[data-theme="dark"] .hero-executive .quick .btn:not(.primary){background:rgb
 .bottom .nav{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .more-menu{z-index:1001;pointer-events:auto;touch-action:manipulation}
 .more-menu .more-link{pointer-events:auto;touch-action:manipulation}
+ 
+/* Final Android touch fix: remove transformed/blurred hit-testing layer from bottom navigation. */
+.bottom{
+  position:fixed!important;
+  z-index:2147483000!important;
+  left:3%!important;right:3%!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  width:auto!important;max-width:none!important;
+  transform:none!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+  isolation:isolate!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:rgba(239,249,244,.98)!important;
+}
+.bottom .nav{
+  position:relative!important;z-index:1!important;
+  min-width:0!important;min-height:60px!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+  -webkit-tap-highlight-color:rgba(8,127,96,.18)!important;
+  user-select:none!important;-webkit-user-select:none!important;
+}
+.more-menu{
+  z-index:2147483001!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.more-menu .more-link{
+  min-height:52px!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  .bottom .nav:active{transform:scale(.97)}
+}
+
 </style><link rel="stylesheet" href="assets/animations/motion.css"><link rel="stylesheet" href="assets/visual-refresh.css">
 <style>
 .outbound-product-picker{position:relative;min-width:0}
@@ -1401,15 +1434,35 @@ $('thermalPrinterSelect')?.addEventListener('change',e=>{localStorage.setItem(TH
 $('thermalPaperWidth')?.addEventListener('change',e=>localStorage.setItem(THERMAL_WIDTH_KEY,e.target.value));
 document.addEventListener('click',e=>{if(!e.target.closest('#moreMenu')&&!e.target.closest('.nav[data-page="more"]'))closeMoreMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoreMenu()});
-// Capture taps before nested SVG/text targets and legacy inline handlers.
-document.addEventListener('click',function(e){
-  const nav=e.target.closest('.bottom .nav');
+// Android WebView navigation: support pointer, touch and click with duplicate suppression.
+let lastNavElement=null,lastNavTime=0;
+function activateBottomNavigation(event){
+  const rawTarget=event.target;
+  const element=rawTarget&&rawTarget.nodeType===1?rawTarget:rawTarget?.parentElement;
+  const nav=element?.closest?.('.bottom .nav');
   if(!nav)return;
-  e.preventDefault();e.stopImmediatePropagation();
+  const now=Date.now();
+  if(lastNavElement===nav&&now-lastNavTime<650){
+    event.preventDefault?.();
+    event.stopPropagation?.();
+    return;
+  }
+  lastNavElement=nav;lastNavTime=now;
+  event.preventDefault?.();
+  event.stopPropagation?.();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
   const page=nav.dataset.page;
-  if(page==='more')toggleMoreMenu();
-  else if(page)go(page);
-},true);
+  try{
+    if(page==='more')toggleMoreMenu();
+    else if(page)go(page);
+  }catch(error){
+    console.error('Navigation failed:',error);
+    toast('Menu gagal dibuka. Silakan coba kembali.');
+  }
+}
+document.addEventListener('pointerup',activateBottomNavigation,true);
+document.addEventListener('touchend',activateBottomNavigation,{capture:true,passive:false});
+document.addEventListener('click',activateBottomNavigation,true);
 window.addEventListener('error',function(e){
   const t=$('toast');if(t){t.textContent='Kendala aplikasi: '+(e.message||'kesalahan JavaScript');t.classList.remove('hidden');}
 });
