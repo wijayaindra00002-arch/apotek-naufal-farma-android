@@ -1246,20 +1246,42 @@ function openSaleReportEdit(key){
  $('saleReportEditForm').onsubmit=e=>{e.preventDefault();saveSaleReportEdit(id,new FormData(e.target))};$('modal').classList.remove('hidden');
 }
 function saveSaleReportEdit(id,formData){
- const index=sales.findIndex(x=>String(x.id)===String(id));if(index<0){toast('Transaksi tidak ditemukan');return}const old=sales[index],items=(old.items||[]).map((x,i)=>({...x,qty:Number(formData.get('qty_'+i)),sell:Number(formData.get('sell_'+i))}));
+ const index=sales.findIndex(x=>String(x.id)===String(id));
+ if(index<0){toast('Transaksi tidak ditemukan');return}
+ const old=sales[index],items=(old.items||[]).map((x,i)=>({...x,qty:Number(formData.get('qty_'+i)),sell:Number(formData.get('sell_'+i))}));
+ const nextDate=String(formData.get('date')||'').trim();
+ if(!nextDate||!/^\\d{4}-\\d{2}-\\d{2}$/.test(nextDate)){toast('Tanggal transaksi tidak valid');return}
  if(!items.length||items.some(x=>!Number.isFinite(x.qty)||x.qty<=0||!Number.isFinite(x.sell)||x.sell<0)){toast('Periksa jumlah dan harga jual');return}
- const affected=new Set((old.items||[]).map(x=>String(x.id))),stocks=new Map();affected.forEach(pid=>{const p=products.find(x=>String(x.id)===pid);if(p)stocks.set(pid,p.stock)});
- (old.items||[]).forEach(x=>{const p=products.find(p=>String(p.id)===String(x.id));if(p)p.stock=num(p.stock)+num(x.qty)});items.forEach(x=>{const p=products.find(p=>String(p.id)===String(x.id));if(p)p.stock=num(p.stock)-x.qty});
- const total=items.reduce((sum,x)=>sum+x.qty*x.sell,0);sales[index]={...old,date:String(formData.get('date')||old.date),items,total};
- if(!save()){sales[index]=old;stocks.forEach((v,pid)=>{const p=products.find(x=>String(x.id)===pid);if(p)p.stock=v});renderInventory();return}
- closeModal();renderReport();renderReportManage();renderInventory();renderHome();renderSaleHistory();toast('Laporan penjualan diperbarui');
+ // Validate aggregate quantities per product before touching stock. Restore the old sale
+ // conceptually, then ensure the edited sale can be fulfilled by current inventory.
+ const oldQty=new Map(),nextQty=new Map(),stockBefore=new Map();
+ (old.items||[]).forEach(x=>oldQty.set(String(x.id),(oldQty.get(String(x.id))||0)+num(x.qty)));
+ items.forEach(x=>nextQty.set(String(x.id),(nextQty.get(String(x.id))||0)+x.qty));
+ const affected=new Set([...oldQty.keys(),...nextQty.keys()]);
+ for(const pid of affected){
+  const p=products.find(x=>String(x.id)===pid);
+  if(!p&&nextQty.has(pid)){toast('Produk '+pid+' tidak ditemukan di inventaris');return}
+  if(p){
+   const available=num(p.stock)+(oldQty.get(pid)||0),required=nextQty.get(pid)||0;
+   if(required>available+1e-9){toast('Stok '+p.name+' tidak cukup. Tersedia '+Math.max(0,available)+' '+productUnit(p));return}
+   stockBefore.set(pid,p.stock);
+  }
+ }
+ affected.forEach(pid=>{const p=products.find(x=>String(x.id)===pid);if(p)p.stock=num(p.stock)+(oldQty.get(pid)||0)-(nextQty.get(pid)||0)});
+ const total=items.reduce((sum,x)=>sum+x.qty*x.sell,0);
+ sales[index]={...old,date:nextDate,items,total};
+ if(!save()){
+  sales[index]=old;
+  stockBefore.forEach((v,pid)=>{const p=products.find(x=>String(x.id)===pid);if(p)p.stock=v});
+  renderInventory();return;
+ }
+ closeModal();renderReport();renderInventory();renderHome();renderSaleHistory();toast('Laporan penjualan diperbarui');
 }
 function deleteSaleReportTransaction(key){
  const id=decodeURIComponent(String(key)),index=sales.findIndex(x=>String(x.id)===id);if(index<0){toast('Transaksi tidak ditemukan');return}const sale=sales[index];if(!confirm('Hapus transaksi '+id+'? Stok barang akan dikembalikan.'))return;
  const stocks=new Map();(sale.items||[]).forEach(x=>{const p=products.find(p=>String(p.id)===String(x.id));if(p){if(!stocks.has(String(p.id)))stocks.set(String(p.id),p.stock);p.stock=num(p.stock)+num(x.qty)}});sales.splice(index,1);
  if(!save()){sales.splice(index,0,sale);stocks.forEach((v,pid)=>{const p=products.find(x=>String(x.id)===pid);if(p)p.stock=v});renderInventory();return}
- renderReport();renderReportManage();renderInventory();renderHome();renderSaleHistory();toast('Transaksi dihapus dan stok dikembalikan');
-renderReportManage();}
+ renderReport();renderInventory();renderHome();renderSaleHistory();toast('Transaksi dihapus dan stok dikembalikan');}
 
 function printReport(){
 const {d,ts,arr,total,isSales}=getReportData();
