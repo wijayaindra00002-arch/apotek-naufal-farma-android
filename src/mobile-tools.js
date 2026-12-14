@@ -5,5 +5,6 @@ async makeReportPdf(data){const doc=new jsPDF({orientation:'portrait',unit:'mm',
 async startBarcodeScan(onCode){try{const result=await GoogleCodeScanner.scan();const value=String(result?.rawValue||'').trim();if(value)onCode(value);return !!value}catch(error){const message=error?.message||String(error);if(/cancel|dibatalkan/i.test(message))return false;throw new Error('Google Code Scanner gagal: '+message)}},
 stopBarcodeScan(){},
 async saveBackupJson(base64,filename){return await BackupJson.saveJson({base64,filename})},
-async readBackupJson(){return await BackupJson.readJson()},\nasync getPairedPrinters(){return await ThermalPrinter.listPairedDevices()},
+async readBackupJson(){return await BackupJson.readJson()},
+async getPairedPrinters(){return await ThermalPrinter.listPairedDevices()},
 async printThermal(address,base64){if(!address||!base64)throw new Error('Printer atau data cetak tidak lengkap');return await ThermalPrinter.print({address,base64})}};
