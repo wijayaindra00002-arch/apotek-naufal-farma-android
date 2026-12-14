@@ -1122,7 +1122,7 @@ html[data-theme="dark"] #page-price .price-intro{background:radial-gradient(circ
 @media(max-width:370px){#page-price .price-intro{min-height:140px;padding:15px}#page-price .price-intro img{width:88px;height:100px}#page-price .price-result-card{grid-template-columns:32px minmax(0,1fr) auto 8px;gap:7px;padding:9px}#page-price .price-result-icon{width:32px;height:32px}.price-hero-card{padding:15px}.price-hero-actions{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){#page-price .price-result-card,.price-hero-overlay{transition:none}.price-hero-card{animation:none}}
 </style>
-  <link rel="stylesheet" href="assets/v2-1-visual-motion.css">
+  <link rel="stylesheet" href="assets/naufal-v2.css">
 </head>
 <body>
 <div class="wrap">
@@ -1437,4 +1437,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('#moreMenu')&&!e.targ
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoreMenu()});
 applyTheme(savedTheme);
 load();products=products.map(p=>({...p,stock:num(p.stock),unit:productUnit(p),buy:num(p.buy),buyBox:num(p.buyBox),sell:num(p.sell)}));renderHome();renderCart();renderInventory();renderReport();renderReportManage();renderSaleHistory();
-</script><link rel="stylesheet" href="assets/naufal-v2.css"><link rel="stylesheet" href="assets/v2-2-ui-audit.css"><script src="assets/visual-refresh.js"></script><script src="assets/component-visual-assets.js"></script></body></html>
+</script><script src="assets/visual-refresh.js"></script><script src="assets/component-visual-assets.js"></script></body></html>
