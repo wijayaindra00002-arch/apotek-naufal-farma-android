@@ -36,7 +36,7 @@ jobs:
           import_line = 'import com.naufalfarma.pos.PdfSavePlugin;' + nl + 'import com.naufalfarma.pos.BackupJsonPlugin;' + nl + 'import com.naufalfarma.pos.GoogleCodeScannerPlugin;' + nl + 'import com.naufalfarma.pos.ThermalPrinterPlugin;'
           if import_line not in s:
               s = s.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;' + nl + import_line)
-          if 'registerPlugin(GoogleCodeScannerPlugin.class);' not in s or 'registerPlugin(ThermalPrinterPlugin.class);' not in s:
+          if 'registerPlugin(BackupJsonPlugin.class);' not in s or 'registerPlugin(GoogleCodeScannerPlugin.class);' not in s or 'registerPlugin(ThermalPrinterPlugin.class);' not in s:
               s = s.replace(
                   'public class MainActivity extends BridgeActivity {',
                   'public class MainActivity extends BridgeActivity {' + nl +
