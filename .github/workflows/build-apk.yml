@@ -24,7 +24,8 @@ jobs:
       - name: Register native PDF, JSON backup plugins and camera permission
         run: |
           mkdir -p android/app/src/main/java/com/naufalfarma/pos
-          cp android-plugin/PdfSavePlugin.java android/app/src/main/java/com/naufalfarma/pos/PdfSavePlugin.java\n          cp android-plugin/BackupJsonPlugin.java android/app/src/main/java/com/naufalfarma/pos/BackupJsonPlugin.java
+          cp android-plugin/PdfSavePlugin.java android/app/src/main/java/com/naufalfarma/pos/PdfSavePlugin.java
+          cp android-plugin/BackupJsonPlugin.java android/app/src/main/java/com/naufalfarma/pos/BackupJsonPlugin.java
           cp android-plugin/GoogleCodeScannerPlugin.java android/app/src/main/java/com/naufalfarma/pos/GoogleCodeScannerPlugin.java
           cp android-plugin/ThermalPrinterPlugin.java android/app/src/main/java/com/naufalfarma/pos/ThermalPrinterPlugin.java
           printf '\ndependencies { implementation "com.google.android.gms:play-services-code-scanner:16.1.0" }\n' >> android/app/build.gradle
@@ -42,7 +43,8 @@ jobs:
                   'public class MainActivity extends BridgeActivity {' + nl +
                   '    @Override' + nl +
                   '    public void onCreate(android.os.Bundle savedInstanceState) {' + nl +
-                  '        registerPlugin(PdfSavePlugin.class);' + nl +\n                  '        registerPlugin(BackupJsonPlugin.class);' + nl +
+                  '        registerPlugin(PdfSavePlugin.class);' + nl +
+                  '        registerPlugin(BackupJsonPlugin.class);' + nl +
                   '        registerPlugin(GoogleCodeScannerPlugin.class);' + nl +
                   '        registerPlugin(ThermalPrinterPlugin.class);' + nl +
                   '        super.onCreate(savedInstanceState);' + nl +
