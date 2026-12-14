@@ -33,7 +33,7 @@ body{color:var(--v21-ink);background:
 }
 #page-dashboard>.hero-executive:before{
  content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:min(57%,520px);
- background:url("../assets/realistic/illustrations/hero-pharmacy-background.svg") center right/cover no-repeat;
+ background:url("realistic/illustrations/hero-pharmacy-background.svg") center right/cover no-repeat;
  opacity:.19;mask-image:linear-gradient(90deg,transparent 0%,#000 48%);
  pointer-events:none;
 }
