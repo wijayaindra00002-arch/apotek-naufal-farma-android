@@ -23,6 +23,7 @@ Status: implementasi visual pada branch audit; belum digabung ke `main`.
 - Tidak ada perubahan pada file CSV/seed.
 - Tidak ada perubahan pada alur checkout, scan, import/export CSV, backup/restore JSON, laporan, atau printer.
 - Tidak ada file aset gambar baru yang dirujuk; stylesheet memakai aset lokal yang sudah digunakan aplikasi.
+- Satu stylesheet final dimuat dari `head`, sehingga tidak ada lagi konflik urutan antara stylesheet V2.1 dan stylesheet konsolidasi.
 
 ## Pemeriksaan
 - Pemeriksaan statis atas markup, selector, dan urutan stylesheet.
