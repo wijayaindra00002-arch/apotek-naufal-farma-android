@@ -906,3 +906,121 @@ html[data-theme="dark"] #modal .section-head{background:var(--nf-v22-surface)}
   body{background:#fff!important}
   .bottom,.more-menu,.toast{display:none!important}
 }
+
+
+/* ===== V2 dashboard contrast correction — 2026-12-14 ===== */
+/* Keep the analytics cards pearl-white and make every data-bearing mark legible.
+   Presentation-only overrides; chart data, SVG generation and handlers are untouched. */
+#page-dashboard .hero-analytics .dash-card,
+html[data-theme="dark"] #page-dashboard .hero-analytics .dash-card{
+  background:#fbfefc;
+  color:#173126;
+  border:1px solid #d7e5dc;
+  border-radius:20px;
+  box-shadow:0 10px 28px rgba(5,42,27,.12);
+}
+#page-dashboard .hero-analytics .dash-card-head h4{
+  color:#173126;
+  font-size:15px;
+  font-weight:850;
+}
+#page-dashboard .hero-analytics .dash-card-head p{
+  color:#52665c;
+  font-size:12px;
+  line-height:1.45;
+}
+#page-dashboard .hero-analytics .chart-legend{
+  color:#40584b;
+  font-weight:750;
+}
+#page-dashboard .hero-analytics .chart-legend i{
+  background:#087f5b;
+}
+#page-dashboard .hero-analytics .chart-area{
+  background:#f7fbf8;
+  border:1px solid #e0ebe4;
+  border-radius:16px;
+}
+#page-dashboard .hero-analytics .chart-gridline{
+  stroke:#d7e3db;
+  stroke-width:1;
+}
+#page-dashboard .hero-analytics .chart-label{
+  fill:#52665c;
+  font-size:10px;
+  font-weight:600;
+}
+#page-dashboard .hero-analytics .chart-line{
+  stroke:#087f5b;
+  stroke-width:3.5;
+}
+#page-dashboard .hero-analytics .chart-fill{
+  fill:#22a879;
+  opacity:.16;
+}
+#page-dashboard .hero-analytics .chart-dot{
+  fill:#fff;
+  stroke:#075c43;
+  stroke-width:3;
+}
+#page-dashboard .hero-analytics .chart-tooltip{
+  color:#173126;
+  background:#fff;
+  border:1px solid #cbded1;
+  box-shadow:0 5px 16px rgba(5,42,27,.14);
+}
+#page-dashboard .hero-analytics .category-chart,
+#page-dashboard .hero-analytics .top-products{
+  gap:13px;
+}
+#page-dashboard .hero-analytics .cat-label,
+#page-dashboard .hero-analytics .top-label{
+  color:#263f33;
+  font-size:12px;
+  font-weight:750;
+}
+#page-dashboard .hero-analytics .cat-label span:last-child,
+#page-dashboard .hero-analytics .top-label span:last-child{
+  color:#075c43;
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+}
+#page-dashboard .hero-analytics .cat-track{
+  height:9px;
+  background:#dfeae3;
+  border-radius:999px;
+}
+#page-dashboard .hero-analytics .cat-fill{
+  background:linear-gradient(90deg,#087f5b,#35b987);
+  border-radius:999px;
+}
+#page-dashboard .hero-analytics .rank-no{
+  width:28px;
+  height:28px;
+  background:#dff2e7;
+  border:1px solid #b9dfca;
+  color:#075c43;
+  font-size:12px;
+  font-weight:900;
+}
+#page-dashboard .hero-analytics .top-info .cat-track{
+  height:7px;
+  background:#dfeae3;
+}
+#page-dashboard .hero-analytics .dash-empty{
+  color:#52665c;
+}
+#page-dashboard .hero-analytics .dash-foot{
+  color:#d8eee1;
+}
+#page-dashboard .hero-analytics .dash-foot .btn{
+  color:#075c43;
+  background:#e5f4eb;
+  border:1px solid #b9dfca;
+  font-weight:800;
+}
+@media(max-width:390px){
+  #page-dashboard .hero-analytics .chart-label{font-size:9px}
+  #page-dashboard .hero-analytics .cat-label,
+  #page-dashboard .hero-analytics .top-label{font-size:11px}
+}
