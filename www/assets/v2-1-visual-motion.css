@@ -1,0 +1,211 @@
+/* Apotek Naufal Farma — V2.1 visual hierarchy + motion layer
+   Visual-only overrides. Existing markup, data flow, navigation and event handlers stay intact. */
+:root{
+  --v21-ink:#172a22;
+  --v21-muted:#5f7168;
+  --v21-line:#dce9e1;
+  --v21-surface:#ffffff;
+  --v21-soft:#f4f8f5;
+  --v21-brand:#087f60;
+  --v21-brand-bright:#23b887;
+  --v21-shadow:0 16px 42px rgba(20,55,38,.075);
+  --v21-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+body{color:var(--v21-ink);background:
+ radial-gradient(ellipse at 92% 0%,rgba(145,218,180,.20),transparent 32%),
+ radial-gradient(ellipse at 0% 42%,rgba(197,220,205,.20),transparent 34%),
+ var(--nf-bg,#f4f7f4)}
+.wrap{max-width:1040px;padding-top:clamp(14px,2.5vw,26px)}
+.top{align-items:center;margin-bottom:22px}
+.brand .logo{width:46px;height:46px;border-radius:16px;box-shadow:0 8px 22px rgba(8,127,96,.20)}
+.brand h1{font-size:clamp(14px,2vw,17px);letter-spacing:.045em}
+.brand small{font-size:10px;letter-spacing:.12em}
+
+/* Hero command center: one strong visual anchor, no extra navigation. */
+#page-dashboard>.hero-executive{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(145,236,196,.22);
+ border-radius:30px 30px 14px 30px;
+ padding:clamp(18px,3vw,30px);
+ background:linear-gradient(116deg,rgba(7,52,39,.97),rgba(9,35,29,.94) 58%,rgba(10,65,48,.88));
+ box-shadow:0 24px 65px rgba(5,35,25,.22);
+}
+#page-dashboard>.hero-executive:before{
+ content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:min(57%,520px);
+ background:url("../assets/realistic/illustrations/hero-pharmacy-background.svg") center right/cover no-repeat;
+ opacity:.19;mask-image:linear-gradient(90deg,transparent 0%,#000 48%);
+ pointer-events:none;
+}
+#page-dashboard>.hero-executive:after{
+ content:"";position:absolute;z-index:-1;width:310px;height:310px;right:-145px;bottom:-205px;
+ border:1px solid rgba(151,245,201,.16);border-radius:50%;
+ box-shadow:0 0 0 28px rgba(151,245,201,.035),0 0 0 58px rgba(151,245,201,.025);
+ pointer-events:none;
+}
+.hero-executive .hero-topline{margin-bottom:12px}
+.hero-executive .hero-overline{font-weight:850;letter-spacing:.17em}
+.hero-executive .hero-period-tag{border:1px solid rgba(166,237,203,.24);background:rgba(255,255,255,.07);color:#c8f3df}
+.hero-executive .hero-intro{align-items:center;min-height:116px}
+.hero-executive .hero-intro h2{font-size:clamp(27px,5vw,39px);letter-spacing:-.045em;line-height:1.04;max-width:480px}
+.hero-executive .hero-date{font-size:12px;color:#c2d9cd}
+.hero-pharmacist-art{width:clamp(105px,20vw,166px);max-height:150px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.22))}
+.hero-executive .metrics{grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(0,.78fr));gap:10px;margin-top:15px}
+.hero-executive .metric{min-height:88px;padding:14px 15px;border-radius:17px 17px 9px 17px;background:rgba(4,26,19,.47);border:1px solid rgba(185,238,210,.15)}
+.hero-executive .metric-primary{background:linear-gradient(125deg,rgba(40,187,132,.24),rgba(4,26,19,.52));border-color:rgba(113,229,175,.38)}
+.hero-executive .metric strong{font-size:clamp(20px,3vw,28px);letter-spacing:-.04em}
+.hero-executive .metric span{font-size:9px;letter-spacing:.08em;font-weight:800}
+.hero-executive .metric-note{font-size:10px;color:#b5d6c5}
+.hero-executive .quick{margin-top:13px;gap:9px}
+.hero-executive .quick .btn{min-height:42px;padding:10px 16px;border-radius:13px}
+.hero-analytics{margin-top:23px;padding-top:19px;border-top:1px solid rgba(204,242,220,.16)}
+.hero-chart-title{align-items:flex-end;margin-bottom:12px}
+.hero-chart-title h3{font-size:clamp(18px,3vw,22px);letter-spacing:-.025em}
+.hero-chart-title p{color:#c2d9cd!important}
+.hero-chart-title .dash-kicker{color:#8ce7bd}
+.period-wrap{color:#c1d8cc}
+.period-wrap .field{min-height:39px;border-radius:12px;background:rgba(255,255,255,.10);border-color:rgba(218,245,228,.2);color:#f2fff7}
+.period-wrap .field option{color:#172a22;background:#fff}
+.hero-analytics .dash-card{background:rgba(248,255,250,.97);border:1px solid rgba(215,241,225,.9);border-radius:22px 22px 10px 22px;box-shadow:0 12px 34px rgba(0,0,0,.10);color:#1c3027}
+.hero-analytics .dash-card h4{color:#1b3428;font-size:14px;font-weight:850}
+.hero-analytics .dash-card p{color:#708078}
+.hero-analytics .chart-label{fill:#718278}
+.hero-analytics .chart-gridline{stroke:#e2ebe5}
+.hero-analytics .chart-line{stroke:#07845f;stroke-width:3.5}
+.hero-analytics .chart-fill{fill:#1cbb84;opacity:.15}
+.hero-analytics .chart-dot{fill:#fff;stroke:#07845f}
+.hero-analytics .chart-tooltip{color:#173d2c}
+.hero-analytics .category-chart,.hero-analytics .top-products{gap:14px}
+.hero-analytics .cat-track{height:9px;background:#e8f0eb}
+.hero-analytics .cat-fill{background:linear-gradient(90deg,#07845f,#65d8a6)}
+.hero-analytics .rank-no{background:#e3f4e9;color:#087f60}
+.hero-analytics .dash-foot{color:#c2d9cd}
+.hero-analytics .dash-foot .btn{color:#eafff2;border-color:rgba(216,245,226,.25);background:rgba(255,255,255,.08)}
+
+/* Inventory overview uses a status rail rather than another bank of identical cards. */
+#page-dashboard>.inventory-status{margin-top:15px;padding:17px 19px;border:1px solid var(--v21-line);border-radius:14px 24px 24px 24px;background:linear-gradient(110deg,#fff,#f2f8f4);box-shadow:var(--v21-shadow)}
+#page-dashboard .inventory-status-head h3{font-size:17px;letter-spacing:-.02em}
+#page-dashboard .stock-status-grid{gap:8px}
+#page-dashboard .stock-status{border:0;border-radius:10px 16px 16px 10px;padding:11px 13px;background:#edf6f0}
+#page-dashboard .stock-status.ready{background:#e4f5eb}
+#page-dashboard .stock-status.zero{background:#fff4df}
+#page-dashboard .stock-status.negative{background:#fcebed}
+#page-dashboard .dash-head{margin-top:24px}
+#page-dashboard .dash-kpis{gap:11px}
+#page-dashboard .dash-kpi{position:relative;overflow:hidden;border-radius:20px 20px 9px 20px;background:var(--v21-surface);border-color:var(--v21-line);box-shadow:0 8px 24px rgba(20,55,38,.045);transition:transform .22s var(--v21-ease),box-shadow .22s var(--v21-ease)}
+#page-dashboard .dash-kpi:nth-child(2){border-radius:9px 20px 20px 20px}
+#page-dashboard .dash-kpi:nth-child(3){border-radius:20px 9px 20px 20px}
+#page-dashboard .dash-kpi:nth-child(4){border-radius:20px 20px 20px 9px}
+#page-dashboard .dash-kpi strong{font-variant-numeric:tabular-nums}
+#page-dashboard .dash-kpi .kpi-icon{border-radius:10px 10px 4px 10px}
+#page-dashboard .dash-kpi.warn{background:linear-gradient(135deg,#fffaf0,#fff)}
+#page-dashboard .dash-kpi.warn .kpi-icon{background:#ffedc9;color:#99620a}
+
+/* Operational pages: functional work surfaces, stronger search and less decorative noise. */
+.page>.section-head{align-items:center}
+.page>.section-head h3{letter-spacing:-.025em}
+#page-pos .visual-banner,#page-outbound .visual-banner{border-radius:18px 18px 8px 18px}
+.search-scan-row{gap:9px;align-items:stretch}
+.search-scan-row .search{min-height:48px;border-radius:15px;background:var(--v21-surface,#fff);border:1px solid var(--v21-line);color:var(--v21-ink)}
+.search-scan-row .search::placeholder{color:#829188}
+.scan-search-btn{width:50px;min-width:50px;min-height:48px;border-radius:15px;background:#e5f5ec;border:1px solid #c5e8d2;color:#087f60}
+.scan-search-btn img{width:23px;height:23px;object-fit:contain}
+.product-list{gap:9px}
+.product,.outbound-history-card{border-radius:16px 16px 8px 16px;border-color:var(--v21-line);background:var(--v21-surface);box-shadow:0 5px 18px rgba(20,55,38,.035);transition:transform .18s var(--v21-ease),box-shadow .18s var(--v21-ease)}
+.product .add{border-radius:12px 12px 5px 12px}
+.cart{border-radius:20px 20px 10px 20px;border-color:var(--v21-line)}
+.cart .total{gap:12px;flex-wrap:wrap}
+.cart .total>.btn{min-height:46px;border-radius:14px}
+#page-price .price-intro{border-radius:20px 20px 8px 20px}
+#page-price .price-search-panel{border-radius:17px 17px 8px 17px}
+#page-price .price-result-card{border-radius:16px 16px 7px 16px}
+.price-hero-card{border-radius:26px 26px 12px 26px;box-shadow:0 28px 85px rgba(0,20,12,.42)}
+.price-hero-price-block{border-radius:18px 18px 8px 18px}
+.price-hero-unit-price,.price-hero-price-block strong{font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+#page-inventory .inventory-tools{gap:9px}
+#page-inventory .inventory-filters{border-radius:15px 15px 7px 15px}
+#page-inventory .table-wrap{border-radius:18px 18px 8px 18px}
+#page-reports .tabs{border-radius:15px;padding:5px}
+#page-reports .tab{min-height:42px}
+#page-reports .report-manage{border-radius:18px 18px 8px 18px}
+
+/* Navigation: floating dock with clear active state and large touch targets. */
+.bottom{width:min(calc(100% - 24px),540px);min-height:68px;padding:7px;border-radius:21px;background:rgba(250,253,250,.94);border:1px solid rgba(170,205,184,.8);box-shadow:0 14px 38px rgba(15,47,30,.16);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.nav{min-height:52px;border-radius:15px;gap:4px;color:#6b7c72}
+.nav svg{width:21px;height:21px}
+.nav span{font-size:10px;font-weight:750;letter-spacing:0}
+.nav.active{background:#e4f5eb;color:#087f60;box-shadow:inset 0 0 0 1px rgba(8,127,96,.10)}
+.more-menu{border-radius:20px;background:rgba(250,253,250,.98);border-color:#d8e8dd;box-shadow:0 18px 44px rgba(15,47,30,.20)}
+.more-link{border-radius:13px;background:#f5faf6;border-color:#e1ece4;color:#1d3327}
+
+/* Small, purposeful feedback; never animate layout continuously. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .dash-kpi:hover,.dash-card:hover,.product:hover,.outbound-history-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(20,55,38,.10)}
+ .scan-search-btn:hover{background:#d8f0e2;transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-executive .metric-primary{animation:v21Rise .42s var(--v21-ease) both}
+ .hero-executive .metric:nth-child(2){animation:v21Rise .48s var(--v21-ease) .04s both}
+ .hero-executive .metric:nth-child(3){animation:v21Rise .54s var(--v21-ease) .08s both}
+ .hero-analytics .chart-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:v21Draw .9s ease-out .12s forwards}
+ .hero-analytics .chart-fill{opacity:0;animation:v21Fade .55s ease-out .2s forwards}
+ .price-hero-card{animation:priceHeroIn .26s var(--v21-ease) both}
+}
+@keyframes v21Rise{from{opacity:.65;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes v21Draw{to{stroke-dashoffset:0}}
+@keyframes v21Fade{to{opacity:.14}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html[data-theme=dark]{
+ --v21-ink:#edf5ef;--v21-muted:#b6c5bb;--v21-line:#3c4b42;--v21-surface:#252f2a;--v21-soft:#202a25;
+}
+html[data-theme=dark] body{background:radial-gradient(ellipse at 90% 0%,rgba(36,119,83,.18),transparent 34%),#171d19}
+html[data-theme=dark] #page-dashboard>.inventory-status{background:linear-gradient(110deg,#26332c,#202a25);border-color:#405449}
+html[data-theme=dark] #page-dashboard .stock-status{background:#29372f}
+html[data-theme=dark] #page-dashboard .stock-status.ready{background:#1d4432}
+html[data-theme=dark] #page-dashboard .stock-status.zero{background:#493a22}
+html[data-theme=dark] #page-dashboard .stock-status.negative{background:#48292d}
+html[data-theme=dark] #page-dashboard .dash-kpi{background:#252f2a;border-color:#3b4b41}
+html[data-theme=dark] #page-dashboard .dash-kpi.warn{background:linear-gradient(135deg,#393225,#252f2a)}
+html[data-theme=dark] .search-scan-row .search{background:#202a25;border-color:#425248;color:#edf5ef}
+html[data-theme=dark] .search-scan-row .search::placeholder{color:#a8b8ad}
+html[data-theme=dark] .scan-search-btn{background:#1d4434;border-color:#35634b;color:#a8f0ca}
+html[data-theme=dark] .bottom{background:rgba(31,42,35,.96);border-color:#46594b}
+html[data-theme=dark] .nav{color:#b8c9bc}
+html[data-theme=dark] .nav.active{background:#174b38;color:#a8f0ca}
+html[data-theme=dark] .more-menu{background:rgba(31,42,35,.98);border-color:#46594b}
+html[data-theme=dark] .more-link{background:#26332b;color:#edf5ef;border-color:#405047}
+@media(max-width:620px){
+ .wrap{padding:11px 12px calc(104px + env(safe-area-inset-bottom))}
+ .top{margin-bottom:15px}
+ #page-dashboard>.hero-executive{padding:17px;border-radius:24px 24px 10px 24px}
+ .hero-executive .hero-intro{min-height:98px}
+ .hero-executive .hero-intro h2{font-size:27px}
+ .hero-pharmacist-art{width:105px;max-height:112px}
+ .hero-executive .metrics{grid-template-columns:1fr 1fr;gap:8px}
+ .hero-executive .metric-primary{grid-column:1/-1;min-height:88px}
+ .hero-executive .metric{min-height:72px;padding:11px}
+ .hero-executive .metric strong{font-size:21px}
+ .hero-chart-title{align-items:flex-start}
+ .hero-analytics .dash-grid{grid-template-columns:1fr}
+ .hero-analytics .dash-wide{grid-column:auto}
+ #page-dashboard>.inventory-status{padding:14px}
+ #page-dashboard .stock-status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #page-dashboard .stock-status{padding:10px 8px}
+ #page-dashboard .stock-status strong{font-size:18px}
+ #page-dashboard .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-dashboard .dash-kpi{padding:12px}
+ .bottom{bottom:max(7px,env(safe-area-inset-bottom));min-height:64px}
+ .nav{min-height:48px;padding:6px 2px}
+ .nav span{font-size:9px}
+ .more-menu{bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+ .hero-executive .hero-intro h2{font-size:24px}
+ .hero-pharmacist-art{width:86px}
+ .hero-executive .hero-period-tag{font-size:8px}
+ .hero-executive .metric strong{font-size:19px}
+ .nav span{font-size:8px}
+}
