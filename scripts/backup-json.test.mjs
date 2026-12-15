@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const html = await readFile(new URL('../www/index.html', import.meta.url), 'utf8');
 function extractBackupFunction(source) {
   const start = source.indexOf('async function backupJSON(){');
-  const end = source.indexOf('\\nfunction validateBackupPayload', start);
+  const end = source.indexOf('function validateBackupPayload', start);
   assert.notEqual(start, -1, 'backupJSON function must exist');
   assert.notEqual(end, -1, 'backupJSON function end marker must exist');
   return source.slice(start, end);
@@ -26,7 +26,7 @@ async function run(overrides = {}) {
     window: {},
     ...overrides
   };
-  const result = await vm.runInNewContext(fn + '\\nbackupJSON()', context);
+  const result = await vm.runInNewContext(fn + String.fromCharCode(10) + 'backupJSON()', context);
   return { result, messages };
 }
 
