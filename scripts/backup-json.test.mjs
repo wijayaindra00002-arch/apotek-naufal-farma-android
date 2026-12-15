@@ -6,21 +6,10 @@ import vm from 'node:vm';
 const html = await readFile(new URL('../www/index.html', import.meta.url), 'utf8');
 function extractBackupFunction(source) {
   const start = source.indexOf('async function backupJSON(){');
+  const end = source.indexOf('\\nfunction validateBackupPayload', start);
   assert.notEqual(start, -1, 'backupJSON function must exist');
-  let depth = 0, quote = null, escaped = false, begun = false;
-  for (let i = start; i < source.length; i++) {
-    const c = source[i];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (c === '\\') escaped = true;
-      else if (c === quote) quote = null;
-      continue;
-    }
-    if (c === "'" || c === '"' || c === '`') { quote = c; continue; }
-    if (c === '{') { depth++; begun = true; }
-    if (c === '}' && begun && --depth === 0) return source.slice(start, i + 1);
-  }
-  throw new Error('Could not extract backupJSON function');
+  assert.notEqual(end, -1, 'backupJSON function end marker must exist');
+  return source.slice(start, end);
 }
 const fn = extractBackupFunction(html);
 const payload = () => ({ app: 'Apotek Naufal Farma', format: 'naufal-farma-backup', version: 1, data: { products: [{id:'1'}], transactions: [], sales: [] } });
