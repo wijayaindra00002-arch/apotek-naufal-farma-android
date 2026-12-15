@@ -2,7 +2,7 @@ name: Build Apotek Naufal Farma Release APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, audit/report-date-filter-v1 ]
 permissions:
   contents: read
 jobs:
