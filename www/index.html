@@ -1305,7 +1305,50 @@ function openProductModal(id=''){let p=products.find(x=>String(x.id)===String(id
 function closeModal(){$('modal').classList.add('hidden')}
 function parseCSV(text){let first=(text.split(/\\r?\\n/).find(x=>x.trim())||'');let delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';let out=[],row=[],cell='',quote=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quote&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quote=!quote;else if(c===delim&&!quote){row.push(cell);cell=''}else if((c==='\\n'||c==='\\r')&&!quote){if(c==='\\r'&&text[i+1]==='\\n')i++;row.push(cell);if(row.some(x=>x.trim()))out.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))out.push(row);return out}
 function parseMoney(v){let s=String(v??'').trim();if(!s)return 0;if(s.includes('.')&&/\\.\\d{3}(\\D|$)/.test(s))s=s.replace(/\\./g,'');s=s.replace(',','.').replace(/[^\\d.-]/g,'');return num(s)}
-function importCSV(file){let reader=new FileReader();reader.onload=()=>{try{let rows=parseCSV(reader.result);let hi=rows.findIndex(r=>r.some(c=>/nama item|nama barang|nama produk/i.test(c)));if(hi<0)throw Error('Header kolom tidak ditemukan');let h=rows[hi].map(x=>x.trim().toLowerCase());let col=(...names)=>h.findIndex(x=>names.includes(x));let ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};if(ix.name<0)throw Error('Kolom nama item wajib ada');let count=0;rows.slice(hi+1).forEach(r=>{let name=(r[ix.name]||'').trim();if(!name)return;let id=(r[ix.id]||'').trim()||'IMP-'+Date.now()+'-'+count;let obj={id,barcode:(r[ix.barcode]||'').trim(),name,type:r[ix.type]||'',brand:r[ix.brand]||'',stock:parseMoney(r[ix.stock]),unit:ix.unit>=0?(r[ix.unit]||'').trim():'',buy:parseMoney(r[ix.buy]),buyBox:ix.buyBox>=0?parseMoney(r[ix.buyBox]):0,sell:parseMoney(r[ix.sell])};let i=products.findIndex(p=>String(p.id)===String(id));if(i>=0)products[i]=obj;else products.push(obj);count++});save();renderInventory();renderHome();toast(count+' produk berhasil diimpor')}catch(e){alert('Import gagal: '+e.message)}};reader.readAsText(file,'UTF-8')}
+function importCSV(file){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const previous=products;
+  try{
+   const raw=String(reader.result||'').replace(/^\\uFEFF/,'');
+   const rows=parseCSV(raw);
+   const hi=rows.findIndex(r=>r.some(c=>/nama item|nama barang|nama produk/i.test(String(c||''))));
+   if(hi<0)throw Error('Header kolom tidak ditemukan');
+   const h=rows[hi].map(x=>String(x||'').trim().toLowerCase().replace(/^\\uFEFF/,''));
+   const col=(...names)=>h.findIndex(x=>names.includes(x));
+   const ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};
+   if(ix.id<0||ix.name<0)throw Error('Kolom Kode Item dan Nama Item wajib tersedia');
+   const seen=new Set(),incoming=[];
+   const get=(r,k)=>ix[k]<0?'':String(r[ix[k]]??'').trim();
+   rows.slice(hi+1).forEach(r=>{
+    const name=get(r,'name');if(!name)return;
+    const id=get(r,'id');if(!id)throw Error('Produk '+name+' tidak memiliki Kode Item; import dibatalkan.');
+    if(seen.has(id))throw Error('Kode Item duplikat: '+id);
+    seen.add(id);
+    incoming.push({id,barcode:get(r,'barcode'),name,type:get(r,'type'),brand:get(r,'brand'),stock:ix.stock<0?0:parseMoney(get(r,'stock')),unit:get(r,'unit'),buy:ix.buy<0?0:parseMoney(get(r,'buy')),sell:ix.sell<0?0:parseMoney(get(r,'sell')),...(ix.buyBox>=0?{buyBox:parseMoney(get(r,'buyBox'))}:{})});
+   });
+   if(!incoming.length)throw Error('CSV tidak berisi produk yang valid');
+   const local=Array.isArray(products)?products:[],byId=new Map(local.map(p=>[String(p.id),p])),incomingIds=new Set();
+   let added=0,updated=0;
+   const merged=incoming.map(src=>{
+    incomingIds.add(String(src.id));const old=byId.get(String(src.id));
+    if(!old){added++;return {...src};}
+    const next={...old,...src,stock:old.stock};
+    if(ix.buyBox<0&&Object.prototype.hasOwnProperty.call(old,'buyBox'))next.buyBox=old.buyBox;
+    if(['barcode','name','type','brand','unit','buy','sell',...(ix.buyBox>=0?['buyBox']:[])].some(k=>String(old[k]??'')!==String(next[k]??'')))updated++;
+    return next;
+   });
+   merged.push(...local.filter(p=>!incomingIds.has(String(p.id))));
+   products=merged;
+   if(!save()){products=previous;throw Error('Penyimpanan gagal. Data lama dipulihkan; kosongkan ruang atau ekspor backup terlebih dahulu.');}
+   renderInventory();renderHome();renderCart();renderReport();renderReportManage();renderSaleHistory();
+   toast('Import CSV berhasil: '+added+' produk baru, '+updated+' master diperbarui. Stok produk lama dan transaksi dipertahankan.');
+  }catch(e){products=previous;alert('Import CSV gagal: '+e.message);}
+ };
+ reader.onerror=()=>alert('File CSV tidak dapat dibaca');
+ reader.readAsText(file,'UTF-8');
+}
 function exportCSV(){let cols=['Kode Item','Kode Barcode','Nama Item','Jenis','Merek','Stok','Satuan','Harga Beli','Harga BOX','Harga Jual'];let rows=[cols,...products.map(p=>[p.id,p.barcode,p.name,p.type,p.brand,p.stock,p.unit,p.buy,p.buyBox||0,p.sell])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');download('\\ufeff'+csv,'inventaris-naufal-farma-'+today()+'.csv','text/csv;charset=utf-8');toast('CSV inventaris diunduh')}
 function download(data,name,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function makeBackupPayload(){return {app:'Apotek Naufal Farma',format:'naufal-farma-backup',version:1,exportedAt:new Date().toISOString(),data:{products,transactions,sales}}}
