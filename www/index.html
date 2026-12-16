@@ -1147,6 +1147,17 @@ html[data-theme="dark"] #page-price .price-intro{background:radial-gradient(circ
 <section id="page-reports" class="page section hidden"><div class="section-head"><h3><img class="asset-nav-icon" src="assets/realistic/icons/reports.svg" alt="" aria-hidden="true">Laporan</h3><span class="tag">Kasir & Barang Keluar</span></div><div class="visual-banner compact-visual-banner"><img src="assets/realistic/illustrations/reports-hero.svg" alt="Ilustrasi laporan dan grafik penjualan"><div><b>Laporan lebih mudah dibaca</b><span>Ringkasan penjualan kasir dan barang keluar berdasarkan tanggal.</span></div></div><div class="glass" style="padding:14px"><div class="tabs" role="tablist" aria-label="Jenis laporan"><button class="tab active" id="reportTabSales" type="button" onclick="setReportType('sales')">Penjualan Kasir</button><button class="tab" id="reportTabOutbound" type="button" onclick="setReportType('outbound')">Barang Keluar</button></div><label class="small muted" style="display:block;margin-top:12px">Tanggal laporan<input id="reportDate" type="date" class="field" style="margin-top:5px"></label><div id="reportSummary" style="margin-top:12px"></div><button class="btn primary" style="width:100%;margin-top:14px" onclick="printReport()">Cetak / Simpan PDF</button></div><div class="glass report-manage" style="padding:14px;margin-top:12px"><div class="section-head"><h3>Kelola transaksi laporan</h3><span class="tag" id="reportManageCount">0 transaksi</span></div><p class="small muted">Pilih transaksi pada tanggal laporan untuk mengubah rincian atau menghapusnya. Perubahan akan memperbarui stok secara otomatis.</p><div id="reportManageRows" class="outbound-history-list"></div></div></section>
 </div>
 <section id="page-settings" class="page section hidden"><div class="section-head"><h3>Lainnya · Pengaturan</h3><span class="tag">Lokal perangkat</span></div><div class="visual-banner expanded-asset-banner"><img src="assets/realistic/illustrations/pharmacy-delivery.svg" alt="Ilustrasi layanan apotek"><div><b>Apotek siap melayani</b><span>Kelola perangkat, data, dan layanan operasional.</span></div></div><p class="small muted" style="margin:0 2px 12px">Kelola cadangan dan penyimpanan data aplikasi.</p><div class="glass" style="padding:15px;margin-top:12px"><h4 style="margin:0 0 5px">Data & penyimpanan</h4><p class="small muted">Data tersimpan otomatis di localStorage browser/perangkat ini. Export CSV secara berkala sebagai cadangan.</p><div class="report-row"><span>Total master produk</span><b id="settingsProducts">0</b></div><div class="report-row"><span>Total transaksi tersimpan</span><b id="settingsTrx">0</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" type="button" onclick="backupJSON()">Unduh backup JSON</button><button class="btn" type="button" onclick="importBackupJSON()">Pulihkan dari JSON</button></div><input id="backupJsonFile" type="file" accept=".json,application/json" hidden><p class="small muted" style="margin:9px 0 0">Pemulihan akan mengganti data produk dan transaksi setelah file tervalidasi. Data saat ini akan diminta untuk dicadangkan terlebih dahulu.</p><button class="btn danger" style="margin:12px 0 0" onclick="resetData()">Reset seluruh data</button></div>
+<div class="glass" style="padding:15px;margin-top:12px" id="githubCsvSyncCard">
+<h4 style="margin:0 0 5px">Sinkronisasi master CSV · GitHub</h4>
+<p class="small muted">Periksa pembaruan katalog dari repository. Stok lokal produk lama, transaksi, dan penjualan tetap dipertahankan. Produk lokal yang tidak ada di CSV tidak dihapus.</p>
+<div id="githubCsvLastSync" class="small muted">Belum pernah sinkron dari GitHub.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" id="githubCsvCheckBtn" type="button" onclick="checkGithubCsvUpdates()">↻ Periksa pembaruan</button>
+<button class="btn primary hidden" id="githubCsvApplyBtn" type="button" onclick="applyGithubCsvUpdates()">Terapkan sinkronisasi</button>
+</div>
+<div id="githubCsvSyncSummary" aria-live="polite"></div>
+<div id="githubCsvSyncStatus" role="status" aria-live="polite">Tekan Periksa pembaruan untuk mengambil CSV dari GitHub.</div>
+</div>
 <div class="glass" style="padding:15px;margin-top:12px">
 <h4 style="margin:0 0 5px;display:flex;align-items:center"><img class="asset-inline-icon" src="assets/realistic/icons/printer.svg" alt="" aria-hidden="true">Printer thermal Bluetooth</h4>
 <p class="small muted">Gunakan printer ESC/POS 58 mm atau 80 mm yang sudah dipasangkan di Pengaturan Bluetooth Android.</p>
@@ -1294,7 +1305,50 @@ function openProductModal(id=''){let p=products.find(x=>String(x.id)===String(id
 function closeModal(){$('modal').classList.add('hidden')}
 function parseCSV(text){let first=(text.split(/\\r?\\n/).find(x=>x.trim())||'');let delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';let out=[],row=[],cell='',quote=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quote&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quote=!quote;else if(c===delim&&!quote){row.push(cell);cell=''}else if((c==='\\n'||c==='\\r')&&!quote){if(c==='\\r'&&text[i+1]==='\\n')i++;row.push(cell);if(row.some(x=>x.trim()))out.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))out.push(row);return out}
 function parseMoney(v){let s=String(v??'').trim();if(!s)return 0;if(s.includes('.')&&/\\.\\d{3}(\\D|$)/.test(s))s=s.replace(/\\./g,'');s=s.replace(',','.').replace(/[^\\d.-]/g,'');return num(s)}
-function importCSV(file){let reader=new FileReader();reader.onload=()=>{try{let rows=parseCSV(reader.result);let hi=rows.findIndex(r=>r.some(c=>/nama item|nama barang|nama produk/i.test(c)));if(hi<0)throw Error('Header kolom tidak ditemukan');let h=rows[hi].map(x=>x.trim().toLowerCase());let col=(...names)=>h.findIndex(x=>names.includes(x));let ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};if(ix.name<0)throw Error('Kolom nama item wajib ada');let count=0;rows.slice(hi+1).forEach(r=>{let name=(r[ix.name]||'').trim();if(!name)return;let id=(r[ix.id]||'').trim()||'IMP-'+Date.now()+'-'+count;let obj={id,barcode:(r[ix.barcode]||'').trim(),name,type:r[ix.type]||'',brand:r[ix.brand]||'',stock:parseMoney(r[ix.stock]),unit:ix.unit>=0?(r[ix.unit]||'').trim():'',buy:parseMoney(r[ix.buy]),buyBox:ix.buyBox>=0?parseMoney(r[ix.buyBox]):0,sell:parseMoney(r[ix.sell])};let i=products.findIndex(p=>String(p.id)===String(id));if(i>=0)products[i]=obj;else products.push(obj);count++});save();renderInventory();renderHome();toast(count+' produk berhasil diimpor')}catch(e){alert('Import gagal: '+e.message)}};reader.readAsText(file,'UTF-8')}
+function importCSV(file){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const previous=products;
+  try{
+   const raw=String(reader.result||'').replace(/^\uFEFF/,'');
+   const rows=parseCSV(raw);
+   const hi=rows.findIndex(r=>r.some(c=>/nama item|nama barang|nama produk/i.test(String(c||''))));
+   if(hi<0)throw Error('Header kolom tidak ditemukan');
+   const h=rows[hi].map(x=>String(x||'').trim().toLowerCase().replace(/^\uFEFF/,''));
+   const col=(...names)=>h.findIndex(x=>names.includes(x));
+   const ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};
+   if(ix.id<0||ix.name<0||ix.stock<0||ix.unit<0||ix.buy<0||ix.sell<0)throw Error('Kolom Kode Item, Nama Item, Stok, Satuan, Harga Beli, dan Harga Jual wajib tersedia');
+   const seen=new Set(),incoming=[];
+   const get=(r,k)=>ix[k]<0?'':String(r[ix[k]]??'').trim();
+   rows.slice(hi+1).forEach(r=>{
+    const name=get(r,'name');if(!name)return;
+    const id=get(r,'id');if(!id)throw Error('Produk '+name+' tidak memiliki Kode Item; import dibatalkan.');
+    if(seen.has(id))throw Error('Kode Item duplikat: '+id);
+    seen.add(id);
+    incoming.push({id,barcode:get(r,'barcode'),name,type:get(r,'type'),brand:get(r,'brand'),stock:ix.stock<0?0:parseMoney(get(r,'stock')),unit:get(r,'unit'),buy:ix.buy<0?0:parseMoney(get(r,'buy')),sell:ix.sell<0?0:parseMoney(get(r,'sell')),...(ix.buyBox>=0?{buyBox:parseMoney(get(r,'buyBox'))}:{})});
+   });
+   if(!incoming.length)throw Error('CSV tidak berisi produk yang valid');
+   const local=Array.isArray(products)?products:[],byId=new Map(local.map(p=>[String(p.id),p])),incomingIds=new Set();
+   let added=0,updated=0;
+   const merged=incoming.map(src=>{
+    incomingIds.add(String(src.id));const old=byId.get(String(src.id));
+    if(!old){added++;return {...src};}
+    const next={...old,...src,stock:old.stock};
+    if(ix.buyBox<0&&Object.prototype.hasOwnProperty.call(old,'buyBox'))next.buyBox=old.buyBox;
+    if(['barcode','name','type','brand','unit','buy','sell',...(ix.buyBox>=0?['buyBox']:[])].some(k=>String(old[k]??'')!==String(next[k]??'')))updated++;
+    return next;
+   });
+   merged.push(...local.filter(p=>!incomingIds.has(String(p.id))));
+   products=merged;
+   if(!save()){products=previous;throw Error('Penyimpanan gagal. Data lama dipulihkan; kosongkan ruang atau ekspor backup terlebih dahulu.');}
+   renderInventory();renderHome();renderCart();renderReport();renderReportManage();renderSaleHistory();
+   toast('Import CSV berhasil: '+added+' produk baru, '+updated+' master diperbarui. Stok produk lama dan transaksi dipertahankan.');
+  }catch(e){products=previous;alert('Import CSV gagal: '+e.message);}
+ };
+ reader.onerror=()=>alert('File CSV tidak dapat dibaca');
+ reader.readAsText(file,'UTF-8');
+}
 function exportCSV(){let cols=['Kode Item','Kode Barcode','Nama Item','Jenis','Merek','Stok','Satuan','Harga Beli','Harga BOX','Harga Jual'];let rows=[cols,...products.map(p=>[p.id,p.barcode,p.name,p.type,p.brand,p.stock,p.unit,p.buy,p.buyBox||0,p.sell])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');download('\\ufeff'+csv,'inventaris-naufal-farma-'+today()+'.csv','text/csv;charset=utf-8');toast('CSV inventaris diunduh')}
 function download(data,name,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function makeBackupPayload(){return {app:'Apotek Naufal Farma',format:'naufal-farma-backup',version:1,exportedAt:new Date().toISOString(),data:{products,transactions,sales}}}
@@ -1437,4 +1491,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('#moreMenu')&&!e.targ
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoreMenu()});
 applyTheme(savedTheme);
 load();products=products.map(p=>({...p,stock:num(p.stock),unit:productUnit(p),buy:num(p.buy),buyBox:num(p.buyBox),sell:num(p.sell)}));renderHome();renderCart();renderInventory();renderReport();renderReportManage();renderSaleHistory();
-</script><link rel="stylesheet" href="assets/naufal-v2.css"><script src="assets/visual-refresh.js"></script><script src="assets/component-visual-assets.js"></script></body></html>
+</script><link rel="stylesheet" href="assets/naufal-v2.css"><script src="assets/visual-refresh.js"></script><script src="assets/component-visual-assets.js"></script><script src="assets/github-csv-sync.js"></script></body></html>
