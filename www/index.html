@@ -1310,13 +1310,13 @@ function parseCSV(text){
  row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);return rows
 }
 function parseMoney(v){
- let raw=String(v??'').trim();if(!raw)return null;
- let s=raw.replace(/\s/g,'').replace(/[Rp]/gi,'').replace(/[^0-9,.-]/g,'');
+ let s=String(v??'').trim();if(!s)return null;
+ s=s.replace(/\s/g,'').replace(/[Rp]/gi,'').replace(/[^0-9,.-]/g,'');
  if(!s||!/[0-9]/.test(s))return null;
  const comma=s.lastIndexOf(','),dot=s.lastIndexOf('.');
- if(comma>=0&&dot>=0){const decimal=comma>dot?',':'.';s=s.replace(/[.,]/g,'');if(decimal===',')s=s.slice(0,-(raw.length-raw.lastIndexOf(',')-1))+'.'+raw.slice(raw.lastIndexOf(',')+1).replace(/[^0-9]/g,'')}
- else if(comma>=0){const tail=s.length-comma-1;s=tail>0&&tail<=2?s.replace(/\./g,'').replace(',','.'):s.replace(/[,]/g,'')}
- else if(dot>=0){const pieces=s.split('.');s=pieces.length>2||pieces.slice(1).every(x=>x.length===3)?pieces.join(''):s}
+ if(comma>=0&&dot>=0){if(comma>dot)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}
+ else if(comma>=0){const tail=s.length-comma-1;s=tail>0&&tail<=2?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}
+ else if(dot>=0){const parts=s.split('.');if(parts.length>2||parts[parts.length-1].length===3)s=parts.join('')}
  const n=Number(s);return Number.isFinite(n)?n:null
 }
 function importCSV(file){
