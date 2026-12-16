@@ -1311,11 +1311,11 @@ function importCSV(file){
  reader.onload=()=>{
   const previous=products;
   try{
-   const raw=String(reader.result||'').replace(/^\\uFEFF/,'');
+   const raw=String(reader.result||'').replace(/^\uFEFF/,'');
    const rows=parseCSV(raw);
    const hi=rows.findIndex(r=>r.some(c=>/nama item|nama barang|nama produk/i.test(String(c||''))));
    if(hi<0)throw Error('Header kolom tidak ditemukan');
-   const h=rows[hi].map(x=>String(x||'').trim().toLowerCase().replace(/^\\uFEFF/,''));
+   const h=rows[hi].map(x=>String(x||'').trim().toLowerCase().replace(/^\uFEFF/,''));
    const col=(...names)=>h.findIndex(x=>names.includes(x));
    const ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};
    if(ix.id<0||ix.name<0)throw Error('Kolom Kode Item dan Nama Item wajib tersedia');
