@@ -52,7 +52,7 @@
       buy: col('harga beli','harga_beli','purchase price'),
       sell: col('harga jual','harga_jual','selling price')
     };
-    if (ix.id < 0 || ix.name < 0) throw new Error('CSV wajib memiliki kolom Kode Item dan Nama Item.');
+    if (ix.id < 0 || ix.name < 0 || ix.stock < 0 || ix.unit < 0 || ix.buy < 0 || ix.sell < 0) throw new Error('CSV wajib memiliki kolom Kode Item, Nama Item, Stok, Satuan, Harga Beli, dan Harga Jual.');
     const seen = new Set(), incoming=[];
     for (const row of rows.slice(headerIndex+1)) {
       const name=String(row[ix.name]||'').trim();
