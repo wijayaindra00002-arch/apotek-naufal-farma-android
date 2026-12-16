@@ -1318,7 +1318,7 @@ function importCSV(file){
    const h=rows[hi].map(x=>String(x||'').trim().toLowerCase().replace(/^\uFEFF/,''));
    const col=(...names)=>h.findIndex(x=>names.includes(x));
    const ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};
-   if(ix.id<0||ix.name<0)throw Error('Kolom Kode Item dan Nama Item wajib tersedia');
+   if(ix.id<0||ix.name<0||ix.stock<0||ix.unit<0||ix.buy<0||ix.sell<0)throw Error('Kolom Kode Item, Nama Item, Stok, Satuan, Harga Beli, dan Harga Jual wajib tersedia');
    const seen=new Set(),incoming=[];
    const get=(r,k)=>ix[k]<0?'':String(r[ix[k]]??'').trim();
    rows.slice(hi+1).forEach(r=>{
