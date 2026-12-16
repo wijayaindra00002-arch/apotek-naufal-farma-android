@@ -36,7 +36,7 @@
   };
   function parseSource(text) {
     if (typeof parseCSV !== 'function') throw new Error('Parser CSV aplikasi tidak tersedia.');
-    const rows = parseCSV(text);
+    const rows = parseCSV(String(text).replace(/^\\uFEFF/,''));
     const headerIndex = rows.findIndex(r => r.some(c => /nama item|nama barang|nama produk/i.test(String(c||''))));
     if (headerIndex < 0) throw new Error('Header CSV tidak ditemukan.');
     const headers = rows[headerIndex].map(x => String(x||'').trim().toLowerCase());
