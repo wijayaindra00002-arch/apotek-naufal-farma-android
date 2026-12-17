@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build:tools": "node scripts/build-tools.mjs",
-    "build:android": "npm run build:tools && npx cap sync android"
+    "build:android": "npm run build:tools && npx cap sync android",
+    "test:backup": "node --test scripts/backup-json.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
