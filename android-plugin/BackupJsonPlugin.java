@@ -7,7 +7,6 @@ import android.net.Uri;
 import android.provider.OpenableColumns;
 import android.util.Base64;
 import androidx.activity.result.ActivityResult;
-import android.os.ParcelFileDescriptor;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -29,7 +28,7 @@ import org.json.JSONTokener;
 public class BackupJsonPlugin extends Plugin {
     private void recordDiagnostic(String message) {
         String line = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", java.util.Locale.US)
-                .format(new java.util.Date()) + " | " + message + "\\n";
+                .format(new java.util.Date()) + " | " + message + "\n";
         android.util.Log.i("NaufalBackup", message);
         try (FileOutputStream out = new FileOutputStream(new File(getContext().getFilesDir(), "backup-diagnostics.log"), true)) {
             out.write(line.getBytes(java.nio.charset.StandardCharsets.UTF_8));
