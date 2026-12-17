@@ -1294,7 +1294,144 @@ function openProductModal(id=''){let p=products.find(x=>String(x.id)===String(id
 function closeModal(){$('modal').classList.add('hidden')}
 function parseCSV(text){let first=(text.split(/\\r?\\n/).find(x=>x.trim())||'');let delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';let out=[],row=[],cell='',quote=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quote&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quote=!quote;else if(c===delim&&!quote){row.push(cell);cell=''}else if((c==='\\n'||c==='\\r')&&!quote){if(c==='\\r'&&text[i+1]==='\\n')i++;row.push(cell);if(row.some(x=>x.trim()))out.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))out.push(row);return out}
 function parseMoney(v){let s=String(v??'').trim();if(!s)return 0;if(s.includes('.')&&/\\.\\d{3}(\\D|$)/.test(s))s=s.replace(/\\./g,'');s=s.replace(',','.').replace(/[^\\d.-]/g,'');return num(s)}
-function importCSV(file){let reader=new FileReader();reader.onload=()=>{try{let rows=parseCSV(reader.result);let hi=rows.findIndex(r=>r.some(c=>/nama item|nama barang|nama produk/i.test(c)));if(hi<0)throw Error('Header kolom tidak ditemukan');let h=rows[hi].map(x=>x.trim().toLowerCase());let col=(...names)=>h.findIndex(x=>names.includes(x));let ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};if(ix.name<0)throw Error('Kolom nama item wajib ada');let count=0;rows.slice(hi+1).forEach(r=>{let name=(r[ix.name]||'').trim();if(!name)return;let id=(r[ix.id]||'').trim()||'IMP-'+Date.now()+'-'+count;let obj={id,barcode:(r[ix.barcode]||'').trim(),name,type:r[ix.type]||'',brand:r[ix.brand]||'',stock:parseMoney(r[ix.stock]),unit:ix.unit>=0?(r[ix.unit]||'').trim():'',buy:parseMoney(r[ix.buy]),buyBox:ix.buyBox>=0?parseMoney(r[ix.buyBox]):0,sell:parseMoney(r[ix.sell])};let i=products.findIndex(p=>String(p.id)===String(id));if(i>=0)products[i]=obj;else products.push(obj);count++});save();renderInventory();renderHome();toast(count+' produk berhasil diimpor')}catch(e){alert('Import gagal: '+e.message)}};reader.readAsText(file,'UTF-8')}
+function normalizeCSVHeader(value){
+ return String(value??'').replace(/^\uFEFF/,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
+function parseImportNumber(value){
+ let s=String(value??'').trim();
+ if(!s)return null;
+ s=s.replace(/\s/g,'').replace(/[Rr][Pp]/g,'').replace(/[^0-9,.-]/g,'');
+ if(!s||!/[0-9]/.test(s))return null;
+ const comma=s.lastIndexOf(','),dot=s.lastIndexOf('.');
+ if(comma>=0&&dot>=0){
+  if(comma>dot)s=s.replace(/\./g,'').replace(',','.');
+  else s=s.replace(/,/g,'');
+ }else if(comma>=0){
+  const tail=s.length-comma-1;
+  s=tail>0&&tail<=2?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ }else if(dot>=0){
+  const parts=s.split('.');
+  if(parts.length>2||parts[parts.length-1].length===3)s=parts.join('');
+ }
+ const n=Number(s);
+ return Number.isFinite(n)?n:null;
+}
+function importCSV(file){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onerror=()=>alert('Import CSV gagal: file tidak dapat dibaca.');
+ reader.onload=()=>{
+  const originalProducts=products;
+  const previousRaw=localStorage.getItem(KEY);
+  try{
+   const raw=String(reader.result??'').replace(/^\uFEFF/,'');
+   if(!raw.trim())throw Error('File CSV kosong.');
+   const rows=parseCSV(raw);
+   if(!Array.isArray(rows)||!rows.length)throw Error('CSV tidak menghasilkan baris data. Periksa pemisah koma/titik koma dan format file.');
+   const aliases={
+    id:['kode item','kode','sku','id','kode produk','kode barang'],
+    barcode:['kode barcode','barcode','ean','upc','kode ean'],
+    name:['nama item','nama barang','nama produk','nama'],
+    type:['jenis','kategori','category'],
+    brand:['merek','brand'],
+    stock:['stok','stock','qty','jumlah','saldo stok'],
+    unit:['satuan','unit','unit of measure','uom'],
+    buy:['harga beli','harga beli satuan','harga beli pcs','harga beli unit','harga beli per unit','harga beli pcs rp','harga beli rp','harga beli','harga_beli','purchase price'],
+    sell:['harga jual','harga jual satuan','harga jual pcs','harga jual unit','harga jual per unit','harga jual rp','harga jual','harga_jual','selling price'],
+    buyBox:['harga box','harga_box','harga beli box','harga beli per box','box price','price box']
+   };
+   let headerIndex=-1,headers=[],ix={};
+   for(let i=0;i<Math.min(rows.length,30);i++){
+    const normalized=rows[i].map(normalizeCSVHeader);
+    const candidate={};
+    for(const [key,names] of Object.entries(aliases))candidate[key]=normalized.findIndex(h=>names.map(normalizeCSVHeader).includes(h));
+    if(candidate.name>=0){headerIndex=i;headers=normalized;ix=candidate;break}
+   }
+   if(headerIndex<0)throw Error('Header Nama Item/Nama Produk tidak ditemukan pada 30 baris pertama.');
+   if(ix.id<0&&ix.barcode<0)throw Error('CSV harus memiliki kolom Kode Item atau Barcode agar produk dapat dicocokkan dengan aman.');
+   const has=k=>ix[k]>=0;
+   const cell=(r,k)=>has(k)?String(r[ix[k]]??'').trim():'';
+   const number=(r,k)=>{
+    if(!has(k))return null;
+    const rawValue=String(r[ix[k]]??'').trim();
+    if(!rawValue)return null;
+    const parsed=parseImportNumber(rawValue);
+    if(parsed===null)throw Error('Nilai angka tidak valid pada kolom '+k+': '+rawValue);
+    return parsed;
+   };
+   const normCode=v=>String(v??'').trim().toUpperCase();
+   const normName=v=>normalizeCSVHeader(v);
+   const next=products.map(p=>({...p}));
+   const stats={added:0,updated:0,unchanged:0,skipped:0,errors:0};
+   const seen=new Set(),issues=[];
+   for(let ri=headerIndex+1;ri<rows.length;ri++){
+    const r=rows[ri];
+    if(!r.some(v=>String(v??'').trim()))continue;
+    const name=cell(r,'name');
+    if(!name){stats.skipped++;continue}
+    const id=cell(r,'id'),barcode=cell(r,'barcode');
+    if(!id&&!barcode){stats.errors++;issues.push('Baris '+(ri+1)+': Kode Item dan Barcode kosong.');continue}
+    const rowKey=id?'id:'+normCode(id):'barcode:'+normCode(barcode);
+    if(seen.has(rowKey)){stats.skipped++;issues.push('Baris '+(ri+1)+': identitas duplikat dalam CSV.');continue}
+    seen.add(rowKey);
+    let matches=[];
+    if(id)matches=next.filter(p=>normCode(p.id)===normCode(id));
+    if(!matches.length&&barcode)matches=next.filter(p=>normCode(p.barcode)===normCode(barcode));
+    if(!matches.length){
+     const n=normName(name);
+     if(n)matches=next.filter(p=>normName(p.name)===n);
+    }
+    if(matches.length>1){stats.skipped++;issues.push('Baris '+(ri+1)+': produk cocok lebih dari satu; tidak diubah.');continue}
+    let values;
+    try{
+     values={
+      stock:number(r,'stock'),buy:number(r,'buy'),sell:number(r,'sell'),
+      buyBox:number(r,'buyBox')
+     };
+    }catch(e){stats.errors++;issues.push('Baris '+(ri+1)+': '+e.message);continue}
+    const target=matches[0]||null;
+    if(target){
+     let changed=false;
+     const textFields=['name','barcode','type','brand','unit'];
+     for(const key of textFields){
+      const value=cell(r,key);
+      if(value&&String(target[key]??'')!==value){target[key]=value;changed=true}
+     }
+     if(id&&String(target.id??'')!==id){target.id=id;changed=true}
+     for(const key of ['stock','buy','sell','buyBox']){
+      if(values[key]!==null&&Number(target[key]??0)!==values[key]){target[key]=values[key];changed=true}
+     }
+     if(changed)stats.updated++;else stats.unchanged++;
+    }else{
+     const obj={id,name};
+     if(barcode)obj.barcode=barcode;
+     for(const key of ['type','brand','unit']){const value=cell(r,key);if(value)obj[key]=value}
+     for(const key of ['stock','buy','sell','buyBox'])if(values[key]!==null)obj[key]=values[key];
+     if(next.some(p=>normCode(p.id)===normCode(obj.id))){stats.errors++;issues.push('Baris '+(ri+1)+': Kode Item duplikat dengan data lokal.');continue}
+     next.push(obj);stats.added++;
+    }
+   }
+   if(!stats.added&&!stats.updated&&!stats.unchanged){
+    throw Error('Tidak ada produk yang dapat diimpor. Periksa header dan isi baris CSV. Dilewati: '+stats.skipped+', gagal: '+stats.errors+'. '+issues.slice(0,3).join(' '));
+   }
+   products=next;
+   if(!save()){
+    products=originalProducts;
+    try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw)}catch(_){}
+    throw Error('Penyimpanan gagal. Data sebelumnya dipulihkan dan tidak ditimpa.');
+   }
+   renderInventory();renderHome();
+   const summary='Import CSV selesai\n\nProduk baru: '+stats.added+'\nProduk diperbarui: '+stats.updated+'\nTidak berubah: '+stats.unchanged+'\nBaris dilewati: '+stats.skipped+'\nBaris gagal: '+stats.errors+
+    (issues.length?'\n\nCatatan:\n'+issues.slice(0,8).join('\n')+(issues.length>8?'\n...dan '+(issues.length-8)+' catatan lain.':''):'');
+   alert(summary);
+  }catch(e){
+   products=originalProducts;
+   alert('Import CSV gagal: '+(e.message||e));
+  }
+ };
+ reader.readAsText(file,'UTF-8');
+}
+
 function exportCSV(){let cols=['Kode Item','Kode Barcode','Nama Item','Jenis','Merek','Stok','Satuan','Harga Beli','Harga BOX','Harga Jual'];let rows=[cols,...products.map(p=>[p.id,p.barcode,p.name,p.type,p.brand,p.stock,p.unit,p.buy,p.buyBox||0,p.sell])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');download('\\ufeff'+csv,'inventaris-naufal-farma-'+today()+'.csv','text/csv;charset=utf-8');toast('CSV inventaris diunduh')}
 function download(data,name,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function makeBackupPayload(){return {app:'Apotek Naufal Farma',format:'naufal-farma-backup',version:1,exportedAt:new Date().toISOString(),data:{products,transactions,sales}}}
