@@ -1368,7 +1368,7 @@ function importCSV(file){
     const r=rows[ri];
     if(!r.some(v=>String(v??'').trim()))continue;
     const name=cell(r,'name');
-    if(!name){stats.skipped++;continue}
+    if(!name||['.','-','—'].includes(name.trim())){stats.skipped++;continue}
     const id=cell(r,'id'),barcode=cell(r,'barcode');
     if(!id&&!barcode){stats.errors++;issues.push('Baris '+(ri+1)+': Kode Item dan Barcode kosong.');continue}
     const rowKey=id?'id:'+normCode(id):'barcode:'+normCode(barcode);
