@@ -151,7 +151,9 @@ public class GithubSyncPlugin extends Plugin {
     @PluginMethod
     public void disconnect(PluginCall call) {
         prefs().edit().remove(TOKEN_KEY).remove(USER_KEY).apply();
-        call.resolve(new JSObject().put("connected", false));
+        JSObject result = new JSObject();
+        result.put("connected", false);
+        call.resolve(result);
     }
 
     @PluginMethod
