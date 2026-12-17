@@ -1367,7 +1367,7 @@ function importCSV(file){
         if(ix.supplier>=0)obj.supplier=(r[ix.supplier]??'').trim();
         if(ix.note>=0)obj.note=(r[ix.note]??'').trim();
         const at=products.findIndex(p=>String(p.id)===id);
-        if(at>=0){products[at]={...products[at],...obj};updated++}
+        if(at>=0){const previous=products[at];products[at]={...previous,...obj};if(ix.buyBox<0)delete products[at].buyBox;updated++}
         else{products.push(obj);inserted++}
         imported.push(id);
       }
