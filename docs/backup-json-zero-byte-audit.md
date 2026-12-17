@@ -18,3 +18,10 @@ Run `npm run test:backup` for empty serialization, zero-byte Android response, m
 
 ## Remaining device validation
 Install the Release APK on Android and test SAF save/read on internal storage and a cloud/document provider. Confirm the saved file size in the file manager and perform an import round trip. This device/provider validation cannot be completed by repository CI alone.
+
+## On-device diagnostics update
+- Native plugin writes a private app-internal `backup-diagnostics.log` with export request, picker launch, activity callback, stream close, read-back byte count, and failure stage.
+- Settings exposes a **Diagnostik backup** action through the native plugin so a device-only test can show the log without ADB.
+- SAF export now uses one `openOutputStream(uri, "wt")` owner, closes it, then reads the document back and checks byte count and SHA-256.
+- The diagnostic log contains stage names and byte counts only; it does not record backup contents.
+- A successful CI build still does not prove device/provider behavior. Install and test on the phone before merge.
