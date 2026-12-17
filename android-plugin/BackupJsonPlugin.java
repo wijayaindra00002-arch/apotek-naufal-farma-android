@@ -2,9 +2,12 @@ package com.naufalfarma.pos;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
+import android.provider.OpenableColumns;
 import android.util.Base64;
 import androidx.activity.result.ActivityResult;
+import android.os.ParcelFileDescriptor;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -12,6 +15,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.ByteArrayOutputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.security.MessageDigest;
@@ -21,75 +25,105 @@ import org.json.JSONTokener;
 
 @CapacitorPlugin(name = "BackupJson")
 public class BackupJsonPlugin extends Plugin {
+    private byte[] decodeAndValidate(String encoded) throws Exception {
+        if (encoded == null || encoded.trim().isEmpty()) throw new Exception("Data backup kosong (0 byte)");
+        byte[] bytes = Base64.decode(encoded, Base64.DEFAULT);
+        if (bytes.length == 0) throw new Exception("Data backup kosong (0 byte)");
+        if (bytes.length > 25 * 1024 * 1024) throw new Exception("Ukuran backup melebihi batas 25 MB");
+        Object parsed = new JSONTokener(new String(bytes, java.nio.charset.StandardCharsets.UTF_8)).nextValue();
+        if (!(parsed instanceof JSONObject)) throw new Exception("Struktur backup JSON tidak valid");
+        return bytes;
+    }
+
     @PluginMethod
     public void saveJson(PluginCall call) {
-        String base64 = call.getString("base64");
-        String filename = call.getString("filename", "backup-naufal-farma.json");
-        if (base64 == null || base64.trim().isEmpty()) {
-            call.reject("Data backup JSON kosong (0 byte)");
-            return;
-        }
         try {
-            byte[] decoded = Base64.decode(base64, Base64.DEFAULT);
-            if (decoded.length == 0) throw new Exception("Data backup JSON kosong (0 byte)");
-            if (decoded.length > 25 * 1024 * 1024) throw new Exception("Ukuran backup melebihi batas 25 MB");
-            Object parsed = new JSONTokener(new String(decoded, java.nio.charset.StandardCharsets.UTF_8)).nextValue();
-            if (!(parsed instanceof JSONObject)) throw new Exception("Struktur backup JSON tidak valid");
+            decodeAndValidate(call.getString("base64"));
+            String filename = call.getString("filename", "backup-naufal-farma.json");
+            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("application/json");
+            intent.putExtra(Intent.EXTRA_TITLE, filename);
+            startActivityForResult(call, intent, "handleSaveJson");
         } catch (Exception e) {
             call.reject("Backup JSON ditolak: " + e.getMessage(), e);
-            return;
         }
-        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("application/json");
-        intent.putExtra(Intent.EXTRA_TITLE, filename);
-        startActivityForResult(call, intent, "handleSaveJson");
     }
 
     @ActivityCallback
     private void handleSaveJson(PluginCall call, ActivityResult result) {
         if (call == null) return;
-        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
             call.reject("Penyimpanan backup dibatalkan");
             return;
         }
         Uri uri = result.getData().getData();
         try {
-            String encoded = call.getString("base64");
-            if (encoded == null || encoded.trim().isEmpty()) throw new Exception("Data backup kosong (0 byte)");
-            byte[] bytes = Base64.decode(encoded, Base64.DEFAULT);
-            if (bytes.length == 0) throw new Exception("Data backup kosong (0 byte)");
-            if (bytes.length > 25 * 1024 * 1024) throw new Exception("Ukuran backup melebihi batas 25 MB");
-            Object parsed = new JSONTokener(new String(bytes, java.nio.charset.StandardCharsets.UTF_8)).nextValue();
-            if (!(parsed instanceof JSONObject)) throw new Exception("Struktur backup JSON tidak valid");
+            byte[] expected = decodeAndValidate(call.getString("base64"));
 
-            try (OutputStream out = getContext().getContentResolver().openOutputStream(uri, "wt")) {
-                if (out == null) throw new Exception("Lokasi penyimpanan tidak dapat dibuka");
-                out.write(bytes);
-                out.flush();
+            // Prefer a seekable read/write descriptor and force data to storage before verification.
+            boolean descriptorWrite = false;
+            try (ParcelFileDescriptor pfd = getContext().getContentResolver().openFileDescriptor(uri, "rwt")) {
+                if (pfd != null) {
+                    try (FileOutputStream out = new FileOutputStream(pfd.getFileDescriptor())) {
+                        out.write(expected);
+                        out.flush();
+                        out.getFD().sync();
+                    }
+                    descriptorWrite = true;
+                }
+            } catch (Exception descriptorError) {
+                // Some cloud/document providers do not implement rwt; use the SAF stream contract.
+                descriptorWrite = false;
+            }
+            if (!descriptorWrite) {
+                try (OutputStream out = getContext().getContentResolver().openOutputStream(uri, "wt")) {
+                    if (out == null) throw new Exception("Lokasi penyimpanan tidak dapat dibuka");
+                    out.write(expected);
+                    out.flush();
+                }
             }
 
-            // Re-open the selected SAF document and verify the persisted bytes before reporting success.
+            // Read back the actual document bytes after the output stream has closed.
             ByteArrayOutputStream verify = new ByteArrayOutputStream();
             try (InputStream in = getContext().getContentResolver().openInputStream(uri)) {
-                if (in == null) throw new Exception("File tersimpan tetapi tidak dapat diverifikasi");
+                if (in == null) throw new Exception("File tersimpan tetapi tidak dapat dibaca ulang");
                 byte[] buffer = new byte[8192];
                 int count;
-                while ((count = in.read(buffer)) != -1) verify.write(buffer, 0, count);
+                while ((count = in.read(buffer)) != -1) {
+                    verify.write(buffer, 0, count);
+                    if (verify.size() > 25 * 1024 * 1024) throw new Exception("Hasil file melebihi batas 25 MB");
+                }
             }
             byte[] persisted = verify.toByteArray();
-            if (persisted.length == 0) throw new Exception("Verifikasi gagal: file backup berukuran 0 byte");
-            if (persisted.length != bytes.length || !Arrays.equals(
+            if (persisted.length == 0) throw new Exception("Verifikasi gagal: isi file yang dibaca ulang 0 byte");
+            if (persisted.length != expected.length || !Arrays.equals(
                     MessageDigest.getInstance("SHA-256").digest(persisted),
-                    MessageDigest.getInstance("SHA-256").digest(bytes))) {
-                throw new Exception("Verifikasi gagal: isi file berbeda dari data backup");
+                    MessageDigest.getInstance("SHA-256").digest(expected))) {
+                throw new Exception("Verifikasi gagal: isi file berbeda dari data yang akan disimpan");
+            }
+
+            // Also inspect the document-provider metadata shown by Android file pickers/managers.
+            long providerSize = -1;
+            try (Cursor cursor = getContext().getContentResolver().query(uri,
+                    new String[]{OpenableColumns.SIZE}, null, null, null)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    int sizeColumn = cursor.getColumnIndex(OpenableColumns.SIZE);
+                    if (sizeColumn >= 0 && !cursor.isNull(sizeColumn)) providerSize = cursor.getLong(sizeColumn);
+                }
+            }
+            if (providerSize == 0) throw new Exception("Provider Android masih melaporkan ukuran 0 byte walaupun stream terbaca. Coba pilih Penyimpanan internal, bukan folder cloud/virtual.");
+            if (providerSize > 0 && providerSize != persisted.length) {
+                throw new Exception("Ukuran metadata Android (" + providerSize + " byte) berbeda dari isi file (" + persisted.length + " byte)");
             }
 
             JSObject response = new JSObject();
             response.put("saved", true);
             response.put("uri", uri.toString());
             response.put("bytes", persisted.length);
+            response.put("providerSize", providerSize);
             response.put("verified", true);
+            response.put("writeMethod", descriptorWrite ? "file-descriptor-sync" : "saf-output-stream");
             call.resolve(response);
         } catch (Exception e) {
             call.reject("Gagal menyimpan backup JSON: " + e.getMessage(), e);
@@ -108,7 +142,7 @@ public class BackupJsonPlugin extends Plugin {
     @ActivityCallback
     private void handleReadJson(PluginCall call, ActivityResult result) {
         if (call == null) return;
-        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
             call.reject("Pemilihan file backup dibatalkan");
             return;
         }
@@ -118,20 +152,18 @@ public class BackupJsonPlugin extends Plugin {
             if (in == null) throw new Exception("File tidak dapat dibuka");
             byte[] buffer = new byte[8192];
             int count;
-            int total = 0;
             while ((count = in.read(buffer)) != -1) {
-                total += count;
-                if (total > 25 * 1024 * 1024) throw new Exception("Ukuran backup melebihi batas 25 MB");
+                if (out.size() + count > 25 * 1024 * 1024) throw new Exception("Ukuran backup melebihi batas 25 MB");
                 out.write(buffer, 0, count);
             }
-            if (total == 0) throw new Exception("File backup kosong (0 byte)");
             byte[] fileBytes = out.toByteArray();
+            if (fileBytes.length == 0) throw new Exception("File backup kosong (0 byte)");
             Object parsed = new JSONTokener(new String(fileBytes, java.nio.charset.StandardCharsets.UTF_8)).nextValue();
             if (!(parsed instanceof JSONObject)) throw new Exception("Isi file bukan JSON backup yang valid");
             JSObject response = new JSObject();
             response.put("base64", Base64.encodeToString(fileBytes, Base64.NO_WRAP));
             response.put("filename", uri.getLastPathSegment());
-            response.put("bytes", total);
+            response.put("bytes", fileBytes.length);
             call.resolve(response);
         } catch (Exception e) {
             call.reject("Gagal membaca backup JSON: " + e.getMessage(), e);
