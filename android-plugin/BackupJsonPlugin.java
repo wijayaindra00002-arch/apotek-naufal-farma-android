@@ -71,6 +71,7 @@ public class BackupJsonPlugin extends Plugin {
             recordDiagnostic("OPEN_DOCUMENT_PICKER");
             startActivityForResult(call, intent, "handleSaveJson");
         } catch (Exception e) {
+            recordDiagnostic("EXPORT_REQUEST_ERROR " + e.getClass().getSimpleName() + ": " + e.getMessage());
             call.reject("Backup JSON ditolak: " + e.getMessage(), e);
         }
     }
@@ -84,12 +85,12 @@ public class BackupJsonPlugin extends Plugin {
             return;
         }
         Uri uri = result.getData().getData();
+        recordDiagnostic("SAVE_URI_RECEIVED");
         try {
             byte[] expected = decodeAndValidate(call.getString("base64"));
 
             // Use the Storage Access Framework output stream contract consistently.
-            // Avoid wrapping a ParcelFileDescriptor and its FileDescriptor in two
-            // independently closing resources, which can behave inconsistently across providers.
+            // Keep one owner for the SAF output stream and close it before read-back verification.
             try (OutputStream out = getContext().getContentResolver().openOutputStream(uri, "wt")) {
                 if (out == null) throw new Exception("Lokasi penyimpanan tidak dapat dibuka");
                 out.write(expected);
