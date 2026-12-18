@@ -127,8 +127,8 @@ public class BackupJsonPlugin extends Plugin {
                     if (sizeColumn >= 0 && !cursor.isNull(sizeColumn)) providerSize = cursor.getLong(sizeColumn);
                 }
             }
-            if (providerSize == 0) throw new Exception("Provider Android masih melaporkan ukuran 0 byte walaupun stream terbaca. Coba pilih Penyimpanan internal, bukan folder cloud/virtual.");
-            if (providerSize > 0 && providerSize != persisted.length) {
+            if (providerSize <= 0) throw new Exception("Backup ditolak: Android tidak memberikan ukuran file yang valid (0/tidak diketahui). Pilih folder Penyimpanan internal yang melaporkan ukuran file.");
+            if (providerSize != persisted.length) {
                 throw new Exception("Ukuran metadata Android (" + providerSize + " byte) berbeda dari isi file (" + persisted.length + " byte)");
             }
 
@@ -138,7 +138,7 @@ public class BackupJsonPlugin extends Plugin {
             response.put("bytes", persisted.length);
             response.put("providerSize", providerSize);
             response.put("verified", true);
-            response.put("writeMethod", descriptorWrite ? "file-descriptor-sync" : "saf-output-stream");
+            response.put("writeMethod", "saf-output-stream");
             recordDiagnostic("EXPORT_VERIFIED bytes=" + persisted.length + " providerSize=" + providerSize);
             call.resolve(response);
         } catch (Exception e) {
