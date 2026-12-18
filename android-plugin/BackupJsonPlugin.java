@@ -37,6 +37,16 @@ public class BackupJsonPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void logEvent(PluginCall call) {
+        String message = call.getString("message", "event kosong");
+        if (message.length() > 2000) message = message.substring(0, 2000);
+        recordDiagnostic("WEBVIEW " + message);
+        JSObject result = new JSObject();
+        result.put("logged", true);
+        call.resolve(result);
+    }
+
+    @PluginMethod
     public void getDiagnostics(PluginCall call) {
         File file = new File(getContext().getFilesDir(), "backup-diagnostics.log");
         if (!file.exists()) { JSObject result = new JSObject(); result.put("text", "Belum ada catatan proses backup."); call.resolve(result); return; }
