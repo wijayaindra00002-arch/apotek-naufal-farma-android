@@ -6,5 +6,6 @@ async startBarcodeScan(onCode){try{const result=await GoogleCodeScanner.scan();c
 stopBarcodeScan(){},
 async saveBackupJson(base64,filename){return await BackupJson.saveJson({base64,filename})},
 async readBackupJson(){return await BackupJson.readJson()},async getBackupDiagnostics(){return await BackupJson.getDiagnostics()},
+async writeDeveloperLog(message){try{return await BackupJson.logEvent({message:String(message||'').slice(0,2000)})}catch(error){return {logged:false,error:String(error?.message||error)}}},
 async getPairedPrinters(){return await ThermalPrinter.listPairedDevices()},
 async printThermal(address,base64){if(!address||!base64)throw new Error('Printer atau data cetak tidak lengkap');return await ThermalPrinter.print({address,base64})}};
