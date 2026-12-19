@@ -1146,7 +1146,7 @@ html[data-theme="dark"] #page-price .price-intro{background:radial-gradient(circ
 <section id="page-outbound" class="page section hidden"><div class="section-head"><h3>Barang Keluar · Non-kasir</h3><span class="tag">Bukan penjualan</span></div><p class="small muted">Catat pengeluaran stok non-penjualan seperti pemakaian internal, barang rusak/kedaluwarsa, retur, atau pengiriman. Tidak masuk omzet kasir.</p><div class="visual-banner expanded-asset-banner"><img src="assets/realistic/illustrations/first-aid-kit.svg" alt="Ilustrasi perlengkapan kesehatan"><div><b>Kelola barang keluar</b><span>Catat stok keluar dengan alasan yang sesuai.</span></div></div><div class="search-scan-row"><input id="outboundSearch" class="search" placeholder="Cari nama, kode, merek, satuan, atau barcode..." autocomplete="off"><button class="btn scan-search-btn" type="button" onclick="startScanFor('outboundSearch')" aria-label="Scan barcode barang keluar"><img src="assets/realistic/icons/barcode.svg" alt="" aria-hidden="true"></button></div><div id="outboundResults" class="product-list"></div><div class="section-head" style="margin-top:20px"><h3>Daftar pengeluaran</h3><span class="small muted" id="outboundCount">0 item</span></div><div class="glass cart"><div id="outboundRows"><div class="empty">Belum ada barang dipilih.</div></div><label class="small muted" style="display:block;margin-top:12px">Tujuan<input id="outboundDestination" class="field" value="Non-penjualan" placeholder="Tujuan barang keluar" style="margin-top:5px"></label><label class="small muted" style="display:block;margin-top:10px">Alasan barang keluar<input id="outboundReason" class="field" placeholder="Contoh: rusak, kedaluwarsa, pemakaian internal" style="margin-top:5px"></label><div class="total"><div><div class="small muted">NILAI PERSEDIAAN (HARGA BELI)</div><strong id="outboundTotal">Rp0</strong></div><button class="btn primary" onclick="saveOutbound()">Simpan Barang Keluar</button></div><div class="small muted" style="margin-top:9px">Stok berkurang setelah disimpan. Catatan masuk laporan barang keluar, bukan laporan penjualan.</div></div><div class="section-head" style="margin-top:24px"><h3>Riwayat barang keluar</h3><span class="tag" id="outboundHistoryCount">0 transaksi</span></div><div id="outboundHistoryRows" class="outbound-history-list"><div class="empty">Belum ada riwayat barang keluar.</div></div></section><section id="page-inventory" class="page section hidden"><div class="section-head"><h3><img class="asset-nav-icon" src="assets/realistic/icons/inventory.svg" alt="" aria-hidden="true">Inventaris & Stok</h3><span class="tag" id="inventoryCount">0 produk</span></div><div class="inventory-tools"><button class="btn primary" onclick="openProductModal()"><svg class="ui-icon inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Tambah produk</button><button class="btn" onclick="exportCSV()"><svg class="ui-icon inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg > Ekspor CSV</button><button class="btn" onclick="document.getElementById('csvFile').click()"><svg class="ui-icon inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg > Impor CSV</button><input type="file" id="csvFile" accept=".csv,text/csv" hidden></div><div class="visual-banner compact-visual-banner"><img src="assets/realistic/illustrations/inventory-hero.svg" alt="Ilustrasi pengelolaan inventaris"><div><b>Stok obat terpantau</b><span>Kelola jumlah, harga beli, dan harga jual dalam satu tempat.</span></div></div><div class="search-scan-row" style="margin-top:12px"><input id="inventorySearch" class="search" placeholder="Cari nama, kode, merek, satuan, atau barcode..." autocomplete="off"><button class="btn scan-search-btn" type="button" onclick="startScanFor('inventorySearch')" aria-label="Scan barcode inventaris"><img src="assets/realistic/icons/barcode.svg" alt="" aria-hidden="true"></button></div><div class="inventory-filters" role="group" aria-label="Filter kondisi stok"><button type="button" class="inventory-filter active" data-stock-filter="all" aria-pressed="true" onclick="setInventoryFilter(&quot;all&quot;)">Semua <span id="filterAllCount">0</span></button><button type="button" class="inventory-filter" data-stock-filter="low" aria-pressed="false" onclick="setInventoryFilter(&quot;low&quot;)">Menipis <span id="filterLowCount">0</span></button><button type="button" class="inventory-filter" data-stock-filter="empty" aria-pressed="false" onclick="setInventoryFilter(&quot;empty&quot;)">Habis <span id="filterEmptyCount">0</span></button></div><div class="glass table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th>Nama item</th><th>Barcode / Kode</th><th>Harga beli</th><th>Harga jual</th><th>Stok</th><th></th></tr></thead><tbody id="inventoryRows"></tbody></table></div><p class="small muted">Tap tombol edit untuk mengubah master data. Nilai stok negatif ditampilkan apa adanya.</p></section>
 <section id="page-reports" class="page section hidden"><div class="section-head"><h3><img class="asset-nav-icon" src="assets/realistic/icons/reports.svg" alt="" aria-hidden="true">Laporan</h3><span class="tag">Kasir & Barang Keluar</span></div><div class="visual-banner compact-visual-banner"><img src="assets/realistic/illustrations/reports-hero.svg" alt="Ilustrasi laporan dan grafik penjualan"><div><b>Laporan lebih mudah dibaca</b><span>Ringkasan penjualan kasir dan barang keluar berdasarkan tanggal.</span></div></div><div class="glass" style="padding:14px"><div class="tabs" role="tablist" aria-label="Jenis laporan"><button class="tab active" id="reportTabSales" type="button" onclick="setReportType('sales')">Penjualan Kasir</button><button class="tab" id="reportTabOutbound" type="button" onclick="setReportType('outbound')">Barang Keluar</button></div><label class="small muted" style="display:block;margin-top:12px">Tanggal laporan<input id="reportDate" type="date" class="field" style="margin-top:5px"></label><div id="reportSummary" style="margin-top:12px"></div><button class="btn primary" style="width:100%;margin-top:14px" onclick="printReport()">Cetak / Simpan PDF</button></div><div class="glass report-manage" style="padding:14px;margin-top:12px"><div class="section-head"><h3>Kelola transaksi laporan</h3><span class="tag" id="reportManageCount">0 transaksi</span></div><p class="small muted">Pilih transaksi pada tanggal laporan untuk mengubah rincian atau menghapusnya. Perubahan akan memperbarui stok secara otomatis.</p><div id="reportManageRows" class="outbound-history-list"></div></div></section>
 </div>
-<section id="page-settings" class="page section hidden"><div class="section-head"><h3>Lainnya · Pengaturan</h3><span class="tag">Lokal perangkat</span></div><div class="visual-banner expanded-asset-banner"><img src="assets/realistic/illustrations/pharmacy-delivery.svg" alt="Ilustrasi layanan apotek"><div><b>Apotek siap melayani</b><span>Kelola perangkat, data, dan layanan operasional.</span></div></div><p class="small muted" style="margin:0 2px 12px">Kelola cadangan dan penyimpanan data aplikasi.</p><div class="glass" style="padding:15px;margin-top:12px"><h4 style="margin:0 0 5px">Data & penyimpanan</h4><p class="small muted">Data tersimpan otomatis di localStorage browser/perangkat ini. Export CSV secara berkala sebagai cadangan.</p><div class="report-row"><span>Total master produk</span><b id="settingsProducts">0</b></div><div class="report-row"><span>Total transaksi tersimpan</span><b id="settingsTrx">0</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" type="button" onclick="backupJSON()">Unduh backup JSON</button><button class="btn" type="button" onclick="importBackupJSON()">Pulihkan dari JSON</button></div><input id="backupJsonFile" type="file" accept=".json,application/json" hidden><p class="small muted" style="margin:9px 0 0">Pemulihan akan mengganti data produk dan transaksi setelah file tervalidasi. Data saat ini akan diminta untuk dicadangkan terlebih dahulu.</p><button class="btn danger" style="margin:12px 0 0" onclick="resetData()">Reset seluruh data</button></div>
+<section id="page-settings" class="page section hidden"><div class="section-head"><h3>Lainnya · Pengaturan</h3><span class="tag">Lokal perangkat</span></div><div class="visual-banner expanded-asset-banner"><img src="assets/realistic/illustrations/pharmacy-delivery.svg" alt="Ilustrasi layanan apotek"><div><b>Apotek siap melayani</b><span>Kelola perangkat, data, dan layanan operasional.</span></div></div><p class="small muted" style="margin:0 2px 12px">Kelola cadangan dan penyimpanan data aplikasi.</p><div class="glass" style="padding:15px;margin-top:12px"><h4 style="margin:0 0 5px">Data & penyimpanan</h4><p class="small muted">Data tersimpan otomatis di localStorage browser/perangkat ini. Export CSV secara berkala sebagai cadangan.</p><div class="report-row"><span>Total master produk</span><b id="settingsProducts">0</b></div><div class="report-row"><span>Total transaksi tersimpan</span><b id="settingsTrx">0</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" type="button" onclick="backupJSON()">Unduh backup JSON</button><button class="btn" type="button" onclick="importBackupJSON()">Pulihkan dari JSON</button></div><input id="backupJsonFile" type="file" accept=".json,application/json" hidden><div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><button class="btn" type="button" onclick="showBackupDiagnostics()">Lihat log diagnostik backup</button><pre id="backupDiagnostics" class="small muted" style="display:none;white-space:pre-wrap;max-height:220px;overflow:auto;margin-top:9px"></pre></div><p class="small muted" style="margin:9px 0 0">Pemulihan akan mengganti data produk dan transaksi setelah file tervalidasi. Data saat ini akan diminta untuk dicadangkan terlebih dahulu.</p><button class="btn danger" style="margin:12px 0 0" onclick="resetData()">Reset seluruh data</button></div>
 <div class="glass" style="padding:15px;margin-top:12px">
 <h4 style="margin:0 0 5px;display:flex;align-items:center"><img class="asset-inline-icon" src="assets/realistic/icons/printer.svg" alt="" aria-hidden="true">Printer thermal Bluetooth</h4>
 <p class="small muted">Gunakan printer ESC/POS 58 mm atau 80 mm yang sudah dipasangkan di Pengaturan Bluetooth Android.</p>
@@ -1292,18 +1292,227 @@ function deleteOutboundTransaction(key){
 let inventoryFilter='all';function setInventoryFilter(filter){inventoryFilter=filter;document.querySelectorAll('[data-stock-filter]').forEach(b=>{const active=b.dataset.stockFilter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});renderInventory()}function renderInventory(){let q=$('inventorySearch').value.toLowerCase().trim();let list=products.filter(p=>{const match=!q||productMatchesSearch(p,q);const stock=inventoryFilter==="low"?num(p.stock)>0&&num(p.stock)<=5:inventoryFilter==="empty"?num(p.stock)<=0:true;return match&&stock});$('filterAllCount').textContent=products.length.toLocaleString('id-ID');$('filterLowCount').textContent=products.filter(p=>num(p.stock)>0&&num(p.stock)<=5).length.toLocaleString('id-ID');$('filterEmptyCount').textContent=products.filter(p=>num(p.stock)<=0).length.toLocaleString('id-ID');$('inventoryCount').textContent=list.length.toLocaleString('id-ID')+' produk';$('inventoryRows').innerHTML=list.slice(0,500).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.type||'')}</div></td><td>${esc(p.barcode||p.id)}</td><td>${rupiah(p.buy)}</td><td>${rupiah(p.sell)}</td><td class="${num(p.stock)<0?'stock-neg':'stock-ok'}">${num(p.stock)} ${esc(p.unit||'')}</td><td><button class="btn" style="padding:6px 9px" onclick="openProductModal(decodeURIComponent('${encodeURIComponent(String(p.id))}'))">Edit</button></td></tr>`).join('')||'<tr><td colspan="6" class="asset-empty-cell"><img class="asset-empty-illustration asset-animate-in" src="assets/realistic/illustrations/inventory-hero.svg" alt="" aria-hidden="true"><span class="asset-empty-copy">Tidak ada produk pada filter ini.</span></td></tr>';if(list.length>500)$('inventoryRows').insertAdjacentHTML('beforeend',`<tr><td colspan="6" class="muted">Menampilkan 500 dari ${list.length} hasil. Persempit pencarian.</td></tr>`);$('settingsProducts').textContent=products.length.toLocaleString('id-ID');$('settingsTrx').textContent=transactions.length+sales.length}
 function openProductModal(id=''){let p=products.find(x=>String(x.id)===String(id))||{id:'',barcode:'',name:'',type:'',brand:'',stock:0,unit:'PCS',buy:0,buyBox:0,sell:0};$('modalTitle').textContent=id?'Edit produk':'Tambah produk';$('modalContent').innerHTML=`<form id="productForm" class="formgrid"><label>Kode item<input class="field" name="id" required value="${esc(p.id)}" ${id?'readonly':''}></label><label>Kode barcode<input class="field" name="barcode" value="${esc(p.barcode)}"></label><label class="wide">Nama item<input class="field" name="name" required value="${esc(p.name)}"></label><label>Jenis<input class="field" name="type" value="${esc(p.type)}"></label><label>Merek<input class="field" name="brand" value="${esc(p.brand)}"></label><label>Stok tersedia<input class="field" name="stock" type="number" step="any" value="${p.stock}"></label><label>Satuan<select class="field" name="unit">${["PCS","BOX","BOTOL","STRIP","DUS","PACK","LUSIN","KARTON","TUBE","SACHET","ROLL","SET","UNIT","LEMBAR","KAPSUL","TABLET"].map(u=>`<option value="${u}" ${String(p.unit||"PCS").toUpperCase()===u?"selected":""}>${u}</option>`).join("")}</select></label><label>Harga beli / Satuan<input class="field" name="buy" type="number" min="0" step="any" value="${p.buy}"></label><label>Harga BOX<input class="field" name="buyBox" type="number" min="0" step="any" value="${p.buyBox||0}"></label><label>Harga jual<input class="field" name="sell" type="number" min="0" step="any" value="${p.sell}"></label><button class="btn primary wide" type="submit">Simpan produk</button></form>`;$('productForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let obj={...d,stock:num(d.stock),buy:num(d.buy),buyBox:num(d.buyBox),sell:num(d.sell)};let i=products.findIndex(x=>String(x.id)===String(obj.id));if(i>=0)products[i]=obj;else products.unshift(obj);save();closeModal();renderInventory();renderDashboard();toast('Master produk diperbarui')};$('modal').classList.remove('hidden')}
 function closeModal(){$('modal').classList.add('hidden')}
-function parseCSV(text){let first=(text.split(/\\r?\\n/).find(x=>x.trim())||'');let delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';let out=[],row=[],cell='',quote=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quote&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quote=!quote;else if(c===delim&&!quote){row.push(cell);cell=''}else if((c==='\\n'||c==='\\r')&&!quote){if(c==='\\r'&&text[i+1]==='\\n')i++;row.push(cell);if(row.some(x=>x.trim()))out.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))out.push(row);return out}
+function parseCSV(text){
+ const source=String(text??'');
+ const first=(source.split(/\r?\n/).find(x=>x.trim())||'');
+ const delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';
+ const out=[];let row=[],cell='',quote=false;
+ for(let i=0;i<source.length;i++){
+  const c=source[i];
+  if(c==='"'&&quote&&source[i+1]==='"'){cell+='"';i++}
+  else if(c==='"')quote=!quote;
+  else if(c===delim&&!quote){row.push(cell);cell=''}
+  else if((c==='\n'||c==='\r')&&!quote){
+   if(c==='\r'&&source[i+1]==='\n')i++;
+   row.push(cell);if(row.some(x=>x.trim()))out.push(row);
+   row=[];cell='';
+  }else cell+=c;
+ }
+ row.push(cell);if(row.some(x=>x.trim()))out.push(row);
+ if(quote)throw new Error('CSV memiliki tanda kutip yang tidak berpasangan.');
+ return out;
+}
 function parseMoney(v){let s=String(v??'').trim();if(!s)return 0;if(s.includes('.')&&/\\.\\d{3}(\\D|$)/.test(s))s=s.replace(/\\./g,'');s=s.replace(',','.').replace(/[^\\d.-]/g,'');return num(s)}
-function importCSV(file){let reader=new FileReader();reader.onload=()=>{try{let rows=parseCSV(reader.result);let hi=rows.findIndex(r=>r.some(c=>/nama item|nama barang|nama produk/i.test(c)));if(hi<0)throw Error('Header kolom tidak ditemukan');let h=rows[hi].map(x=>x.trim().toLowerCase());let col=(...names)=>h.findIndex(x=>names.includes(x));let ix={id:col('kode item','kode','sku','id'),barcode:col('kode barcode','barcode','ean'),name:col('nama item','nama barang','nama produk','nama'),type:col('jenis','kategori'),brand:col('merek','brand'),stock:col('stok','stock','qty'),unit:col('satuan','unit'),buy:col('harga beli','harga_beli','purchase price'),buyBox:col('harga box','harga_box','harga beli box','harga beli per box','box price','price box'),sell:col('harga jual','harga_jual','selling price')};if(ix.name<0)throw Error('Kolom nama item wajib ada');let count=0;rows.slice(hi+1).forEach(r=>{let name=(r[ix.name]||'').trim();if(!name)return;let id=(r[ix.id]||'').trim()||'IMP-'+Date.now()+'-'+count;let obj={id,barcode:(r[ix.barcode]||'').trim(),name,type:r[ix.type]||'',brand:r[ix.brand]||'',stock:parseMoney(r[ix.stock]),unit:ix.unit>=0?(r[ix.unit]||'').trim():'',buy:parseMoney(r[ix.buy]),buyBox:ix.buyBox>=0?parseMoney(r[ix.buyBox]):0,sell:parseMoney(r[ix.sell])};let i=products.findIndex(p=>String(p.id)===String(id));if(i>=0)products[i]=obj;else products.push(obj);count++});save();renderInventory();renderHome();toast(count+' produk berhasil diimpor')}catch(e){alert('Import gagal: '+e.message)}};reader.readAsText(file,'UTF-8')}
-function exportCSV(){let cols=['Kode Item','Kode Barcode','Nama Item','Jenis','Merek','Stok','Satuan','Harga Beli','Harga BOX','Harga Jual'];let rows=[cols,...products.map(p=>[p.id,p.barcode,p.name,p.type,p.brand,p.stock,p.unit,p.buy,p.buyBox||0,p.sell])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');download('\\ufeff'+csv,'inventaris-naufal-farma-'+today()+'.csv','text/csv;charset=utf-8');toast('CSV inventaris diunduh')}
-function download(data,name,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function normalizeCSVHeader(value){
+ return String(value??'').replace(/^\uFEFF/,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
+function parseImportNumber(value){
+ let s=String(value??'').trim();
+ if(!s)return null;
+ s=s.replace(/\s/g,'').replace(/[Rr][Pp]/g,'').replace(/[^0-9,.-]/g,'');
+ if(!s||!/[0-9]/.test(s))return null;
+ const comma=s.lastIndexOf(','),dot=s.lastIndexOf('.');
+ if(comma>=0&&dot>=0){
+  if(comma>dot)s=s.replace(/\./g,'').replace(',','.');
+  else s=s.replace(/,/g,'');
+ }else if(comma>=0){
+  const tail=s.length-comma-1;
+  s=tail>0&&tail<=2?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ }else if(dot>=0){
+  const parts=s.split('.');
+  if(parts.length>2||parts[parts.length-1].length===3)s=parts.join('');
+ }
+ const n=Number(s);
+ return Number.isFinite(n)?n:null;
+}
+function importCSV(file){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onerror=()=>alert('Import CSV gagal: file tidak dapat dibaca.');
+ reader.onload=()=>{
+  const originalProducts=products;
+  const previousRaw=localStorage.getItem(KEY);
+  try{
+   const raw=String(reader.result??'').replace(/^\uFEFF/,'');
+   if(!raw.trim())throw Error('File CSV kosong.');
+   const rows=parseCSV(raw);
+   if(!Array.isArray(rows)||!rows.length)throw Error('CSV tidak menghasilkan baris data. Periksa pemisah koma/titik koma dan format file.');
+   const aliases={
+    id:['kode item','kode','sku','id','kode produk','kode barang'],
+    barcode:['kode barcode','barcode','ean','upc','kode ean'],
+    name:['nama item','nama barang','nama produk','nama'],
+    type:['jenis','kategori','category'],
+    brand:['merek','brand'],
+    stock:['stok','stock','qty','jumlah','saldo stok'],
+    unit:['satuan','unit','unit of measure','uom'],
+    buy:['harga beli','harga beli satuan','harga beli pcs','harga beli unit','harga beli per unit','harga beli pcs rp','harga beli rp','harga beli','harga_beli','purchase price'],
+    sell:['harga jual','harga jual satuan','harga jual pcs','harga jual unit','harga jual per unit','harga jual rp','harga jual','harga_jual','selling price'],
+    buyBox:['harga box','harga_box','harga beli box','harga beli per box','box price','price box']
+   };
+   let headerIndex=-1,headers=[],ix={};
+   for(let i=0;i<Math.min(rows.length,30);i++){
+    const normalized=rows[i].map(normalizeCSVHeader);
+    const candidate={};
+    for(const [key,names] of Object.entries(aliases))candidate[key]=normalized.findIndex(h=>names.map(normalizeCSVHeader).includes(h));
+    if(candidate.name>=0){headerIndex=i;headers=normalized;ix=candidate;break}
+   }
+   if(headerIndex<0)throw Error('Header Nama Item/Nama Produk tidak ditemukan pada 30 baris pertama.');
+   if(ix.id<0&&ix.barcode<0)throw Error('CSV harus memiliki kolom Kode Item atau Barcode agar produk dapat dicocokkan dengan aman.');
+   const has=k=>ix[k]>=0;
+   const cell=(r,k)=>has(k)?String(r[ix[k]]??'').trim():'';
+   const number=(r,k)=>{
+    if(!has(k))return null;
+    const rawValue=String(r[ix[k]]??'').trim();
+    if(!rawValue)return null;
+    const parsed=parseImportNumber(rawValue);
+    if(parsed===null)throw Error('Nilai angka tidak valid pada kolom '+k+': '+rawValue);
+    return parsed;
+   };
+   const normCode=v=>String(v??'').trim().toUpperCase();
+   const normName=v=>normalizeCSVHeader(v);
+   const next=products.map(p=>({...p}));
+   const stats={added:0,updated:0,unchanged:0,skipped:0,errors:0};
+   const seen=new Set(),issues=[];
+   for(let ri=headerIndex+1;ri<rows.length;ri++){
+    const r=rows[ri];
+    if(!r.some(v=>String(v??'').trim()))continue;
+    const name=cell(r,'name');
+    if(!name||['.','-','—'].includes(name.trim())){stats.skipped++;continue}
+    const id=cell(r,'id'),barcode=cell(r,'barcode');
+    if(!id&&!barcode){stats.errors++;issues.push('Baris '+(ri+1)+': Kode Item dan Barcode kosong.');continue}
+    const rowKey=id?'id:'+normCode(id):'barcode:'+normCode(barcode);
+    if(seen.has(rowKey)){stats.skipped++;issues.push('Baris '+(ri+1)+': identitas duplikat dalam CSV.');continue}
+    seen.add(rowKey);
+    let matches=[];
+    if(id)matches=next.filter(p=>normCode(p.id)===normCode(id));
+    if(!matches.length&&barcode)matches=next.filter(p=>normCode(p.barcode)===normCode(barcode));
+    if(!matches.length){
+     const n=normName(name);
+     if(n)matches=next.filter(p=>normName(p.name)===n);
+    }
+    if(matches.length>1){stats.skipped++;issues.push('Baris '+(ri+1)+': produk cocok lebih dari satu; tidak diubah.');continue}
+    let values;
+    try{
+     values={
+      stock:number(r,'stock'),buy:number(r,'buy'),sell:number(r,'sell'),
+      buyBox:number(r,'buyBox')
+     };
+    }catch(e){stats.errors++;issues.push('Baris '+(ri+1)+': '+e.message);continue}
+    const target=matches[0]||null;
+    if(target){
+     let changed=false;
+     const textFields=['name','barcode','type','brand','unit'];
+     for(const key of textFields){
+      const value=cell(r,key);
+      if(value&&String(target[key]??'')!==value){target[key]=value;changed=true}
+     }
+     if(id&&String(target.id??'')!==id){target.id=id;changed=true}
+     for(const key of ['stock','buy','sell','buyBox']){
+      if(values[key]!==null&&Number(target[key]??0)!==values[key]){target[key]=values[key];changed=true}
+     }
+     if(changed)stats.updated++;else stats.unchanged++;
+    }else{
+     const obj={id,name};
+     if(barcode)obj.barcode=barcode;
+     for(const key of ['type','brand','unit']){const value=cell(r,key);if(value)obj[key]=value}
+     for(const key of ['stock','buy','sell','buyBox'])if(values[key]!==null)obj[key]=values[key];
+     if(next.some(p=>normCode(p.id)===normCode(obj.id))){stats.errors++;issues.push('Baris '+(ri+1)+': Kode Item duplikat dengan data lokal.');continue}
+     next.push(obj);stats.added++;
+    }
+   }
+   if(!stats.added&&!stats.updated&&!stats.unchanged){
+    throw Error('Tidak ada produk yang dapat diimpor. Periksa header dan isi baris CSV. Dilewati: '+stats.skipped+', gagal: '+stats.errors+'. '+issues.slice(0,3).join(' '));
+   }
+   products=next;
+   if(!save()){
+    products=originalProducts;
+    try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw)}catch(_){}
+    throw Error('Penyimpanan gagal. Data sebelumnya dipulihkan dan tidak ditimpa.');
+   }
+   renderInventory();renderHome();
+   const summary='Import CSV selesai\n\nProduk baru: '+stats.added+'\nProduk diperbarui: '+stats.updated+'\nTidak berubah: '+stats.unchanged+'\nBaris dilewati: '+stats.skipped+'\nBaris gagal: '+stats.errors+
+    (issues.length?'\n\nCatatan:\n'+issues.slice(0,8).join('\n')+(issues.length>8?'\n...dan '+(issues.length-8)+' catatan lain.':''):'');
+   alert(summary);
+  }catch(e){
+   products=originalProducts;
+   alert('Import CSV gagal: '+(e.message||e));
+  }
+ };
+ reader.readAsText(file,'UTF-8');
+}
+
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"'}
+function exportCSV(){
+ try{
+  if(!Array.isArray(products))throw new Error('Data inventaris tidak tersedia.');
+  if(!products.length)throw new Error('Tidak ada produk untuk diekspor. File CSV kosong ditolak.');
+  const cols=['Kode Item','Kode Barcode','Nama Item','Jenis','Merek','Stok','Satuan','Harga Beli','Harga BOX','Harga Jual'];
+  const rows=[cols,...products.map(p=>[p.id,p.barcode,p.name,p.type,p.brand,p.stock,p.unit,p.buy,p.buyBox??'',p.sell])];
+  const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  if(!blob.size||blob.size<cols.join(';').length)throw new Error('Hasil CSV kosong atau tidak lengkap.');
+  downloadBlob(blob,'inventaris-naufal-farma-'+today()+'.csv');
+  toast('CSV siap diunduh ('+products.length+' produk, '+blob.size+' byte).');
+  return true;
+ }catch(e){alert('Export CSV gagal: '+(e.message||e));return false}
+}
+function downloadBlob(blob,name){
+ if(!(blob instanceof Blob)||!blob.size)throw new Error('Data file kosong.');
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);
+ try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+}
+function download(data,name,type){return downloadBlob(new Blob([data],{type}),name)}
 function makeBackupPayload(){return {app:'Apotek Naufal Farma',format:'naufal-farma-backup',version:1,exportedAt:new Date().toISOString(),data:{products,transactions,sales}}}
 function toBase64Utf8(value){const bytes=new TextEncoder().encode(value);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
 function fromBase64Utf8(value){const raw=atob(value),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
-async function backupJSON(){const json=JSON.stringify(makeBackupPayload(),null,2),filename='backup-naufal-farma-'+today()+'.json';try{if(window.NaufalTools?.saveBackupJson){const result=await window.NaufalTools.saveBackupJson(toBase64Utf8(json),filename);if(!result?.saved)throw new Error('File backup belum tersimpan');toast('Backup JSON berhasil disimpan');return true}download(json,filename,'application/json;charset=utf-8');toast('Backup JSON diunduh');return true}catch(e){toast('Backup dibatalkan atau gagal: '+(e.message||e));return false}}
+async function backupJSON(){
+ try{
+  const payload=makeBackupPayload();
+  if(!payload||!payload.data||!Array.isArray(payload.data.products)||!Array.isArray(payload.data.transactions)||!Array.isArray(payload.data.sales))throw new Error('Struktur data aktif tidak lengkap.');
+  const json=JSON.stringify(payload,null,2);
+  if(typeof json!=='string'||json.length<3)throw new Error('Data backup kosong (0 byte).');
+  const bytes=new TextEncoder().encode(json);
+  if(!bytes.length||bytes.length>25*1024*1024)throw new Error('Ukuran backup tidak valid atau melebihi 25 MB.');
+  const check=JSON.parse(json);
+  if(!check.data||!Array.isArray(check.data.products)||!Array.isArray(check.data.transactions)||!Array.isArray(check.data.sales))throw new Error('Verifikasi struktur JSON gagal.');
+  const filename='backup-naufal-farma-'+today()+'.json';
+  if(window.NaufalTools?.saveBackupJson){
+   const result=await window.NaufalTools.saveBackupJson(toBase64Utf8(json),filename);
+   if(!result?.saved||Number(result.bytes||0)!==bytes.length||result.verified===false)throw new Error('Android belum mengonfirmasi penyimpanan backup yang utuh.');
+   toast('Backup JSON terverifikasi: '+bytes.length.toLocaleString('id-ID')+' byte');
+   return true;
+  }
+  const blob=new Blob([json],{type:'application/json;charset=utf-8'});
+  if(!blob.size)throw new Error('File JSON hasil ekspor 0 byte.');
+  downloadBlob(blob,filename);
+  toast('Backup JSON siap diunduh: '+blob.size.toLocaleString('id-ID')+' byte');
+  return true;
+ }catch(e){toast('Backup gagal: '+(e.message||e));return false}
+}
 function validateBackupPayload(parsed){const data=parsed?.format==='naufal-farma-backup'&&parsed.version===1?parsed.data:parsed;if(!data||!Array.isArray(data.products)||!Array.isArray(data.transactions)||!Array.isArray(data.sales))throw new Error('Format backup tidak dikenali. File harus memuat products, transactions, dan sales.');if(!data.products.every(p=>p&&typeof p==='object'&&!Array.isArray(p)&&p.id!==undefined&&String(p.id).trim()&&typeof p.name==='string'&&p.name.trim()&&Number.isFinite(Number(p.stock))&&Number.isFinite(Number(p.buy))&&Number.isFinite(Number(p.sell))))throw new Error('Data produk tidak lengkap atau memiliki stok/harga yang tidak valid.');if(!data.transactions.every(x=>x&&typeof x==='object'&&!Array.isArray(x))||!data.sales.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))throw new Error('Struktur transaksi pada backup tidak valid.');return {products:data.products,transactions:data.transactions,sales:data.sales}}
 async function restoreBackupText(raw){let imported;try{imported=validateBackupPayload(JSON.parse(raw))}catch(e){throw new Error('Backup ditolak: '+e.message)}const productCount=imported.products.length,transactionCount=imported.transactions.length+imported.sales.length;if(!confirm('Pulihkan backup ini?\\n\\n'+productCount+' produk\\n'+transactionCount+' transaksi\\n\\nData aktif akan diganti. Backup data aktif harus disimpan terlebih dahulu.'))return false;const backedUp=await backupJSON();if(!backedUp){toast('Pemulihan dibatalkan karena backup data aktif belum tersimpan');return false}const previous={products,transactions,sales},previousRaw=localStorage.getItem(KEY);products=imported.products.map(p=>({...p}));transactions=imported.transactions.map(x=>({...x}));sales=imported.sales.map(x=>({...x}));cart=[];outboundCart=[];if(!save()){products=previous.products;transactions=previous.transactions;sales=previous.sales;try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw)}catch(_){}toast('Pemulihan gagal. Data sebelumnya dipulihkan kembali.');return false}renderHome();renderCart();renderOutboundCart();renderInventory();renderReport();renderReportManage();renderSaleHistory();toast('Backup berhasil dipulihkan');return true}
 async function importBackupJSON(){try{if(window.NaufalTools?.readBackupJson){const result=await window.NaufalTools.readBackupJson();if(!result?.base64)throw new Error('File backup kosong');await restoreBackupText(fromBase64Utf8(result.base64));return}const input=$('backupJsonFile');input.value='';input.click()}catch(e){if(!/dibatalkan|cancel/i.test(e.message||''))alert('Import JSON gagal: '+(e.message||e))}}
+async function showBackupDiagnostics(){
+ const panel=$('backupDiagnostics');
+ if(!panel)return;
+ panel.style.display='block';panel.textContent='Memuat log diagnostik…';
+ try{
+  if(!window.NaufalTools?.getBackupDiagnostics)throw new Error('Plugin diagnostik belum tersedia. Build APK branch audit terlebih dahulu.');
+  const result=await window.NaufalTools.getBackupDiagnostics();
+  panel.textContent=result?.text||'Belum ada catatan diagnostik.';
+ }catch(e){panel.textContent='Diagnostik tidak tersedia: '+(e.message||e)}
+}
 $('backupJsonFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>25*1024*1024){alert('Ukuran backup melebihi batas 25 MB');e.target.value='';return}const reader=new FileReader();reader.onload=async()=>{try{await restoreBackupText(String(reader.result||''))}catch(err){alert('Import JSON gagal: '+(err.message||err))}finally{e.target.value=''}};reader.onerror=()=>{alert('File backup tidak dapat dibaca');e.target.value=''};reader.readAsText(file,'UTF-8')})
 let activeReportType='sales';
 function setReportType(type){activeReportType=type==='outbound'?'outbound':'sales';renderReport()}
