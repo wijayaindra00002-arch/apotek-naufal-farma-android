@@ -1417,7 +1417,7 @@ function exportCSV(){
   if(!products.length)throw new Error('Tidak ada produk untuk diekspor. File CSV kosong ditolak.');
   const cols=['Kode Item','Kode Barcode','Nama Item','Jenis','Merek','Stok','Satuan','Harga Beli','Harga BOX','Harga Jual'];
   const rows=[cols,...products.map(p=>[p.id,p.barcode,p.name,p.type,p.brand,p.stock,p.unit,p.buy,p.buyBox??'',p.sell])];
-  const csv='\\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\\r\\n');
+  const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
   if(!blob.size||blob.size<cols.join(';').length)throw new Error('Hasil CSV kosong atau tidak lengkap.');
   downloadBlob(blob,'inventaris-naufal-farma-'+today()+'.csv');
