@@ -1294,6 +1294,28 @@ function openProductModal(id=''){let p=products.find(x=>String(x.id)===String(id
 function closeModal(){$('modal').classList.add('hidden')}
 function parseCSV(text){let first=(text.split(/\\r?\\n/).find(x=>x.trim())||'');let delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';let out=[],row=[],cell='',quote=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&quote&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quote=!quote;else if(c===delim&&!quote){row.push(cell);cell=''}else if((c==='\\n'||c==='\\r')&&!quote){if(c==='\\r'&&text[i+1]==='\\n')i++;row.push(cell);if(row.some(x=>x.trim()))out.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))out.push(row);return out}
 function parseMoney(v){let s=String(v??'').trim();if(!s)return 0;if(s.includes('.')&&/\\.\\d{3}(\\D|$)/.test(s))s=s.replace(/\\./g,'');s=s.replace(',','.').replace(/[^\\d.-]/g,'');return num(s)}
+function normalizeCSVHeader(value){
+ return String(value??'').replace(/^\uFEFF/,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
+function parseImportNumber(value){
+ let s=String(value??'').trim();
+ if(!s)return null;
+ s=s.replace(/\s/g,'').replace(/[Rr][Pp]/g,'').replace(/[^0-9,.-]/g,'');
+ if(!s||!/[0-9]/.test(s))return null;
+ const comma=s.lastIndexOf(','),dot=s.lastIndexOf('.');
+ if(comma>=0&&dot>=0){
+  if(comma>dot)s=s.replace(/\./g,'').replace(',','.');
+  else s=s.replace(/,/g,'');
+ }else if(comma>=0){
+  const tail=s.length-comma-1;
+  s=tail>0&&tail<=2?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ }else if(dot>=0){
+  const parts=s.split('.');
+  if(parts.length>2||parts[parts.length-1].length===3)s=parts.join('');
+ }
+ const n=Number(s);
+ return Number.isFinite(n)?n:null;
+}
 function importCSV(file){
  if(!file)return;
  const reader=new FileReader();
