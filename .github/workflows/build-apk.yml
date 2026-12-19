@@ -2,7 +2,7 @@ name: Build Apotek Naufal Farma Release APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, fix/backup-json-zero-byte-guard ]
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,8 @@ jobs:
           java-version: '21'
       - name: Install dependencies and bundle web tools
         run: npm install && npm run build:tools
+      - name: Test JSON backup guards
+        run: npm run test:backup
       - name: Generate Android project
         run: npx cap add android
       - name: Register native PDF, JSON backup plugins and camera permission
