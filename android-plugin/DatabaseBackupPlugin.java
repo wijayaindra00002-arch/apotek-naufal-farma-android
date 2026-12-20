@@ -17,7 +17,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 
 @CapacitorPlugin(name = "DatabaseBackup")
 public class DatabaseBackupPlugin extends Plugin {
@@ -30,7 +29,7 @@ public class DatabaseBackupPlugin extends Plugin {
             call.reject("Data aplikasi kosong; backup database ditolak.");
             return;
         }
-        File dbFile = new File(getContext().getCacheDir(), "naufal-backup-" + System.currentTimeMillis() + ".db");
+        File dbFile = new File(getContext().getCacheDir(), "naufal-backup.db");
         try {
             SQLiteDatabase db = SQLiteDatabase.openOrCreateDatabase(dbFile, null);
             db.execSQL("CREATE TABLE app_state (id INTEGER PRIMARY KEY CHECK(id=1), schema_version INTEGER NOT NULL, payload TEXT NOT NULL)");
@@ -47,7 +46,6 @@ public class DatabaseBackupPlugin extends Plugin {
             integrity.close();
             check.close();
             if (!valid || dbFile.length() <= 0) throw new Exception("Validasi database hasil backup gagal");
-            call.getData().put("databasePath", dbFile.getAbsolutePath());
             Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             intent.setType("application/vnd.sqlite3");
@@ -62,12 +60,11 @@ public class DatabaseBackupPlugin extends Plugin {
     @ActivityCallback
     private void handleExport(PluginCall call, ActivityResult result) {
         if (call == null) return;
-        String path = call.getString("databasePath");
-        File dbFile = path == null ? null : new File(path);
+        File dbFile = new File(getContext().getCacheDir(), "naufal-backup.db");
         try {
             if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null)
                 throw new Exception("Penyimpanan database dibatalkan");
-            if (dbFile == null || !dbFile.isFile() || dbFile.length() <= 0)
+            if (!dbFile.isFile() || dbFile.length() <= 0)
                 throw new Exception("File database backup tidak ditemukan atau kosong");
             Uri uri = result.getData().getData();
             try (InputStream in = new java.io.FileInputStream(dbFile);
