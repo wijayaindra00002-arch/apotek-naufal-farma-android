@@ -19,6 +19,18 @@ jobs:
           java-version: '21'
       - name: Install dependencies and bundle web tools
         run: npm install && npm run build:tools
+      - name: Validate application JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('www/index.html').read_text()
+          scripts = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', html, re.I)
+          if not scripts:
+              raise SystemExit('No inline application script found')
+          Path('/tmp/naufal-inline.js').write_text('\\n'.join(scripts))
+          PY
+          node --check /tmp/naufal-inline.js
       - name: Generate Android project
         run: npx cap add android
       - name: Register native PDF, JSON backup plugins and camera permission
