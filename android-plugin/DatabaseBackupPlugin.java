@@ -38,7 +38,6 @@ public class DatabaseBackupPlugin extends Plugin {
             values.put("id", 1); values.put("schema_version", 1); values.put("payload", payload);
             long inserted = db.insertOrThrow("app_state", null, values);
             if (inserted < 0) throw new Exception("Data aplikasi gagal ditulis ke database");
-            db.setTransactionSuccessful();
             db.close(); db = null;
 
             SQLiteDatabase check = SQLiteDatabase.openDatabase(file.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY);
