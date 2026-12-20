@@ -23,9 +23,27 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re
-          html = Path('www/index.html').read_text()
-          scripts = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', html, re.I)
+          from html.parser import HTMLParser
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.parts = []
+                  self.current = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == 'script':
+                      self.active = True
+                      self.current = []
+              def handle_data(self, data):
+                  if self.active:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == 'script' and self.active:
+                      self.parts.append(''.join(self.current))
+                      self.active = False
+          parser = Scripts()
+          parser.feed(Path('www/index.html').read_text())
+          scripts = [x for x in parser.parts if x.strip()]
           if not scripts:
               raise SystemExit('No inline application script found')
           Path('/tmp/naufal-inline.js').write_text('\n'.join(scripts))
