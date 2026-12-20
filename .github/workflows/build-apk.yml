@@ -28,7 +28,7 @@ jobs:
           scripts = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', html, re.I)
           if not scripts:
               raise SystemExit('No inline application script found')
-          Path('/tmp/naufal-inline.js').write_text('\\n'.join(scripts))
+          Path('/tmp/naufal-inline.js').write_text('\n'.join(scripts))
           PY
           node --check /tmp/naufal-inline.js
       - name: Generate Android project
