@@ -38,7 +38,7 @@ public class DatabaseBackupPlugin extends Plugin {
             values.put("schema_version", 1);
             values.put("payload", payload);
             db.insertOrThrow("app_state", null, values);
-            db.execSQL("PRAGMA wal_checkpoint(FULL)");
+            try (Cursor checkpoint = db.rawQuery("PRAGMA wal_checkpoint(FULL)", null)) { checkpoint.moveToFirst(); }
             db.close();
             SQLiteDatabase check = SQLiteDatabase.openDatabase(dbFile.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY);
             Cursor integrity = check.rawQuery("PRAGMA integrity_check", null);
