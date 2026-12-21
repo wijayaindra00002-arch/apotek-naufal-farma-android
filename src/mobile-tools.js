@@ -6,6 +6,7 @@ async startBarcodeScan(onCode){try{const result=await GoogleCodeScanner.scan();c
 stopBarcodeScan(){},
 async saveBackupJson(base64,filename){return await BackupJson.saveJson({base64,filename})},
 async readBackupJson(){return await BackupJson.readJson()},
+// Large backup payload is staged before opening SAF so ActivityResult state stays small.
 async exportDatabase(payload){const prepared=await DatabaseBackup.prepareDatabase({payload:JSON.stringify(payload)});if(!prepared?.prepared||!Number(prepared.bytes))throw new Error('Snapshot database gagal disiapkan');return await DatabaseBackup.exportPreparedDatabase()},
 async importDatabase(){return await DatabaseBackup.importDatabase()},
 async getPairedPrinters(){return await ThermalPrinter.listPairedDevices()},
