@@ -23,21 +23,23 @@ public class DatabaseBackupPlugin extends Plugin {
     private static final long MAX_BYTES = 50L * 1024L * 1024L;
     private File exportFile() { return new File(getContext().getCacheDir(), "naufal-backup.db"); }
 
+    // Stage the potentially large snapshot before launching Android's document picker.
+    // This keeps the payload out of Capacitor's saved ActivityResult PluginCall/Bundle.
     @PluginMethod
-    public void exportDatabase(PluginCall call) {
+    public void prepareDatabase(PluginCall call) {
         String payload = call.getString("payload");
         if (payload == null || payload.trim().isEmpty()) { call.reject("Data aplikasi kosong; backup ditolak."); return; }
         File file = exportFile();
         SQLiteDatabase db = null;
         try {
+            if (payload.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > MAX_BYTES) throw new Exception("Data backup melebihi batas 50 MB");
             if (file.exists() && !file.delete()) throw new Exception("File backup sementara lama tidak dapat dibersihkan");
             db = SQLiteDatabase.openOrCreateDatabase(file, null);
             db.setVersion(1);
             db.execSQL("CREATE TABLE app_state (id INTEGER PRIMARY KEY, schema_version INTEGER NOT NULL, payload TEXT NOT NULL)");
             android.content.ContentValues values = new android.content.ContentValues();
             values.put("id", 1); values.put("schema_version", 1); values.put("payload", payload);
-            long inserted = db.insertOrThrow("app_state", null, values);
-            if (inserted < 0) throw new Exception("Data aplikasi gagal ditulis ke database");
+            db.insertOrThrow("app_state", null, values);
             db.close(); db = null;
 
             SQLiteDatabase check = SQLiteDatabase.openDatabase(file.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY);
@@ -49,16 +51,31 @@ public class DatabaseBackupPlugin extends Plugin {
                 valid = valid && row.moveToFirst() && row.getInt(0) == 1;
             }
             check.close();
-            if (!valid || !file.isFile() || file.length() <= 0) throw new Exception("Validasi database backup gagal");
+            if (!valid || !file.isFile() || file.length() <= 0 || file.length() > MAX_BYTES) throw new Exception("Validasi database backup gagal");
+            JSObject response = new JSObject();
+            response.put("prepared", true);
+            response.put("bytes", file.length());
+            call.resolve(response);
+        } catch (Exception e) {
+            if (db != null) db.close();
+            if (file.exists()) file.delete();
+            call.reject("Gagal menyiapkan database backup: " + e.getMessage(), e);
+        }
+    }
+
+    @PluginMethod
+    public void exportPreparedDatabase(PluginCall call) {
+        File file = exportFile();
+        try {
+            if (!file.isFile() || file.length() <= 0 || file.length() > MAX_BYTES) throw new Exception("Database backup sementara tidak tersedia atau tidak valid");
             Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             intent.setType("application/vnd.sqlite3");
             intent.putExtra(Intent.EXTRA_TITLE, "Apotek-Naufal-Farma-" + System.currentTimeMillis() + ".db");
             startActivityForResult(call, intent, "handleExport");
         } catch (Exception e) {
-            if (db != null) db.close();
             if (file.exists()) file.delete();
-            call.reject("Gagal membuat database backup: " + e.getMessage(), e);
+            call.reject("Gagal membuka penyimpanan database: " + e.getMessage(), e);
         }
     }
 
