@@ -1242,7 +1242,7 @@ body.app-authenticated #logoutBtn{display:inline-flex}
 </div>
 <div class="settings-group" id="githubCsvSyncGroup">
 <div class="settings-group-heading"><span class="settings-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></span><div><h4>Sinkronisasi CSV GitHub</h4><p>Ambil master produk dari repositori publik. Tidak mengirim data ke GitHub.</p></div></div>
-<label class="small muted settings-field-label">Lokasi file CSV di repositori<input id="githubCsvPath" class="field" value="data/xReport2-1.csv" autocomplete="off" spellcheck="false"></label>
+<label class="small muted settings-field-label">Lokasi file CSV di repositori<input id="githubCsvPath" class="field" value="data-csv/xReport2-1.csv" autocomplete="off" spellcheck="false"></label>
 <button class="btn primary settings-full-btn" type="button" id="githubCsvSyncButton" onclick="syncPublicCsvFromGitHub()">↓ Ambil pembaruan CSV</button>
 <div id="githubCsvSyncStatus" class="notice" role="status">Mode hanya unduh (GitHub → aplikasi). File CSV harus tersedia di branch main.</div>
 <p class="settings-help">Sebelum data produk lokal diperbarui, aplikasi akan meminta backup database. Riwayat transaksi dan penjualan tidak ikut diganti. Produk lokal yang tidak ada di CSV tetap dipertahankan.</p>
