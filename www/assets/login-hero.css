@@ -1,0 +1,144 @@
+/* Responsive pharmacy hero for the existing local login gate.
+   Uses the repository's lightweight SVG illustration; no 3D runtime or new dependency. */
+#appLoginGate{
+  overflow-y:auto;
+  padding:clamp(12px,3.5vw,36px);
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(44,190,145,.18),transparent 38%),
+    radial-gradient(ellipse at 90% 88%,rgba(20,145,111,.13),transparent 42%),
+    #f2f8f5;
+}
+#appLoginGate .login-layout{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(320px,390px);
+  width:min(100%,1040px);
+  min-height:min(680px,calc(100dvh - 48px));
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:32px;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 28px 90px rgba(8,65,47,.16),inset 0 1px rgba(255,255,255,.95);
+  isolation:isolate;
+}
+#appLoginGate .login-hero{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  overflow:hidden;
+  padding:clamp(26px,4vw,54px);
+  color:#073d32;
+  background:linear-gradient(145deg,#eafff5 0%,#c8f5e5 48%,#79d9ba 100%);
+}
+#appLoginGate .login-hero:before,
+#appLoginGate .login-hero:after{
+  position:absolute;
+  z-index:-1;
+  content:"";
+  pointer-events:none;
+  border-radius:50%;
+}
+#appLoginGate .login-hero:before{
+  width:480px;height:480px;right:-190px;bottom:-250px;
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 0 0 32px rgba(255,255,255,.12),0 0 0 68px rgba(255,255,255,.09);
+}
+#appLoginGate .login-hero:after{
+  width:250px;height:250px;left:-120px;top:24%;
+  background:rgba(255,255,255,.22);filter:blur(3px);
+}
+#appLoginGate .login-hero-glow{
+  position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle at 72% 42%,rgba(255,255,255,.8),transparent 42%);
+}
+#appLoginGate .login-hero-copy{position:relative;z-index:2;max-width:420px}
+#appLoginGate .login-hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  color:#087c5d;font-size:10px;font-weight:850;letter-spacing:.15em;
+}
+#appLoginGate .login-hero-kicker:before{
+  width:22px;height:2px;content:"";background:#12a879;border-radius:3px;
+}
+#appLoginGate .login-hero-copy h1{
+  max-width:390px;margin:16px 0 10px;
+  color:#073d32;font-size:clamp(30px,4.1vw,52px);
+  line-height:1.05;letter-spacing:-.045em;font-weight:850;
+}
+#appLoginGate .login-hero-copy p{
+  max-width:320px;margin:0;color:#35685a;font-size:14px;line-height:1.65;
+}
+#appLoginGate .login-hero-visual{
+  position:absolute;right:2%;bottom:7%;width:min(53%,390px);
+  filter:drop-shadow(0 22px 24px rgba(6,75,53,.2));
+  transform:perspective(900px) rotateY(-7deg) rotateZ(-1deg);
+  transform-origin:center bottom;
+  animation:loginHeroFloat 7s ease-in-out infinite;
+}
+#appLoginGate .login-hero-visual img{display:block;width:100%;height:auto;object-fit:contain}
+#appLoginGate .login-hero-foot{
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:9px;
+  max-width:58%;color:#176d53;font-size:11px;font-weight:750;
+}
+#appLoginGate .login-hero-foot span{
+  padding:9px 11px;border:1px solid rgba(255,255,255,.7);
+  border-radius:999px;background:rgba(255,255,255,.42);
+  box-shadow:0 5px 16px rgba(8,91,65,.06);backdrop-filter:blur(8px);
+}
+#appLoginGate .login-panel{
+  align-self:center;width:100%;box-sizing:border-box;
+  padding:clamp(24px,3.5vw,42px);
+  border:0;border-left:1px solid rgba(19,129,94,.08);
+  border-radius:0;background:rgba(255,255,255,.92);
+  box-shadow:none;
+}
+#appLoginGate .login-brand{margin-bottom:30px}
+#appLoginGate .login-brand img{width:58px;height:58px}
+#appLoginGate .login-panel h2{font-size:27px;letter-spacing:-.035em}
+#appLoginGate .login-panel p{line-height:1.55}
+#appLoginGate .login-field input{
+  min-height:48px;border-radius:14px;background:#f7faf9;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#appLoginGate .login-field input:focus{background:#fff}
+#appLoginGate .login-submit{
+  min-height:50px;border-radius:14px;
+  background:linear-gradient(135deg,#12ad7c,#087e60);
+  box-shadow:0 9px 20px rgba(9,145,101,.2);
+  transition:transform .18s,box-shadow .18s,filter .18s;
+}
+#appLoginGate .login-submit:active{transform:translateY(1px) scale(.99);box-shadow:0 4px 10px rgba(9,145,101,.16)}
+@keyframes loginHeroFloat{0%,100%{transform:perspective(900px) rotateY(-7deg) rotateZ(-1deg) translateY(0)}50%{transform:perspective(900px) rotateY(-5deg) rotateZ(0) translateY(-9px)}}
+@media(max-width:700px){
+  #appLoginGate{align-items:flex-start;justify-content:center;padding:12px}
+  #appLoginGate .login-layout{
+    display:flex;flex-direction:column;width:min(100%,440px);
+    min-height:0;border-radius:25px;
+  }
+  #appLoginGate .login-hero{
+    min-height:208px;padding:23px 22px 18px;
+  }
+  #appLoginGate .login-hero-copy{max-width:62%}
+  #appLoginGate .login-hero-kicker{font-size:8px;letter-spacing:.1em}
+  #appLoginGate .login-hero-copy h1{margin:11px 0 7px;font-size:clamp(25px,7vw,34px)}
+  #appLoginGate .login-hero-copy p{font-size:11px;line-height:1.45}
+  #appLoginGate .login-hero-visual{right:-2%;bottom:-3%;width:49%;max-width:210px}
+  #appLoginGate .login-hero-foot{max-width:60%;gap:5px;margin-top:12px}
+  #appLoginGate .login-hero-foot span{padding:6px 8px;font-size:9px}
+  #appLoginGate .login-panel{
+    padding:24px 22px 20px;border:0;border-top:1px solid rgba(19,129,94,.08);
+  }
+  #appLoginGate .login-brand{margin-bottom:22px}
+  #appLoginGate .login-brand img{width:48px;height:48px}
+}
+@media(max-width:360px){
+  #appLoginGate .login-hero{min-height:188px}
+  #appLoginGate .login-hero-copy{max-width:66%}
+  #appLoginGate .login-hero-copy h1{font-size:25px}
+  #appLoginGate .login-hero-visual{width:45%;right:-4%}
+}
+@media(prefers-reduced-motion:reduce){
+  #appLoginGate .login-hero-visual{animation:none;transform:none}
+  #appLoginGate .login-field input,#appLoginGate .login-submit{transition:none}
+}
