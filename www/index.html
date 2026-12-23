@@ -1177,6 +1177,7 @@ html[data-theme="dark"] #page-price .price-intro{background:radial-gradient(circ
 @media(prefers-reduced-motion:reduce){#page-price .price-result-card,.price-hero-overlay{transition:none}.price-hero-card{animation:none}}
 </style>
   <link rel="stylesheet" href="assets/v2-1-visual-motion.css">
+  <link rel="stylesheet" href="assets/motion-refinement.css">
 
 <style id="local-login-style">
 body:not(.app-authenticated) .wrap{display:none!important}
@@ -1567,25 +1568,43 @@ function printLastReceipt(){const sale=sales[sales.length-1];if(!sale){toast('Be
 function printTestReceipt(){const sample={id:'TES-BLUETOOTH',createdAt:new Date().toISOString(),items:[{name:'KERTAS UJI PRINTER',qty:1,sell:1000}],total:1000};sendThermalReceipt(sample)}
 
 
-// Login lokal APK. Kredensial ini adalah gerbang akses sederhana, bukan autentikasi server.
+// Login lokal APK. Ini gerbang akses perangkat, bukan autentikasi server.
 const APP_LOGIN_SESSION_KEY='naufal_farma_login_session';
 function setAppAuthenticated(ok){
+ const gate=$('appLoginGate');
+ if(ok){
+  try{localStorage.setItem(APP_LOGIN_SESSION_KEY,'1')}
+  catch(e){
+   if($('appLoginError'))$('appLoginError').textContent='Sesi tidak dapat disimpan di perangkat. Periksa ruang penyimpanan dan izin aplikasi.';
+   return false;
+  }
+ }else{
+  try{localStorage.removeItem(APP_LOGIN_SESSION_KEY)}catch(e){}
+ }
  document.body.classList.toggle('app-authenticated',!!ok);
- const gate=$('appLoginGate');if(gate)gate.hidden=!!ok;
- if(ok){try{sessionStorage.setItem(APP_LOGIN_SESSION_KEY,'1')}catch(e){}}
- else{try{sessionStorage.removeItem(APP_LOGIN_SESSION_KEY)}catch(e){}}
+ if(gate)gate.hidden=!!ok;
+ return true;
 }
 function handleAppLogin(event){
  event.preventDefault();
  const username=String($('appLoginUsername')?.value||'').trim();
  const password=String($('appLoginPassword')?.value||'');
  if(username==='admin'&&password==='admin'){
-  $('appLoginError').textContent='';$('appLoginPassword').value='';setAppAuthenticated(true);
+  if(setAppAuthenticated(true)){
+   $('appLoginError').textContent='';
+   $('appLoginPassword').value='';
+  }
  }else{$('appLoginError').textContent='Username atau password salah.';$('appLoginPassword').focus()}
 }
 $('appLoginForm')?.addEventListener('submit',handleAppLogin);
-$('logoutBtn')?.addEventListener('click',()=>{setAppAuthenticated(false);$('appLoginUsername').value='';$('appLoginPassword').value='';$('appLoginUsername').focus()});
-let appSessionValid=false;try{appSessionValid=sessionStorage.getItem(APP_LOGIN_SESSION_KEY)==='1'}catch(e){}
+$('logoutBtn')?.addEventListener('click',()=>{
+ setAppAuthenticated(false);
+ $('appLoginUsername').value='';
+ $('appLoginPassword').value='';
+ $('appLoginUsername').focus();
+});
+let appSessionValid=false;
+try{appSessionValid=localStorage.getItem(APP_LOGIN_SESSION_KEY)==='1'}catch(e){}
 setAppAuthenticated(appSessionValid);
 
 const THEME_KEY='naufal_farma_theme';

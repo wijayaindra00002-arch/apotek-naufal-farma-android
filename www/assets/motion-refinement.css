@@ -1,0 +1,42 @@
+/* Naufal Farma — refined motion layer
+   Lightweight CSS only: no WebGL, canvas, or new runtime dependency. */
+:root{
+ --nf-motion-ease:cubic-bezier(.2,.75,.25,1);
+ --nf-motion-fast:160ms;
+ --nf-motion-normal:260ms;
+}
+#appLoginGate{
+ overflow:hidden;
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 12% 16%,rgba(22,155,120,.18),transparent 38%),
+  radial-gradient(ellipse at 88% 82%,rgba(104,194,151,.17),transparent 36%),
+  var(--bg,#f3f7f6);
+}
+#appLoginGate::before,#appLoginGate::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+ border:1px solid rgba(22,155,120,.12);
+}
+#appLoginGate::before{width:min(76vw,440px);aspect-ratio:1;top:-22%;right:-18%;box-shadow:0 0 0 24px rgba(22,155,120,.025),0 0 0 52px rgba(22,155,120,.018)}
+#appLoginGate::after{width:min(52vw,290px);aspect-ratio:1;bottom:-20%;left:-13%;box-shadow:0 0 0 22px rgba(22,155,120,.025)}
+.login-panel{
+ position:relative;transform:translateZ(0);
+ border-color:color-mix(in srgb,var(--green,#169b78) 15%,var(--line,#dce7e3));
+ box-shadow:0 24px 70px rgba(12,38,31,.14),0 2px 8px rgba(12,38,31,.04);
+ transition:box-shadow var(--nf-motion-normal) var(--nf-motion-ease),border-color var(--nf-motion-normal) var(--nf-motion-ease);
+}
+.login-brand img{filter:drop-shadow(0 5px 9px rgba(10,110,76,.14))}
+.login-submit{cursor:pointer;transition:transform var(--nf-motion-fast) var(--nf-motion-ease),filter var(--nf-motion-fast) ease,box-shadow var(--nf-motion-fast) ease;box-shadow:0 7px 18px rgba(8,127,96,.18)}
+.login-submit:active{transform:scale(.985);filter:brightness(.96)}
+.login-submit:focus-visible{outline:3px solid color-mix(in srgb,var(--green,#169b78) 42%,transparent);outline-offset:3px}
+.login-field input{transition:border-color var(--nf-motion-fast) ease,box-shadow var(--nf-motion-fast) ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .login-panel:hover{border-color:color-mix(in srgb,var(--green,#169b78) 28%,var(--line,#dce7e3));box-shadow:0 28px 76px rgba(12,38,31,.17),0 3px 12px rgba(12,38,31,.05)}
+ .btn,.nav,.tab,.product,.dash-card,.dash-kpi{transition:transform var(--nf-motion-fast) var(--nf-motion-ease),box-shadow var(--nf-motion-normal) var(--nf-motion-ease),background-color var(--nf-motion-fast) ease}
+ .dash-card:hover,.dash-kpi:hover{transform:translateY(-2px)}
+ .product:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #appLoginGate::before,#appLoginGate::after{box-shadow:none}
+ .login-panel,.login-submit,.login-field input{transition:none!important}
+}
