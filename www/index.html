@@ -1178,6 +1178,7 @@ html[data-theme="dark"] #page-price .price-intro{background:radial-gradient(circ
 </style>
   <link rel="stylesheet" href="assets/v2-1-visual-motion.css">
   <link rel="stylesheet" href="assets/motion-refinement.css">
+  <link rel="stylesheet" href="assets/login-hero.css">
 
 <style id="local-login-style">
 body:not(.app-authenticated) .wrap{display:none!important}
@@ -1202,14 +1203,22 @@ body.app-authenticated #logoutBtn{display:inline-flex}
 </head>
 <body>
 <section id="appLoginGate" aria-label="Login aplikasi">
-  <form class="login-panel" id="appLoginForm" autocomplete="off">
-    <div class="login-brand"><img src="naufal-farma-logo.svg" alt="Logo Apotek Naufal Farma"><div><strong>APOTEK NAUFAL FARMA</strong><small>Sistem Kasir &amp; Inventaris</small></div></div>
-    <h2>Selamat datang</h2><p>Masuk untuk melanjutkan ke aplikasi.</p>
-    <label class="login-field"><span>Username</span><input id="appLoginUsername" name="username" type="text" autocomplete="username" autocapitalize="off" required></label>
-    <label class="login-field"><span>Password</span><input id="appLoginPassword" name="password" type="password" autocomplete="current-password" required></label>
-    <button class="login-submit" type="submit">Masuk ke Aplikasi</button>
-    <div class="login-error" id="appLoginError" role="alert" aria-live="polite"></div>
-  </form>
+  <div class="login-layout">
+    <aside class="login-hero" aria-label="Apotek Naufal Farma">
+      <div class="login-hero-glow" aria-hidden="true"></div>
+      <div class="login-hero-copy"><span class="login-hero-kicker">SEHAT BERSAMA, HIDUP LEBIH BAIK</span><h1>Apotek Naufal Farma</h1><p>Pelayanan terpercaya untuk kebutuhan kesehatan Anda.</p></div>
+      <div class="login-hero-visual"><img src="assets/realistic/illustrations/pharmacist-hero.svg" alt="" fetchpriority="high"></div>
+      <div class="login-hero-foot"><span>✦ Obat berkualitas</span><span>✦ Pelayanan profesional</span></div>
+    </aside>
+    <form class="login-panel" id="appLoginForm" autocomplete="off">
+      <div class="login-brand"><img src="naufal-farma-logo.svg" alt="Logo Apotek Naufal Farma"><div><strong>APOTEK NAUFAL FARMA</strong><small>Sistem Kasir &amp; Inventaris</small></div></div>
+      <h2>Selamat datang</h2><p>Masuk untuk melanjutkan ke aplikasi.</p>
+      <label class="login-field"><span>Username</span><input id="appLoginUsername" name="username" type="text" autocomplete="username" autocapitalize="off" required></label>
+      <label class="login-field"><span>Password</span><input id="appLoginPassword" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="login-submit" type="submit">Masuk ke Aplikasi</button>
+      <div class="login-error" id="appLoginError" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
 </section>
 
 <div class="wrap">
