@@ -1626,4 +1626,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('#moreMenu')&&!e.targ
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoreMenu()});
 applyTheme(savedTheme);
 load();products=products.map(p=>({...p,stock:num(p.stock),unit:productUnit(p),buy:num(p.buy),buyBox:num(p.buyBox),sell:num(p.sell)}));renderHome();renderCart();renderInventory();renderReport();renderReportManage();renderSaleHistory();
-</script><link rel="stylesheet" href="assets/naufal-v2.css"><script src="assets/visual-refresh.js"></script><script src="assets/component-visual-assets.js"></script></body></html>
+</script><link rel="stylesheet" href="assets/naufal-v2.css"><link rel="stylesheet" href="assets/mobile-interactions.css"><script src="assets/visual-refresh.js"></script><script src="assets/component-visual-assets.js"></script><script src="assets/mobile-interactions.js"></script></body></html>
