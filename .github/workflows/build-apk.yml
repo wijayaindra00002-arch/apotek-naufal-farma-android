@@ -48,7 +48,7 @@ jobs:
               raise SystemExit('No inline application script found')
           Path('/tmp/naufal-inline.js').write_text('\n'.join(scripts))
           PY
-          node --check /tmp/naufal-inline.js
+          node --check /tmp/naufal-inline.js\n          node --check www/assets/mobile-interactions.js
       - name: Generate Android project
         run: npx cap add android
       - name: Register native PDF, JSON backup plugins and camera permission
