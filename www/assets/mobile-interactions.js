@@ -73,6 +73,7 @@
   fab.style.display=visible?'grid':'none';
  }
  const observer=new MutationObserver(syncFab);
- document.querySelectorAll('.page,#appLoginGate').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class','style']}));\n observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.querySelectorAll('.page,#appLoginGate').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class','style']}));
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
  syncFab();
 })();
