@@ -41,7 +41,7 @@
  // Pull-to-refresh is intentionally scoped to the dashboard and only recalculates local summaries.
  let startY=0,pulling=false,busy=false;
  document.addEventListener('touchstart',e=>{
-  if(busy||!$('#page-dashboard')||$('#page-dashboard').classList.contains('hidden')||window.scrollY>2)return;
+  if(busy||!e.target.closest('#page-dashboard')||!$('#page-dashboard')||$('#page-dashboard').classList.contains('hidden')||window.scrollY>2)return;
   startY=e.touches[0].clientY;pulling=true;
  },{passive:true});
  document.addEventListener('touchmove',e=>{
