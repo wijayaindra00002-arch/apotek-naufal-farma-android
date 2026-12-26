@@ -1,0 +1,39 @@
+/* Mobile interaction layer — presentation and gestures only. */
+:root{--nf-nav-height:76px}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top))}
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:9;padding:9px 10px;margin:0 -2px 14px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(18px) saturate(1.25);border:1px solid color-mix(in srgb,var(--line) 65%,transparent);border-radius:0 0 18px 18px}
+.bottom{bottom: max(8px,env(safe-area-inset-bottom));z-index:40}
+.more-menu{z-index:61;left:0;right:0;bottom:0;transform:translateY(105%);width:100%;max-width:none;max-height:min(76dvh,620px);overflow:auto;padding:12px 16px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--panel2);border:1px solid var(--line);border-bottom:0;box-shadow:0 -18px 55px #0003;backdrop-filter:blur(24px);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:grid;grid-template-columns:1fr 1fr;gap:9px;touch-action:pan-y}
+.more-menu:before{content:"";grid-column:1/-1;width:42px;height:5px;border-radius:99px;background:var(--muted);opacity:.38;justify-self:center;margin:0 auto 7px}
+.more-menu.is-open{transform:translateY(0)}
+.more-menu.hidden{display:none}
+.more-menu .more-link{background:var(--panel);border-color:var(--line);color:var(--text);min-height:54px;border-radius:16px}
+.nf-sheet-backdrop{position:fixed;inset:0;z-index:60;background:rgba(7,15,12,.48);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+.nf-sheet-backdrop.is-open{opacity:1;visibility:visible}
+.nf-fab{position:fixed;z-index:39;right:max(18px,calc((100vw - 940px)/2 + 18px));bottom:calc(100px + env(safe-area-inset-bottom));width:56px;height:56px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#23bd8b,#087f60);color:#fff;box-shadow:0 12px 28px #087f6045,0 3px 8px #0002;transition:transform .18s ease,box-shadow .18s ease}
+.nf-fab:active{transform:scale(.93)}
+.nf-fab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.nf-refresh-indicator{position:fixed;z-index:35;top:calc(76px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-18px);opacity:0;pointer-events:none;padding:8px 13px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);box-shadow:0 6px 22px #0002;color:var(--green);font-size:11px;font-weight:750;transition:opacity .18s,transform .18s}
+.nf-refresh-indicator.is-visible{opacity:1;transform:translate(-50%,0)}
+.nf-refresh-indicator svg{width:14px;height:14px;vertical-align:-3px;margin-right:5px;animation:nf-spin .8s linear infinite}
+@keyframes nf-spin{to{transform:rotate(360deg)}}
+@keyframes nf-shimmer{to{background-position:-200% 0}}
+#page-dashboard.nf-refreshing .hero-analytics .dash-card{position:relative;overflow:hidden}
+#page-dashboard.nf-refreshing .hero-analytics .dash-card:after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(100deg,transparent 20%,rgba(150,160,155,.22) 42%,transparent 64%);background-size:200% 100%;animation:nf-shimmer 1s linear infinite;pointer-events:none}
+#page-dashboard.nf-refreshing .hero-analytics .dash-card-head h4,
+#page-dashboard.nf-refreshing .hero-analytics .dash-card-head p{color:transparent!important;background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--line) 35%,var(--panel2)),var(--line));background-size:200% 100%;border-radius:6px;animation:nf-shimmer 1s linear infinite}
+.toast{touch-action:pan-y}
+@media(max-width:640px){
+ .hero-analytics .dash-grid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 4px;padding:2px 2px 12px;margin:0 -3px;-webkit-overflow-scrolling:touch}
+ .hero-analytics .dash-grid>.dash-card{flex:0 0 min(88%,420px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+ .hero-analytics .dash-grid>.dash-card.dash-wide{flex-basis:min(91%,460px)}
+ .hero-analytics .dash-grid::-webkit-scrollbar{display:none}
+ .top{gap:8px}
+ .top .brand h1{font-size:12px}
+ .top .brand small{font-size:9px}
+ .top .pill{display:none}
+ .nf-fab{right:16px}
+}
+@media(min-width:641px){.more-menu{left:50%;right:auto;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,12px);width:min(92%,420px);border-radius:22px;border-bottom:1px solid var(--line);padding:12px;max-height:70vh}.more-menu.is-open{transform:translate(-50%,0)}.more-menu:before{display:none}}
+@media(prefers-reduced-motion:reduce){.more-menu,.nf-sheet-backdrop,.nf-fab,.nf-refresh-indicator{transition:none!important}.nf-refresh-indicator svg,#page-dashboard.nf-refreshing .hero-analytics .dash-card:after{animation:none!important}}
