@@ -67,12 +67,12 @@
  document.body.appendChild(fab);
  // Hide the FAB on login and non-dashboard pages where it could cover form controls.
  function syncFab(){
-  const login=$('#appLoginScreen');
+  const login=$('#appLoginGate');
   const dashboard=$('#page-dashboard');
-  const visible=dashboard&&!dashboard.classList.contains('hidden')&&(!login||login.classList.contains('hidden'));
+  const visible=dashboard&&!dashboard.classList.contains('hidden')&&(!login||window.getComputedStyle(login).display==='none');
   fab.style.display=visible?'grid':'none';
  }
  const observer=new MutationObserver(syncFab);
- document.querySelectorAll('.page,#appLoginScreen').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class']}));
+ document.querySelectorAll('.page,#appLoginGate').forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['class','style']}));\n observer.observe(document.body,{attributes:true,attributeFilter:['class']});
  syncFab();
 })();
